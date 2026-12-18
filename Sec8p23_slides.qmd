@@ -4,7 +4,8 @@ subtitle: "Mathematical Statistics"
 author: "MATH 365"
 format:
   revealjs:
-    theme: [default, custom.scss]
+    theme: [default, math365.scss]
+    footer: "MATH 365 · Mathematical Statistics"
     incremental: false
     transition: fade
     chalkboard: true
@@ -18,8 +19,6 @@ format:
     html-math-method: mathjax
     preview-links: auto
     notes: true
-title-slide-attributes:
-  data-background-color: "#EA6820"
 from: markdown+emoji
 execute:
   echo: true
@@ -30,7 +29,7 @@ editor:
     wrap: 72
 ---
 
-### 🎯 Goals
+### Goals
 
 - Understand the three cases for testing means $\mu$  
   - Known $\sigma$ (Case I)  
@@ -75,7 +74,7 @@ editor:
 
 ### Case I: A Normal Population with Known $\sigma$ {.smaller}
 
-> :test_tube: Let's start our study of hypothesis testing for $\mu$ with
+>  Let's start our study of hypothesis testing for $\mu$ with
 > the **simplest scenario**: the population is Normal, and the standard
 > deviation $\sigma$ is known.
 
@@ -148,7 +147,7 @@ Note that $Z$ has a standard normal distribution when $H_0$ is true.
 
 ------------------------------------------------------------------------
 
-## :pencil2: Sleep Data Analysis
+## Sleep Data Analysis
 
 -   Step 1: Parameter of interest: $\mu$ = \_\_\_\
 
@@ -177,7 +176,7 @@ Note that $Z$ has a standard normal distribution when $H_0$ is true.
 
 ## Case II: A Normal Population with Unknown $\sigma$ {.smaller}
 
-> :mag: Now we consider the more realistic case where the population is
+>  Now we consider the more realistic case where the population is
 > Normal, but the standard deviation $\sigma$ is **not known** and must
 > be estimated using $s$.
 
@@ -224,7 +223,7 @@ Use the $t$ distribution when:
 
 ------------------------------------------------------------------------
 
-## :pencil2: Sleep Data Analysis Revisited
+## Sleep Data Analysis Revisited
 
 -   Step 1: Parameter of interest: $\mu$ = \_\_\_\
 
@@ -295,7 +294,7 @@ Use this test when:
 ## Practical Tip
 
 ::: callout-note
-:bulb: Though the $t$ distribution is technically appropriate, for large
+Though the $t$ distribution is technically appropriate, for large
 $n$ the difference between $z$ and $t$ becomes negligible. So we use the
 **standard normal** distribution for simplicity.
 :::

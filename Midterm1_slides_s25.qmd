@@ -5,7 +5,8 @@ author: "MATH 365"
 format:
   revealjs:
     chalkboard: true
-    theme: [default, custom.scss]
+    theme: [default, math365.scss]
+    footer: "MATH 365 · Mathematical Statistics"
     toc: false
     toc-depth: 1
     reveal-options:
@@ -15,8 +16,6 @@ format:
     transition: fade
     preview-links: auto
     notes: true
-title-slide-attributes:
-  data-background-color: "#EA6820"
 from: markdown+emoji
 execute:
   echo: true
@@ -63,19 +62,19 @@ editor:
 
 ## More Research Questions
 
-::: {.callout .callout-note title="🧠 Alzheimer's Disease"}
+::: {.callout .callout-note title="Alzheimer's Disease"}
 Does long-term treatment with **gantenerumab** delay the onset of Alzheimer’s symptoms in people who are genetically at high risk but not yet showing signs of the disease?
 :::
 
 ## More Research Questions
 
-::: {.callout .callout-note title="🪥 Quality Control "}
+::: {.callout .callout-note title="Quality Control"}
 You work for a startup that manufactures **smart toothbrushes** with pressure sensors.Sensors should register a force between **2.0 and 2.5 Newtons** during calibration testing. How do you know if your **production process is working properly**?
 :::
 
 ## More Research Questions
 
-::: {.callout .callout-note title="🏥👧 Anorexia"}
+::: {.callout .callout-note title="Anorexia"}
 A team of psychologists is conducting a study of adolescents diagnosed with **anorexia nervosa**. They wish to know whether **Family-Based Therapy (FT)** or **Cognitive Behavioral Therapy (CBT)** is more effective.
 :::
 
@@ -141,10 +140,10 @@ Ask students: Have you ever encountered biased sampling in a study or article?
 :::
 
 
-# Group Exercise: Exploring Kidney Cancer Data {background-color="#E8F5E9"}
+# Group Exercise: Exploring Kidney Cancer Data
 
 
-# Probability Review  {background-color="#FAD9C7"}
+# Probability Review
 
 ## Random Variables & Probability Models
 
@@ -218,9 +217,9 @@ Let $X$ and $Y$ be random variables, and $a$, $b$ constants.
   $$
 
 
-## Check Your Understanding {data-background-color="#E3F2FD"}
+## Check Your Understanding
 
-::: {.callout .callout-note title="🧠 Think-Pair-Share"}
+::: {.callout .callout-note title="Think-Pair-Share"}
 
 Which of the following best describes an *analytic study*?
 
@@ -255,7 +254,7 @@ D. Estimating the median income of households in Kalamazoo County using Census d
 -   Compare two or more distributions
 :::
 
-# Categorical Data {background-color="#FAD9C7"}
+# Categorical Data
 
 ## Data Set: General Social Survey 2018
 
@@ -355,7 +354,7 @@ barplot(100*prop.table(table(GSS2018$GenderNow)), ylab = "Percent")
 -   Axis Labels
 -   Dealing with NAs
 
-# Quantitative data {background-color="#FAD9C7"}
+# Quantitative data
 
 ## Examples of Quantitative Variables {.smaller}
 
@@ -524,7 +523,7 @@ they are rarely used in practice and often misunderstood — we'll focus
 on more accessible and widely-used visualizations.
 :::
 
-# Practice Exercises {background-color="#FAD9C7"}
+# Practice Exercises
 
 ## Practice on your own {.smaller}
 
@@ -639,7 +638,7 @@ center and spread (including trimmed mean) \* Five number summary \*
 Boxplot
 :::
 
-# Measures of Center {background-color="#FAD9C7"}
+# Measures of Center
 
 ## Mean
 
@@ -677,7 +676,7 @@ half larger.
 -   If $n$ is **odd**, median is the center value
 -   If $n$ is **even**, median is the **mean** of the two center values
 
-::: {.callout-tip icon="👉"}
+::: {.callout-tip}
 **Try this:** Investigate the properties of the Mean and Median using
 [Moore's
 applet](https://digitalfirst.bfwpub.com/stats_applet/stats_applet_6_meanmed.html)
@@ -703,7 +702,7 @@ In R:
 mean(x, trim = 0.10)
 ```
 
-# Measures of Spread {background-color="#FAD9C7"}
+# Measures of Spread
 
 ## The Range
 
@@ -785,7 +784,7 @@ The fourth spread $f_s$ is:
     -   **Extreme outliers** (more than $3f_s$ away from the nearest
         hinge)
 
-# More Options for Subgroup Analysis {background-color="#FAD9C7"}
+# More Options for Subgroup Analysis
 
 ## Options for Comparing Statistical Summaries by Subgroup in Base R {.smaller}
 
@@ -806,10 +805,10 @@ aggregate(mpg ~ cyl, mtcars, function(x) c(mean = mean(x), sd = sd(x)))
 ```
 
 ::: fragment
--   :white_check_mark: `tapply()` → compact results, one stat at a time,
+-    `tapply()` → compact results, one stat at a time,
     useful in scripting
--   :white_check_mark: `by()` → readable summaries for each group
--   :white_check_mark: `aggregate()` → clean tabular format, good for
+-    `by()` → readable summaries for each group
+-    `aggregate()` → clean tabular format, good for
     displaying multiple summaries together
 :::
 
@@ -865,7 +864,7 @@ par(op)
 ```
 :::
 
-# Practice Exercises {background-color="#E3F2FD"}
+# Practice Exercises
 
 Analyze the built-in **iris** data set.
 
@@ -876,7 +875,7 @@ Analyze the built-in **iris** data set.
 
 -   Explore the relationship between petal width and species.
 
-## Summary: Measures of Location and Spread {.smaller background-color="#E8F5E9"}
+## Summary: Measures of Location and Spread {.smaller}
 
 -   The **mean** minimizes squared deviations but is **sensitive to
     outliers**
@@ -911,7 +910,7 @@ Analyze the built-in **iris** data set.
 
 ------------------------------------------------------------------------
 
-## :bar_chart: Statistics
+## Statistics
 
 ::: {.callout-note title="Definition: Statistic"}
 A **statistic** is any quantity whose value can be calculated from
@@ -924,7 +923,7 @@ $\bar x$) represents an observed or calculated value of the statistic.
 Generally, statistics are computed to estimate a population parameter
 :::
 
-## :bar_chart: Sampling Distributions
+## Sampling Distributions
 
 ::: {.callout-note title="Definition: Sampling Distribution"}
 The **probability distribution** of a statistic is often called its
@@ -932,7 +931,7 @@ The **probability distribution** of a statistic is often called its
 statistic varies across all possible samples.
 :::
 
-## :school: Estimating Faculty Years of Service
+## Estimating Faculty Years of Service
 
 Suppose we're interested in estimating the **average number of years**
 faculty have served in the **Math Department** at Kalamazoo College.
@@ -942,7 +941,7 @@ faculty have served in the **Math Department** at Kalamazoo College.
 
 ------------------------------------------------------------------------
 
-## :coffee: K Coffee Habits {.smaller}
+## K Coffee Habits {.smaller}
 
 At Kalamazoo College, suppose about **30% of students** buy coffee on
 campus at least once a week. Suppose you **randomly sample 10
@@ -967,7 +966,7 @@ Let:
     coffee weekly?
 :::
 
-## 🎲 Simulation and Sampling Distributions
+## Simulation and Sampling Distributions
 
 *  When a derivation via probability rules is very difficult or even impossible,  we can use **simulation** to approximate the **sampling distribution** of a statistic.  
 
@@ -977,15 +976,15 @@ Let:
 # Simulation Investigation: Grubbs' Test for Outliers
 
 
-## 📝 Summary: Statistics and Their Distributions {.smaller}
+## Summary: Statistics and Their Distributions {.smaller}
 
 - A **statistic** is a quantity computed from sample data — it is a random variable  
 - The **sampling distribution** describes how a statistic varies across all possible samples
 
 - We can explore sampling distributions:
-  - 🔢 By enumeration (all possible samples)
-  - 🧮 Analytically (using probability)
-  - 🎲 Through simulation (approximating variability empirically)
+  -  By enumeration (all possible samples)
+  -  Analytically (using probability)
+  -  Through simulation (approximating variability empirically)
 
 
 > Understanding how statistics behave across samples is **fundamental to inference.**
@@ -999,7 +998,7 @@ Let:
 -   Properties of the Sample Mean
 -   Exact distributions when data are normal
 -   Approximate distributions using the CLT
--   Examples and applications :pencil2:
+-   Examples and applications 
 :::
 
 ## Patterns in Randomness
@@ -1008,7 +1007,7 @@ Let:
 
 ------------------------------------------------------------------------
 
-### :arrows_counterclockwise: From *Sampling Distributions* to the *Sample Mean*
+### From *Sampling Distributions* to the *Sample Mean*
 
 We’ve seen that statistics vary across samples and have their own
 **sampling distributions**.
@@ -1016,7 +1015,7 @@ We’ve seen that statistics vary across samples and have their own
 Today, we focus on one statistic in particular: the **sample mean**
 $\overline{X}$.
 
-## :speech_balloon: Questions
+## Questions
 
 ::: incremental
 -   Why is $\overline{X}$ such an important statistic in practice?
@@ -1026,9 +1025,9 @@ $\overline{X}$.
 
 ------------------------------------------------------------------------
 
-## :bar_chart: The Distribution of the Sample Mean {.smaller}
+## The Distribution of the Sample Mean {.smaller}
 
-:::: {.callout-note title="Proposition: Distribution of $\\overline{X}$ and $T_0$"}
+:::: {.callout-important title="Proposition: Distribution of $\\overline{X}$ and $T_0$"}
 Let $X_1, X_2, \dots, X_n$ be a random sample from a population with
 mean $\mu$ and standard deviation $\sigma$. Then:
 
@@ -1043,12 +1042,12 @@ For the sample total $T_0 = \sum X_i$
 :::
 ::::
 
-## :abacus: Special Case: Normal Population
+## Special Case: Normal Population
 
 Since a linear combination of independent normal random variables is
 also random, it follows that:
 
-:::: {.callout-note title="Proposition: Exact Distribution when $X_i \\sim N(\\mu, \\sigma)$"}
+:::: {.callout-important title="Proposition: Exact Distribution when $X_i \\sim N(\\mu, \\sigma)$"}
 If the $X_i$ are i.i.d. from a normal distribution, then for any $n$:
 
 ::: incremental
@@ -1064,7 +1063,7 @@ If the $X_i$ are i.i.d. from a normal distribution, then for any $n$:
 
 ------------------------------------------------------------------------
 
-## :tulip: Example: Hours Spent Outside
+## Example: Hours Spent Outside
 
 Now that it’s spring, suppose the number of hours K students spend
 outside per day is normally distributed with:
@@ -1087,9 +1086,9 @@ A random sample of $n = 16$ students is selected
 -   `qnorm(.99, 2.5, 1.2/sqrt(16))` $\approx 3.20$ hours
 :::
 
-# Investigation: Who are you texting? {background-color="#E3F2FD"}
+# Investigation: Who are you texting?
 
-## :speech_balloon: Who Are You Texting? {.smaller}
+## Who Are You Texting? {.smaller}
 
 > A researcher is interested in the number of **different people**
 > students text on a typical day. A previous study found that the
@@ -1115,9 +1114,9 @@ Ask students to carry out the simulation now.
 
 ------------------------------------------------------------------------
 
-### :globe_with_meridians: Approximation: Central Limit Theorem {.smaller}
+### Approximation: Central Limit Theorem {.smaller}
 
-:::: {.callout-note title="Theorem: Central Limit Theorem (CLT)"}
+:::: {.callout-important title="Theorem: Central Limit Theorem (CLT)"}
 Let $X_1, \dots, X_n$ be i.i.d. from a population with mean $\mu$ and
 variance $\sigma^2$. Then, as $n \to \infty$:
 
@@ -1137,7 +1136,7 @@ $$
 ------------------------------------------------------------------------
 
 
-## :iphone: Example: People Texted Per Day
+## Example: People Texted Per Day
 
 Let $X$ = number of different people a student texts in a day. Assume:
 
@@ -1156,7 +1155,7 @@ $P(\overline{X} > 8)$
 
 ------------------------------------------------------------------------
 
-## :warning: Notes on Using the CLT
+## Notes on Using the CLT
 
 ::: incremental
 -   Works well even when population is not normal
@@ -1168,7 +1167,7 @@ $P(\overline{X} > 8)$
 
 ------------------------------------------------------------------------
 
-## :memo: Summary: Sample Mean Distributions
+## Summary: Sample Mean Distributions
 
 -   $\overline{X}$ is unbiased for $\mu$; SD shrinks as $n$ increases\
 -   If population is normal, $\overline{X}$ is exactly normal\
@@ -1176,7 +1175,7 @@ $P(\overline{X} > 8)$
     normal** for large $n$
 
 :::{.fragment}
-:point_right: CLT is an amazing result — it helps us use normal-based
+→ CLT is an amazing result — it helps us use normal-based
 methods even when data aren’t normal!
 :::
 
@@ -1187,14 +1186,14 @@ methods even when data aren’t normal!
 ## Topics for Today
 
 -   Point estimators and their properties
--   Mean Squared Error (MSE) :bulb:
+-   Mean Squared Error (MSE) 
 -   Unbiasedness
--   MVUEs (not :mouse:)
+-   MVUEs (not )
 -   Standard errors and bootstrap standard errors
 
 ------------------------------------------------------------------------
 
-## Point Estimators :round_pushpin:
+## Point Estimators
 
 ::: callout-important
 **Definition.** A **point estimate** of a parameter $\theta$ is a single
@@ -1205,7 +1204,7 @@ value. Since it's computed from a random sample, it is itself a **random
 variable**.
 :::
 
-:question: *What’s the difference between a statistic and an estimator?*
+*What’s the difference between a statistic and an estimator?*
 
 ------------------------------------------------------------------------
 
@@ -1242,11 +1241,11 @@ $$
 :::
 
 ::: fragment
-:speech_balloon: *Why does this decomposition matter when comparing
+*Why does this decomposition matter when comparing
 estimators?*
 :::
 
-## Unbiased Estimators :dart:
+## Unbiased Estimators
 
 ::: callout-important
 **Definition.**\
@@ -1258,7 +1257,7 @@ $$
 If not, the bias is: $\text{Bias}(\hat{\theta}) =E(\hat{\theta}-\theta)$
 :::
 
-## :trophy: Hall of Fame of Unbiased Estimators
+## Hall of Fame of Unbiased Estimators
 
 -   Sample mean $\bar{X}$ is an unbiased estimator of $\mu$ from a
     normal distribution.
@@ -1272,7 +1271,7 @@ If not, the bias is: $\text{Bias}(\hat{\theta}) =E(\hat{\theta}-\theta)$
 
 ##  {.smaller}
 
-### Sample Variance: A Setup for Unbiasedness :abacus:
+### Sample Variance: A Setup for Unbiasedness
 
 We define the **sample variance** as: $$
 S^2 = \frac{1}{n - 1} \sum_{i=1}^n (X_i - \bar{X})^2
@@ -1286,13 +1285,13 @@ We’ll show that: $$
 E(S^2) = \sigma^2
 $$ So $S^2$ is an **unbiased estimator** of population variance!
 
-:brain: Hint: this involves expanding $(X_i - \bar{X})^2$ and working
+Hint: this involves expanding $(X_i - \bar{X})^2$ and working
 with expectations.
 :::
 
 ------------------------------------------------------------------------
 
-## Estimators with Minimum Variance :brain:
+## Estimators with Minimum Variance
 
 ::: callout-tip
 **Definition.**\
@@ -1300,16 +1299,16 @@ An unbiased estimator with the **lowest variance** among all unbiased
 estimators is called the **Minimum Variance Unbiased Estimator (MVUE)**.
 :::
 
-## Theorem (:gem: MVUE for the Mean)
+## Theorem ( MVUE for the Mean)
 
 Let $X_1, \dots, X_n \sim \text{iid}(\mu, \sigma^2)$.\
 Then $\hat{\theta} = \bar{X}$ is the **MVUE** of $\mu$.
 
 ::: fragment
-:eight_spoked_asterisk: *Minimum variance estimators do more with less!*
+*Minimum variance estimators do more with less!*
 :::
 
-## Standard Error :straight_ruler: {.smaller}
+## Standard Error  {.smaller}
 
 ::: callout-note
 **Definition.** The **standard error** of an estimator $\hat{\theta}$
@@ -1325,13 +1324,13 @@ standard error**:
 
 $$\hat{\sigma}_{\hat{\theta}}$$
 
-:hammer_and_wrench: Used to construct confidence intervals and assess
+Used to construct confidence intervals and assess
 estimator precision.
 :::
 
 ------------------------------------------------------------------------
 
-## Parametric Bootstrap :repeat:
+## Parametric Bootstrap
 
 :::: callout-note
 **Motivation.**\
@@ -1341,7 +1340,7 @@ What if we want to estimate the standard error of an estimator, but:
 -   The sampling distribution is too complex to handle analytically?
 
 ::: fragment
-:arrow_right: **Enter the Bootstrap!** It uses the **plug-in
+→ **Enter the Bootstrap!** It uses the **plug-in
 principle**:
 
 -   *Our sample data informs a model for the population, from which we
@@ -1351,7 +1350,7 @@ principle**:
 
 ------------------------------------------------------------------------
 
-## What is the Parametric Bootstrap? :repeat:
+## What is the Parametric Bootstrap?
 
 :::: callout-note
 Instead of resampling from the data directly, we:
@@ -1385,7 +1384,7 @@ bootstrap** if we resample the observed data.
 Suppose we want to estimate the variability of $\hat{\theta}$,\
 but don’t have a closed-form for $\operatorname{Var}(\hat{\theta})$.
 
-:arrow_right: We simulate its sampling distribution.
+→ We simulate its sampling distribution.
 
 :::{.incremental}
 1.  Estimate parameter(s) $\hat{\theta}$ from original data.
@@ -1442,7 +1441,7 @@ cat("Parametric Bootstrap SE for sample mean:", round(boot_se, 3), "\n")
 
 ---
 
-## Summary :star2:
+## Summary
 
 -   A **point estimator** is a random variable computed from sample
     data.
@@ -1456,7 +1455,7 @@ cat("Parametric Bootstrap SE for sample mean:", round(boot_se, 3), "\n")
 
 # Section 6.2
 
-## :dart: Topics for Today
+## Topics for Today
 
 -   Define and apply the **Method of Moments**
 -   Understand and compute **Maximum Likelihood Estimators (MLEs)**
@@ -1465,7 +1464,7 @@ cat("Parametric Bootstrap SE for sample mean:", round(boot_se, 3), "\n")
 
 ------------------------------------------------------------------------
 
-## :round_pushpin: Motivation: Estimating Parameters
+## Motivation: Estimating Parameters
 
 > A central task in statistics: Use data to estimate unknown parameters
 > of a distribution.
@@ -1478,9 +1477,9 @@ cat("Parametric Bootstrap SE for sample mean:", round(boot_se, 3), "\n")
 
 ------------------------------------------------------------------------
 
-## :test_tube: Method of Moments (MoM) {.smaller}
+## Method of Moments (MoM) {.smaller}
 
-### :book: Definition
+### Definition
 
 Let $X_1,\dots,X_n \sim f(x;\theta_1,\dots,\theta_m)$\
 The *k*-th sample moment is:
@@ -1496,11 +1495,11 @@ $$
 M_k = E(X^k),\quad\text{for } k = 1,\dots,m
 $$
 
-:arrow_right: Solve the resulting system for $\theta_1,\dots,\theta_m$
+→ Solve the resulting system for $\theta_1,\dots,\theta_m$
 
 ------------------------------------------------------------------------
 
-## :bulb: Example: MoM for Exponential($\lambda$)
+## Example: MoM for Exponential($\lambda$)
 
 We have $X_1,\dots,X_n \sim \text{Exponential}(\lambda)$, and we know:
 
@@ -1512,7 +1511,7 @@ $$
 
 ------------------------------------------------------------------------
 
-## :abacus: Example: MoM for Uniform(0,$\theta$)
+## Example: MoM for Uniform(0,$\theta$)
 
 -   Population mean: $E(X) = \frac{\theta}{2}$
 
@@ -1520,14 +1519,14 @@ Set
 $\bar{X} = \frac{\theta}{2} \Rightarrow \hat{\theta}_{\text{MoM}} = 2\bar{X}$
 
 ::: {.callout-tip icon="true"}
-:white_check_mark: Simple, but doesn't always respect sample bounds.
+Simple, but doesn't always respect sample bounds.
 :::
 
 ------------------------------------------------------------------------
 
-## :chart_with_upwards_trend: Maximum Likelihood Estimation (MLE)
+## Maximum Likelihood Estimation (MLE)
 
-### :book: Definition
+### Definition
 
 Given observed data $x_1,\dots,x_n$, define the **likelihood** function:
 
@@ -1540,9 +1539,9 @@ MLEs are the parameter values $\hat{\theta}_1,\dots,\hat{\theta}_m$ that
 
 ------------------------------------------------------------------------
 
-## :pencil2: Let's Visualize: Likelihood with Bernoulli {.smaller}
+## Let's Visualize: Likelihood with Bernoulli {.smaller}
 
-:abacus: Suppose $X_1,\dots,X_n \sim \text{Bernoulli}(p)$
+Suppose $X_1,\dots,X_n \sim \text{Bernoulli}(p)$
 
 ::: incremental
 -   Write the likelihood: $$
@@ -1562,7 +1561,7 @@ MLEs are the parameter values $\hat{\theta}_1,\dots,\hat{\theta}_m$ that
 
 ------------------------------------------------------------------------
 
-## :abacus: Why Use Log-Likelihood?
+## Why Use Log-Likelihood?
 
 > Logarithms turn products into sums!
 
@@ -1573,14 +1572,14 @@ $$
 $$
 
 ::: fragment
-:white_check_mark: Easier algebra and numeric stability\
-:white_check_mark: Easier to differentiate\
-:white_check_mark: Same location of maximum
+Easier algebra and numeric stability\
+Easier to differentiate\
+Same location of maximum
 :::
 
 ------------------------------------------------------------------------
 
-## :speech_balloon: Try It! MLE for Bernoulli {.smaller}
+## Try It! MLE for Bernoulli {.smaller}
 
 Let $X_1,\dots,X_n \sim \text{Bernoulli}(p)$
 
@@ -1601,12 +1600,12 @@ Let $X_1,\dots,X_n \sim \text{Bernoulli}(p)$
 ::: fragment
 > Differentiate and solve for $p$ that maximizes $\ell(p)$.
 
-:arrow_right: $\hat{p} = \bar{X}$
+→ $\hat{p} = \bar{X}$
 :::
 
 ------------------------------------------------------------------------
 
-## :abacus: MLE for Normal($\mu$, $\theta$) — Setup {.smaller}
+## MLE for Normal($\mu$, $\theta$) — Setup {.smaller}
 
 Let $X_1, \dots, X_n \sim \text{Normal}(\mu, \theta)$, where $\mu$ is
 the mean and $\theta$ is the variance.
@@ -1621,7 +1620,7 @@ the mean and $\theta$ is the variance.
 
 ------------------------------------------------------------------------
 
-## :abacus: MLE for Normal($\mu$, $\theta$) — Log-likelihood
+## MLE for Normal($\mu$, $\theta$) — Log-likelihood
 
 $$
 \ell(\mu, \theta) = -\frac{n}{2} \ln(2\pi) - \frac{n}{2} \ln(\theta) - \frac{1}{2\theta} \sum_{i=1}^n (x_i - \mu)^2
@@ -1633,7 +1632,7 @@ To find MLEs, differentiate w.r.t. $\mu$ and $\theta$.
 
 ------------------------------------------------------------------------
 
-## :abacus: MLE for $\mu$ (first derivative)
+## MLE for $\mu$ (first derivative)
 
 Differentiate $\ell$ w.r.t. $\mu$: $$
 \frac{\partial \ell}{\partial \mu} = \frac{1}{\theta} \sum_{i=1}^n (x_i - \mu)
@@ -1647,7 +1646,7 @@ $$
 
 ------------------------------------------------------------------------
 
-## :abacus: MLE for $\theta$ (first derivative)
+## MLE for $\theta$ (first derivative)
 
 Differentiate $\ell$ w.r.t. $\theta$: $$
 \frac{\partial \ell}{\partial \theta} = -\frac{n}{2\theta} + \frac{1}{2\theta^2} \sum_{i=1}^n (x_i - \mu)^2
@@ -1661,7 +1660,7 @@ $$
 
 ------------------------------------------------------------------------
 
-## :white_check_mark: MLEs for Normal($\mu$, $\sigma^2$ ) {.smaller}
+## MLEs for Normal($\mu$, $\sigma^2$ ) {.smaller}
 
 -   MLE for mean: $$
     \hat{\mu} = \bar{X}
@@ -1679,7 +1678,7 @@ which uses $n - 1$ in the denominator.
 
 ------------------------------------------------------------------------
 
-## :speech_balloon: Try It! MLE for Uniform[0,$\theta$] {.smaller}
+## Try It! MLE for Uniform[0,$\theta$] {.smaller}
 
 Let $X_1,\dots,X_n \sim \text{Uniform}[0,\theta]$
 
@@ -1698,7 +1697,7 @@ Let $X_1,\dots,X_n \sim \text{Uniform}[0,\theta]$
 :::
 
 ::: fragment
-> :warning: Not equal to MoM!Respects bounds.
+>  Not equal to MoM!Respects bounds.
 :::
 
 ::: notes
@@ -1707,14 +1706,14 @@ What happens if we have an open interval rather than closed?
 
 ------------------------------------------------------------------------
 
-## :blue_book: Properties of MLEs
+## Properties of MLEs
 
 ### The Invariance Principle
 
 > If $\hat{\theta}$ is the MLE of $\theta$,\
 > then $h(\hat{\theta})$ is the MLE of $h(\theta)$
 
-:brain: Examples:\
+Examples:\
 
 -   If $\hat{\lambda}$ is the MLE for exponential rate, then
     $\hat{\mu} = 1 / \hat{\lambda}$ is MLE for mean
@@ -1723,9 +1722,9 @@ What happens if we have an open interval rather than closed?
 
 ------------------------------------------------------------------------
 
-## :mag: Large Sample Behavior of MLEs {.smaller}
+## Large Sample Behavior of MLEs {.smaller}
 
-### :book: Proposition
+### Proposition
 
 Under general conditions, as $n \to \infty$, the MLE:
 
@@ -1742,7 +1741,7 @@ Under general conditions, as $n \to \infty$, the MLE:
 
 ------------------------------------------------------------------------
 
-## :warning: Caution
+## Caution
 
 ::: callout-warning
 -   **Not every parameter has an MLE!**
@@ -1756,7 +1755,7 @@ Under general conditions, as $n \to \infty$, the MLE:
 
 ------------------------------------------------------------------------
 
-## :question: Quick Check-in
+## Quick Check-in
 
 Which of the following are **true** about MLEs?
 
@@ -1772,7 +1771,7 @@ Which of the following are **true** about MLEs?
 
 ------------------------------------------------------------------------
 
-### :white_check_mark: Summary: What Did We Learn About Estimation? {.smaller}
+### Summary: What Did We Learn About Estimation? {.smaller}
 
 -   **MoM** gives us a simple, intuitive way to estimate parameters by
     aligning the sample with theoretical moments—but it doesn't always

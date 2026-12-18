@@ -1,0 +1,338 @@
+---
+title: "<span style='font-size:.9em'>Section 7.2: Large-Sample Confidence Intervals for a Population Mean and Proportion</span>"
+subtitle: "Mathematical Statistics"
+author: "MATH 365"
+format:
+  revealjs:
+    chalkboard: true
+    theme: [default, custom.scss]
+    toc: false
+    toc-depth: 1
+    reveal-options:
+      slideNumber: true
+    html-math-method: mathjax
+    incremental: false
+    transition: fade
+    preview-links: auto
+    notes: true
+title-slide-attributes:
+  data-background-color: "#EA6820"
+from: markdown+emoji
+execute:
+  echo: true
+  cache: false
+editor:
+  markdown:
+    wrap: 72
+---
+
+## Review from Section 7.1 :brain:
+
+::: incremental
+-   What makes a **confidence interval** different from a regular
+    interval estimate?
+-   What conditions did we assume in Section 7.1?
+-   What pivotal quantity do we use when $\sigma$ is known?
+:::
+
+------------------------------------------------------------------------
+
+## Reflecting on Known $\sigma$ :speech_balloon: {.smaller}
+
+::: incremental
+-   What are the **limitations** of assuming a known population standard
+    deviation?
+-   How often do we actually **know** $\sigma$ in practice?
+:::
+
+:::: fragment
+::: callout-note
+Today we'll explore what happens when we don't assume a normal
+population, and when $\sigma$ or $p$ is **estimated from the data**.
+:::
+::::
+
+------------------------------------------------------------------------
+
+## Example: Pizza Delivery Times :pizza: {.smaller}
+
+> A local pizza shop promises “30 minutes or less” delivery.\
+> You randomly sample 60 deliveries over a month and find:
+
+-   Sample mean delivery time: $\bar{x} = 34.2$ minutes\
+-   Sample standard deviation: $s = 6.5$ minutes\
+-   Sample size: $n = 60$
+
+::: fragment
+We want a 95% confidence interval for the **true average delivery time**
+$\mu$ when the population standard deviation $\sigma$ is unknown.
+:::
+
+::: fragment
+:question: What is the likely shape of the distribution of pizza
+delivery times?
+:::
+
+------------------------------------------------------------------------
+
+## Proposition for Large-Sample CIs :straight_ruler: {.smaller}
+
+Let $X_1, X_2, \dots, X_n$ be a random sample from a population with
+mean $\mu$ and unknown $\sigma.$
+
+If $n$ is large, the standardized statistic $$
+Z = \frac{\overline{X} - \mu}{S / \sqrt{n}}
+$$ has approximately a **standard normal** distribution. Why?
+
+::: fragment
+Then: $$
+\bar{x} \pm z_{\alpha/2} \cdot \frac{s}{\sqrt{n}}
+$$ is a **large-sample confidence interval** for $\mu$, even when the
+population distribution is not normal.
+:::
+
+------------------------------------------------------------------------
+
+## When Is “Large” Large Enough? :thinking:
+
+::: incremental
+-   Rule of thumb: $n > 40$ is often sufficient
+-   Why do you think **larger** $n$ helps in justifying normality?
+-   What could go wrong with small samples?
+:::
+
+:::: fragment
+::: callout-note
+This approach can be extended to estimate other parameters.
+:::
+::::
+
+------------------------------------------------------------------------
+
+## A General Large-Sample Confidence Interval :bulb: {.smaller}
+
+Suppose $\hat{\theta}$ is an estimator for $\theta$ and
+
+-   It’s approximately normally distributed
+
+-   It’s (at least approximately) unbiased
+
+-   We can estimate the standard deviation of the estimator
+    $\sigma_{\hat{\theta}}$
+
+Then the interval: $$
+\hat{\theta} \pm z_{\alpha/2} \cdot \hat{\sigma}_{\hat{\theta}}
+$$ is approximately a $100(1 - \alpha)\%$ large-sample CI for $\theta$.
+
+------------------------------------------------------------------------
+
+## Wald Intervals
+
+::: callout-note
+This large-sample confidence interval is often called the **Wald
+interval**, named after Abraham Wald. It applies the normal
+approximation to the sampling distribution of the estimator.
+
+> See: Wald, A. (1943). *Tests of statistical hypotheses concerning
+> several parameters when the number of observations is large*.
+> Transactions of the American Mathematical Society, 54(3), 426–482.
+:::
+
+------------------------------------------------------------------------
+
+## Example 7.8: Ignition of Substrate :fire:
+
+> Researchers conducted 48 trials to test whether a specific type of
+> substrate would ignite when exposed to a lighted cigarette, observing
+> 16 ignitions. From *J. of Testing and Eval.*, 1997
+
+A study reported:   
+- $n = 48$ trials   
+- $x = 16$ ignitions   
+- $\hat{p} = 16/48 = 0.333$  
+
+We want a 95% confidence interval for the true proportion $p$ of
+ignitions.  
+
+------------------------------------------------------------------------
+
+## Confidence Interval for a Proportion :bar_chart: {.smaller}
+
+Let $p$ be the true proportion of “successes” in a population.\
+Given a sample of $n$ individuals with $X$ successes, define: $$
+\hat{p} = \frac{X}{n}
+$$
+
+Then: $$
+P\left(-z_{\alpha/2} < \frac{\hat{p} - p}{\sqrt{\hat{p}(1 - \hat{p})/n}} < z_{\alpha/2}\right) \approx 1 - \alpha
+$$
+
+yields the Wald approximate CI for $p$: $$
+\hat{p} \pm z_{\alpha/2} \cdot \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}
+$$
+
+------------------------------------------------------------------------
+
+## Wald Interval :abacus:
+
+Using the formula: $$
+\hat{p} \pm z_{\alpha/2} \cdot \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}
+$$
+
+Plug in value to obtain the Wald interval:
+
+
+::: notes
+(.200, .466)
+:::
+
+------------------------------------------------------------------------
+
+## The Score CI for a Proportion :abacus: {.smaller}
+
+The pivotal quantity approach to creating a confidence interval using
+
+$$
+Z=\frac{\hat p-p}{\sqrt{\frac{p(1-p)}{n}}}
+$$
+
+:::{.fragment}
+
+yields the **score confidence interval for $p$**: 
+$$
+\tilde{p} \pm z_{\alpha/2} \cdot \sqrt{\frac{\hat{p}(1 - \hat{p})}{n} + \frac{z_{\alpha/2}^2}{4n^2}} \Bigg/ \left(1 + \frac{z_{\alpha/2}^2}{n}\right)
+$$
+
+:::
+
+
+:::{.fragment}
+
+where we define: 
+$$
+\tilde{p} = \frac{\hat{p} + z_{\alpha/2}^2 / (2n)}{1 + z_{\alpha/2}^2 / n}
+$$
+
+:::
+
+
+
+--- 
+
+## Notes on the Score Interval {.smaller}
+
+
+::: callout-note
+Often preferred for small/moderate sample sizes or when $\hat{p}$ is
+near 0 or 1.
+:::
+
+:::{.fragment}
+
+::: callout-note
+For 95% confidence, the **score interval** simplifies closely to the **plus-four interval**,  
+which adds 2 successes and 2 failures before computing $\hat{p}$.
+
+✅ This makes it easy to approximate the score CI by using:  
+$$
+\tilde{p} = \frac{x + 2}{n + 4}
+$$  
+and applying the standard Wald formula with this adjusted proportion.
+:::
+
+
+:::
+
+------------------------------------------------------------------------
+
+### Example: Computing the Score CI in R 
+
+``` r
+prop.test(16, 48, correct = FALSE)
+```
+
+``` text
+1-sample proportions test without continuity correction
+
+data:  16 out of 48
+95 percent confidence interval:
+  0.2168 to 0.4750
+sample estimates:
+  p 
+0.3333
+```
+
+::: callout-tip
+Be sure to use `correct = FALSE` to compute the score CI
+shown in the textbook.
+:::
+
+------------------------------------------------------------------------
+
+## Sample Size for a Proportion
+
+To achieve margin of error $ME$, I prefer to use the simpler Wald approach and solve for $n$: 
+$$
+n = \left(\frac{z_{\alpha/2}}{ME}\right)^2 \hat{p} \hat{q}
+$$
+
+where $\hat p$ is a "guess" value for $p$ and  $\hat{q} = 1 - \hat{p}$.
+
+
+:::{.fragment}
+
+If no prior info is available, use $\hat{p} = 0.5$ to be conservative:
+$$
+n \approx \left(\frac{1}{ME}\right)^2
+$$
+
+:::
+
+---
+
+## Example 7.8: Sample Size via Wald Interval 
+
+To ensure a 95% confidence interval for $p$ has width $ME = 0.05$,  
+we can use the Wald interval sample size formula:
+
+$$
+n = \left(\frac{z_{\alpha/2}}{ME}\right)^2 \hat{p} \hat{q}
+$$
+
+:::{.fragment}
+
+With  $\hat{p} = 0.333$, $\hat{q} = 0.667$,  $z_{\alpha/2} = 1.96$ and  $ME = 0.05$:
+
+$$
+n = \left(\frac{1.96}{.05}\right)^2 (.333)(.667) \approx \boxed{342}
+$$
+
+:::
+
+:::{.fragment}
+
+How would this change if we had no idea about the value of $p$?
+
+:::
+
+:::{.notes}
+$\hat p=.5$ for a guess yields, $n=385$.
+:::
+
+
+
+------------------------------------------------------------------------
+
+## Summary :pushpin:
+
+::: incremental
+:white_check_mark: CIs for a mean:
+$\bar{x} \pm z_{\alpha/2} \cdot s/\sqrt{n}$ (if $n$ large)\
+:white_check_mark: CIs for a proportion:
+$\hat{p} \pm z_{\alpha/2} \cdot \sqrt{\hat{p}(1 - \hat{p})/n}$\
+:white_check_mark: Score CI adjusts for small/moderate $n$ or extreme
+$\hat{p}$\
+:white_check_mark: Sample size formulas help us plan for precision\
+:white_check_mark: Central Limit Theorem justifies use of the normal
+distribution
+:::

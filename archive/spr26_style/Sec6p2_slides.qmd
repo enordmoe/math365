@@ -1,0 +1,414 @@
+---
+title: "Section 6.2: Methods of Point Estimation"
+subtitle: "Mathematical Statistics"
+author: "MATH 365"
+format:
+  revealjs:
+    chalkboard: true
+    theme: [default, custom.scss]
+    toc: false
+    toc-depth: 1
+    reveal-options:
+      slideNumber: true
+    html-math-method: mathjax
+    incremental: false
+    transition: fade
+    preview-links: auto
+    notes: true
+title-slide-attributes:
+  data-background-color: "#EA6820"
+from: markdown+emoji
+execute:
+  echo: true
+  cache: false
+editor:
+  markdown:
+    wrap: 72
+---
+
+## :dart: Topics for Today
+
+-   Define and apply the **Method of Moments**
+-   Understand and compute **Maximum Likelihood Estimators (MLEs)**
+-   Explore **large-sample properties** of MLEs
+-   Visualize likelihood with **Desmos** and interpret maximization
+
+------------------------------------------------------------------------
+
+## :round_pushpin: Motivation: Estimating Parameters
+
+> A central task in statistics: Use data to estimate unknown parameters
+> of a distribution.
+
+-   Given a sample $X_1,\dots,X_n \sim f(x;\theta_1,\dots,\theta_m)$,
+    how do we estimate the parameters?
+    
+::: {.fragment}
+
+-   Two classic techniques:
+    -   Method of Moments
+    -   Maximum Likelihood Estimation
+
+:::
+
+------------------------------------------------------------------------
+
+## :test_tube: Method of Moments (MoM) {.smaller}
+
+### :book: Definition
+
+Let $X_1,\dots,X_n \sim f(x;\theta_1,\dots,\theta_m)$\
+The *k*-th sample moment is:
+
+$$
+M_k = \frac{1}{n} \sum_{i=1}^n X_i^k
+$$
+
+Match the first $m$ sample moments with the corresponding population
+moments:
+
+$$
+M_k = E(X^k),\quad\text{for } k = 1,\dots,m
+$$
+
+:arrow_right: Solve the resulting system for $\theta_1,\dots,\theta_m$
+
+------------------------------------------------------------------------
+
+## :bulb: Example: MoM for Exponential($\lambda$)
+
+We have $X_1,\dots,X_n \sim \text{Exponential}(\lambda)$, and we know:
+
+-   Population mean: $E(X) = \frac{1}{\lambda}$
+
+::: {.fragment}
+
+
+Moment equation:
+$$
+\frac{1}{n} \sum X_i = \frac{1}{\lambda} \quad \Rightarrow \quad \hat{\lambda}_{\text{MoM}} = \frac{1}{\bar{X}}
+$$
+
+:::
+
+------------------------------------------------------------------------
+
+## :abacus: Example: MoM for Uniform(0,$\theta$)
+
+-   Population mean: $E(X) = \frac{\theta}{2}$
+
+Set
+$\bar{X} = \frac{\theta}{2} \Rightarrow \hat{\theta}_{\text{MoM}} = 2\bar{X}$
+
+::: {.callout-tip icon="true"}
+:white_check_mark: Simple, but doesn't always respect sample bounds.
+:::
+
+------------------------------------------------------------------------
+
+## :chart_with_upwards_trend: Maximum Likelihood Estimation (MLE)
+
+### :book: Definition
+
+Given observed data $x_1,\dots,x_n$, define the **likelihood** function:
+
+$$
+L(\theta_1,\dots,\theta_m) = f(x_1,\dots,x_n;\theta_1,\dots,\theta_m)
+$$
+
+MLEs are the parameter values $\hat{\theta}_1,\dots,\hat{\theta}_m$ that
+**maximize** the likelihood.
+
+------------------------------------------------------------------------
+
+## {.smaller}
+### ✏️ Let's Visualize: Likelihood with Bernoulli 
+
+
+* Suppose $X_1, \ldots, X_n \stackrel{iid}{\sim} \text{Bernoulli}(p)$ with observed data $x_1, \ldots, x_n$ equal to 0 or 1.
+
+- The **likelihood function** treats the data as fixed and $p$ as varying:
+
+$$L(p) = \prod_{i=1}^n p^{x_i}(1-p)^{1-x_i}$$
+
+::: {.fragment}
+
+
+Sum exponents to get:
+
+$$
+L(p) = p^{\sum x_i}(1-p)^{n-\sum x_i}
+$$
+
+
+
+
+- $\sum x_i$ = number of 1s (successes), $\quad n - \sum x_i$ = number of 0s (failures)
+
+:::
+
+::: {.fragment}
+
+
+-   Try this in [the web applet](applets/bernoulli_likelihood.html  ):
+
+:::
+
+------------------------------------------------------------------------
+
+## :clipboard: MLE: A Four-Step Template {.smaller}
+
+| Step | Action |
+|------|--------|
+| 1 | Write the likelihood: $L(\theta) = \prod_{i=1}^n f(x_i;\,\theta)$ |
+| 2 | Take the log-likelihood: $\ell(\theta) = \ln L(\theta)$; simplify |
+| 3 | Differentiate $\ell(\theta)$; set equal to zero |
+| 4 | Solve for $\hat{\theta}$; verify it is a maximum |
+
+: {tbl-colwidths="[15,85]"}
+
+::: {.fragment}
+
+<br>
+<br>
+
+::: {.callout-tip}
+Steps 3 and 4 assume the maximum occurs in the **interior** of the
+parameter space. We'll see a case soon where that isn't true.
+:::
+
+:::
+
+------------------------------------------------------------------------
+
+
+
+## :speech_balloon: Try It! MLE for Bernoulli {.smaller}
+
+Let $X_1,\dots,X_n \sim \text{Bernoulli}(p)$
+
+::: fragment
+-   Likelihood:\
+    $$
+    L(p) = p^{\sum X_i} (1 - p)^{n - \sum X_i}
+    $$
+:::
+
+::: fragment
+-   Log-likelihood:\
+    $$
+    \ell(p) = \sum X_i \ln p + \left(n - \sum X_i \right) \cdot \ln(1 - p)
+    $$
+:::
+
+::: fragment
+> Differentiate and solve for $p$ that maximizes $\ell(p)$.
+
+:arrow_right: $\hat{p} = \bar{X}$
+:::
+
+------------------------------------------------------------------------
+
+
+## :abacus: Why Use Log-Likelihood?
+
+> Logarithms turn products into sums!
+
+Instead of maximizing $L(\theta)$, we often maximize:
+
+$$
+\ell(\theta) = \ln L(\theta)
+$$
+
+::: fragment
+
+:white_check_mark: Same location of maximum\
+:white_check_mark: Easier to differentiate\   
+:white_check_mark: Easier algebra and numeric stability  
+
+:::
+
+
+
+------------------------------------------------------------------------
+
+## :abacus: MLE for Normal($\mu$, $\theta$) — Setup {.smaller}
+
+Let $X_1, \dots, X_n \sim \text{Normal}(\mu, \theta)$, where $\mu$ is
+the mean and $\theta$ is the variance.
+
+-   The density is: $$
+    f(x; \mu, \theta) = \frac{1}{\sqrt{2\pi\theta}} \exp\left(-\frac{(x - \mu)^2}{2\theta}\right)
+    $$
+
+-   The log-likelihood: $$
+    \ell(\mu, \theta)=\ln\left[\prod_{i=1}^n f(x_i; \mu, \theta) \right]= \sum_{i=1}^n \ln f(x_i; \mu, \theta)
+    $$
+
+------------------------------------------------------------------------
+
+## :abacus: MLE for Normal($\mu$, $\theta$) — Log-likelihood
+
+$$
+\ell(\mu, \theta) = -\frac{n}{2} \ln(2\pi) - \frac{n}{2} \ln(\theta) - \frac{1}{2\theta} \sum_{i=1}^n (x_i - \mu)^2
+$$
+
+::: fragment
+To find MLEs, differentiate w.r.t. $\mu$ and $\theta$.
+:::
+
+------------------------------------------------------------------------
+
+## :abacus: MLE for $\mu$ (first derivative)
+
+Differentiate $\ell$ w.r.t. $\mu$: $$
+\frac{\partial \ell}{\partial \mu} = \frac{1}{\theta} \sum_{i=1}^n (x_i - \mu)
+$$
+
+::: fragment
+Set derivative to zero: $$
+\sum (x_i - \mu) = 0 \Rightarrow \hat{\mu} = \bar{x}
+$$
+:::
+
+------------------------------------------------------------------------
+
+## :abacus: MLE for $\theta$ (first derivative)
+
+Differentiate $\ell$ w.r.t. $\theta$: $$
+\frac{\partial \ell}{\partial \theta} = -\frac{n}{2\theta} + \frac{1}{2\theta^2} \sum_{i=1}^n (x_i - \mu)^2
+$$
+
+::: fragment
+Set derivative to zero and solve: $$
+\hat{\theta} = \frac{1}{n} \sum (x_i - \bar{x})^2
+$$
+:::
+
+------------------------------------------------------------------------
+
+## :white_check_mark: MLEs for Normal($\mu$, $\sigma^2$ ) {.smaller}
+
+-   MLE for mean: $$
+    \hat{\mu} = \bar{X}
+    $$
+
+-   MLE for variance: $$
+    \hat{\theta} = \hat\sigma^2= \frac{1}{n} \sum (X_i - \bar{X})^2
+    $$
+
+::: callout-tip
+Note: The variance estimator differs from the unbiased sample variance,
+which uses $n - 1$ in the denominator.
+:::
+
+
+------------------------------------------------------------------------
+
+## :speech_balloon: Try It! MLE for Uniform[0,$\theta$] {.smaller}
+
+Let $X_1,\dots,X_n \sim \text{Uniform}[0,\theta]$
+
+::: fragment
+-   Likelihood:\
+    $$
+    L(\theta) = \begin{cases} \theta^{-n} & \text{if } \theta \ge \max x_i \\ 0 & \text{otherwise} \end{cases}
+    $$
+:::
+
+::: fragment
+-   MLE:\
+    $$
+    \hat{\theta}_{\text{MLE}} = \max(x_1,\dots,x_n)
+    $$
+:::
+
+::: fragment
+> :warning: Not equal to MoM!Respects bounds.
+:::
+
+::: notes
+What happens if we have an open interval rather than closed?
+:::
+
+------------------------------------------------------------------------
+
+## :blue_book: Properties of MLEs
+
+### The Invariance Principle
+
+> If $\hat{\theta}$ is the MLE of $\theta$,\
+> then $h(\hat{\theta})$ is the MLE of $h(\theta)$
+
+:brain: Examples:\
+
+-   If $\hat{\lambda}$ is the MLE for exponential rate, then
+    $\hat{\mu} = 1 / \hat{\lambda}$ is MLE for mean
+-   If $s^2$ is the MLE for $\sigma^2$ for a Normal sample, then $s$ is
+    the MLE for $\sigma$.
+
+------------------------------------------------------------------------
+
+## :mag: Large Sample Behavior of MLEs {.smaller}
+
+### :book: Proposition
+
+Under general conditions, as $n \to \infty$, the MLE:
+
+-   Is **consistent**:\
+    $$
+    \hat{\theta} \xrightarrow{P} \theta
+    $$
+-   Is **approximately unbiased**:\
+    $$
+    E(\hat\theta)\approx \theta
+    $$
+-   Is exactly or approximately the Minimum Variance Unbiased Estimator
+    (MVUE)
+
+------------------------------------------------------------------------
+
+## :warning: Caution
+
+::: callout-warning
+-   **Not every parameter has an MLE!**
+
+-   Sometimes the likelihood doesn't have a maximum in the interior.
+
+-   Sometimes it doesn't exist!
+
+-   Check the **form** of the likelihood when possible!
+:::
+
+------------------------------------------------------------------------
+
+## :question: Quick Check-in
+
+Which of the following are **true** about MLEs?
+
+::: incremental
+1.  The MLE always equals the sample mean
+
+2.  The MLE maximizes the probability of observing your data
+
+3.  MLEs are always unbiased
+
+4.  The log-likelihood has the same maximum point as the likelihood
+:::
+
+------------------------------------------------------------------------
+
+### :white_check_mark: Summary: What Did We Learn About Estimation? {.smaller}
+
+-   **MoM** gives us a simple, intuitive way to estimate parameters by
+    aligning the sample with theoretical moments—but it doesn't always
+    yield optimal estimates.
+
+-   **MLE** takes a probabilistic approach: it finds the parameter
+    values that make the observed data most “plausible.” This method
+    uses the full shape of the distribution and becomes more powerful
+    with larger samples.
+
+-   We saw how **MLEs behave in the long run**—becoming more precise,
+    often unbiased, and having useful properties like invariance under
+    transformation.

@@ -5,7 +5,8 @@ author: "MATH 365"
 format:
   revealjs:
     chalkboard: true
-    theme: [default, custom.scss]
+    theme: [default, math365.scss]
+    footer: "MATH 365 · Mathematical Statistics"
     toc: false
     toc-depth: 1
     reveal-options:
@@ -15,8 +16,6 @@ format:
     transition: fade
     preview-links: auto
     notes: true
-title-slide-attributes:
-  data-background-color: "#EA6820"
 from: markdown+emoji
 execute:
   echo: true
@@ -125,7 +124,7 @@ center and spread (including trimmed mean) \* Five number summary \*
 Boxplot
 :::
 
-# Measures of Center {background-color="#FAD9C7"}
+# Measures of Center
 
 ## Mean
 
@@ -164,7 +163,7 @@ half larger.
 -   If $n$ is **odd**, median is the center value
 -   If $n$ is **even**, median is the **mean** of the two center values
 
-::: {.callout-tip icon="👉"}
+::: {.callout-tip}
 **Try this:** Investigate the properties of the Mean and Median using
 [Rossman-Chance
 applet](https://www.rossmanchance.com/applets/2021/descstats/Dotplot.htm)
@@ -190,7 +189,7 @@ In R:
 mean(cereal_data$Sodium, trim = 0.10)
 ```
 
-# Measures of Spread {background-color="#FAD9C7"}
+# Measures of Spread
 
 ## The Range
 
@@ -233,7 +232,7 @@ The **sample variance** is $s^2$.
 :::
 
 ::: fragment
-::: {.callout-tip icon="👉"}
+::: {.callout-tip}
 **Try this:** Use the [Rossman-Chance
 applet](https://www.rossmanchance.com/applets/2021/descstats/Dotplot.htm)
 to explore the properties of $s$.
@@ -321,7 +320,7 @@ Work through these together in R:
 **Hint:** `f <- fivenum(standing_times$Time)` then `fourth_spread <- f[4] - f[2]`
 :::
    
-# More Options for Subgroup Analysis {background-color="#FAD9C7"}
+# More Options for Subgroup Analysis
 
 ## Data Set: Breakfast Cereal Sodium {.smaller}
 
@@ -366,10 +365,10 @@ aggregate(Sodium ~ Cereal, cereal_data, function(x) c(mean = mean(x), sd = sd(x)
 ```
 
 ::: fragment
--   :white_check_mark: `tapply()` → compact results, one stat at a time,
+-    `tapply()` → compact results, one stat at a time,
     useful in scripting
--   :white_check_mark: `by()` → readable summaries for each group
--   :white_check_mark: `aggregate()` → clean tabular format, good for
+-    `by()` → readable summaries for each group
+-    `aggregate()` → clean tabular format, good for
     displaying multiple summaries together
 :::
 
@@ -445,7 +444,7 @@ par(op)
 
 
 
-# Practice Exercises {background-color="#E3F2FD"}
+# Practice Exercises
 
 Analyze the built-in **iris** data set.
 
@@ -456,7 +455,7 @@ Analyze the built-in **iris** data set.
 
 -   Explore the relationship between petal width and species.
 
-## Summary: Measures of Location and Spread {.smaller background-color="#E8F5E9"}
+## Summary: Measures of Location and Spread {.smaller}
 
 -   The **mean** minimizes squared deviations but is **sensitive to
     outliers**
