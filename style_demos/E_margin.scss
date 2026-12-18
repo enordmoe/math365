@@ -1,0 +1,69 @@
+/* Option E: Margin notes -- Tufte-inspired: warm paper, serif text, labels hang in a left margin */
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Fira+Code:wght@400&display=swap');
+
+$paper:  #FFFFF8;
+$ink:    #111111;
+$accent: #8C3B1B;   /* deep rust, a quieter cousin of K orange */
+
+$body-bg: $paper;
+$body-color: $ink;
+$link-color: $accent;
+$font-family-sans-serif: "Newsreader", "ETBembo", Palatino, Georgia, serif;
+$font-family-monospace: "Fira Code", Consolas, monospace;
+$presentation-font-size-root: 40px;
+$presentation-heading-font: "Newsreader", Palatino, Georgia, serif;
+$presentation-heading-color: $ink;
+$presentation-heading-font-weight: 400;
+$presentation-h2-font-size: 1.5em;
+$code-block-bg: transparent;
+$code-block-border-color: #DDD8C8;
+
+/*-- scss:rules --*/
+.reveal h2 { font-style: italic; margin-bottom: 0.9em; }
+.reveal h3 { font-style: italic; font-weight: 400; color: $accent; }
+.reveal strong { font-weight: 500; color: $accent; }
+.reveal ul li::marker { content: "–  "; color: #999; }
+
+/* Title slide */
+#title-slide { text-align: left; }
+#title-slide .title { font-style: italic; font-weight: 400; font-size: 2.1em; line-height: 1.1; }
+#title-slide .subtitle { font-variant: small-caps; letter-spacing: 0.1em; color: $accent; font-size: 1em; }
+#title-slide .quarto-title-author-name { color: #666; font-style: italic; }
+
+.reveal section.title-slide h1 { font-style: italic; font-size: 1.8em; }
+.reveal section.title-slide h1::before {
+  content: "Investigation"; display: block; font-style: normal; font-variant: small-caps;
+  letter-spacing: 0.15em; font-size: 0.4em; color: $accent; margin-bottom: 0.6em;
+}
+
+/* Definitions: label hangs in a left margin column, text to the right */
+.reveal div.callout.callout-note {
+  display: block; background: transparent; border: none; box-shadow: none; padding: 0; margin: 0.8em 0;
+}
+.reveal div.callout .callout-icon-container { display: none; }
+.reveal div.callout.callout-note div.callout-body {
+  display: grid; grid-template-columns: 24% 1fr; column-gap: 1.2em; align-items: start;
+}
+.reveal div.callout.callout-note.callout-style-default div.callout-title {
+  background: transparent; padding: 0; text-align: right; border-right: 1px solid #C9C3B2; padding-right: 0.8em;
+}
+.reveal div.callout.callout-note.callout-style-default div.callout-title p {
+  color: $accent; font-variant: small-caps; letter-spacing: 0.06em; font-weight: 400; font-size: 0.9em; margin: 0.15em 0; line-height: 1.25;
+}
+.reveal div.callout .callout-content { padding: 0; }
+
+.reveal blockquote {
+  background: none; box-shadow: none; border: none; width: 85%; margin-left: 0;
+  font-style: italic; font-size: 1.1em; padding: 0 0 0 1.2em; border-left: 1px solid #C9C3B2;
+}
+.reveal .slide-number { background: transparent; color: #888; font-family: "Newsreader", serif; font-style: italic; }
+.reveal .progress { color: $accent; height: 2px; }
+
+.tiny { font-size: 60% !important; line-height: 1.2; }
+.MathJax .mtext { font-family: inherit !important; }
+
+/* Shared fixes */
+.reveal .slides section > h2:empty { display: none; }
+#title-slide .quarto-title-authors { justify-content: flex-start; text-align: left; }
+.reveal div.callout div.callout-title p strong { color: inherit; font-weight: inherit; }
