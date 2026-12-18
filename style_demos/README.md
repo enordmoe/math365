@@ -20,3 +20,7 @@ other decks by swapping the theme line and removing heading emoji.
 print-friendly theorem blocks borrowed from C. Use `::: {.callout-important title="Theorem"}`
 for a theorem/proposition block; definitions stay `.callout-note`. The deck has one extra demo
 slide ("Result: Sampling Distribution of p-hat") to show a block. Printing drops the ivory to white.
+
+**Option G (notes):** `Sec5p3_G_notes.qmd` + `G_notes.scss`. A quieter F: white page, same serif,
+plain bold "Definition"/"Theorem" labels, no orange, thin light box only for key results
+(`.callout-important`). Same extra demo slide as F.

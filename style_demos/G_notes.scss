@@ -1,0 +1,66 @@
+/* Option G: Notes -- a quieter F. White page, serif type, plain bold labels,
+   thin light boxes only around key results. Meant to read like a professor's own notes. */
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Fira+Code:wght@400;500&display=swap');
+
+$navy:   #1F2A44;
+$ink:    #222226;
+$rule:   #D4D6DB;
+
+$body-bg: #FFFFFF;
+$body-color: $ink;
+$link-color: #2B4C8C;
+$font-family-sans-serif: "Source Serif 4", Georgia, serif;
+$font-family-monospace: "Fira Code", Menlo, monospace;
+$presentation-font-size-root: 38px;
+$presentation-heading-font: "Source Serif 4", Georgia, serif;
+$presentation-heading-color: $navy;
+$presentation-heading-font-weight: 600;
+$presentation-h2-font-size: 1.45em;
+$code-block-bg: #F6F6F7;
+$code-block-border-color: #E4E5E8;
+
+/*-- scss:rules --*/
+.reveal h2 { padding-bottom: 0.2em; border-bottom: 1px solid $rule; margin-bottom: 0.9em; }
+.reveal h3 { color: $navy; font-weight: 600; }
+.reveal strong { font-weight: 600; }
+
+/* Title slide: plain, left aligned */
+#title-slide { text-align: left; }
+#title-slide .title { color: $navy; font-size: 2.1em; line-height: 1.15; }
+#title-slide .subtitle { color: #555; font-style: italic; font-size: 1.05em; }
+#title-slide .quarto-title-authors { justify-content: flex-start; text-align: left; }
+#title-slide .quarto-title-author-name { color: #555; }
+
+.reveal section.title-slide h1 { color: $navy; font-weight: 600; font-size: 1.8em; }
+
+/* Definitions: bold label, upright text, no box */
+.reveal div.callout.callout-note {
+  background: transparent; border: none; box-shadow: none; border-radius: 0; padding: 0; margin: 0.6em 0;
+}
+.reveal div.callout .callout-icon-container { display: none; }
+.reveal div.callout.callout-style-default div.callout-title { background: transparent !important; padding: 0; }
+.reveal div.callout.callout-style-default div.callout-title p {
+  color: $ink; font-weight: 600; font-size: 1em; margin: 0 0 0.2em 0;
+}
+.reveal div.callout div.callout-title p strong { color: inherit; font-weight: inherit; }
+.reveal div.callout .callout-content { padding: 0; }
+
+/* Key results (callout-important): thin light box, same bold label */
+.reveal div.callout.callout-important {
+  background: transparent; border: 1px solid #B9BDC6; border-radius: 3px; box-shadow: none;
+  padding: 0.5em 0.8em; margin: 0.6em 0 0.9em;
+}
+.reveal .slides section div.callout.callout-important { font-size: 0.85em; }
+
+.reveal blockquote {
+  background: none; box-shadow: none; border-left: 2px solid $rule; width: 90%;
+  padding-left: 0.8em; font-style: italic; color: $ink;
+}
+.reveal .slide-number { background: transparent; color: #999; font-family: "Source Serif 4", serif; }
+.reveal .footer { color: #999; }
+.reveal .progress { color: #9AA0AA; height: 2px; }
+
+.reveal .slides section > h2:empty { display: none; }
+.tiny { font-size: 60% !important; line-height: 1.2; }
+.MathJax .mtext { font-family: inherit !important; }
