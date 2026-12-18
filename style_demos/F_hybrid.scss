@@ -1,0 +1,100 @@
+/* Option F: Hybrid -- Scholar (A) base, with light theorem blocks borrowed from C. Print-friendly. */
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Fira+Code:wght@400;500&display=swap');
+
+$navy:   #1F2A44;
+$accent: #C4551A;
+$ivory:  #FBF9F4;
+
+$body-bg: $ivory;
+$body-color: #26262B;
+$link-color: $accent;
+$font-family-sans-serif: "Source Serif 4", Georgia, serif;
+$font-family-monospace: "Fira Code", Menlo, monospace;
+$presentation-font-size-root: 38px;
+$presentation-heading-font: "Source Serif 4", Georgia, serif;
+$presentation-heading-color: $navy;
+$presentation-heading-font-weight: 600;
+$presentation-h2-font-size: 1.45em;
+$code-block-bg: #F3F0E8;
+$code-block-border-color: #E2DDD0;
+
+/*-- scss:rules --*/
+.reveal h2 {
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid rgba($navy, 0.25);
+  margin-bottom: 0.9em;
+}
+.reveal h3 { color: $navy; font-style: italic; font-weight: 400; }
+.reveal strong { color: $navy; }
+
+/* Title slide */
+#title-slide { text-align: left; }
+#title-slide .title { color: $navy; font-size: 2.1em; line-height: 1.15; }
+#title-slide .subtitle { color: $accent; font-style: italic; font-size: 1.1em; }
+#title-slide .subtitle::after {
+  content: ""; display: block; width: 3.5em; height: 2px; background: $accent; margin-top: 0.6em;
+}
+#title-slide .quarto-title-author-name { color: #555; letter-spacing: 0.08em; font-variant: small-caps; }
+
+/* Section slides */
+.reveal section.title-slide h1 { color: $navy; font-style: italic; font-weight: 400; font-size: 1.9em; }
+
+/* Definitions: textbook style, no icon, thin rules */
+.reveal div.callout.callout-note {
+  background: transparent;
+  border: none;
+  border-top: 1.5px solid $navy;
+  border-bottom: 1px solid rgba($navy, 0.3);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0.2em 0 0.4em 0;
+}
+.reveal div.callout .callout-icon-container { display: none; }
+.reveal div.callout.callout-note.callout-style-default div.callout-title { background: transparent; padding: 0; }
+.reveal div.callout.callout-note.callout-style-default div.callout-title p {
+  color: $accent; font-variant: small-caps; letter-spacing: 0.05em; font-size: 1.05em; margin: 0.3em 0;
+}
+.reveal div.callout .callout-content { padding: 0; font-style: italic; }
+.reveal div.callout .callout-content strong { font-style: normal; }
+
+.reveal blockquote {
+  background: none; box-shadow: none; border-left: 3px solid $accent;
+  width: 90%; font-style: italic; color: $navy; padding-left: 0.8em;
+}
+.reveal .slide-number { background: transparent; color: #888; font-family: "Source Serif 4", serif; }
+.reveal .footer { color: #888; font-variant: small-caps; letter-spacing: 0.06em; }
+.reveal .progress { color: $accent; }
+
+.tiny { font-size: 60% !important; line-height: 1.2; }
+.MathJax .mtext { font-family: inherit !important; }
+
+/* Shared fixes */
+.reveal .slides section > h2:empty { display: none; }
+#title-slide .quarto-title-authors { justify-content: flex-start; text-align: left; }
+.reveal div.callout div.callout-title p strong { color: inherit; font-weight: inherit; }
+
+/* Theorem / result blocks (callout-important): a light Beamer-style block.
+   Thin navy outline and a pale header band, no dark fills, so it prints well. */
+.reveal div.callout.callout-important {
+  background: #FFFFFF;
+  border: 1px solid rgba($navy, 0.55);
+  border-radius: 4px;
+  box-shadow: none;
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: 0.9em;
+}
+.reveal div.callout.callout-important.callout-style-default div.callout-title {
+  background: #EDEFF4; padding: 0.15em 0.75em; border-bottom: 1px solid rgba($navy, 0.25);
+}
+.reveal div.callout.callout-important.callout-style-default div.callout-title p {
+  color: $navy; font-variant: small-caps; letter-spacing: 0.05em; font-size: 1.05em; margin: 0.25em 0;
+}
+.reveal div.callout.callout-important .callout-content { padding: 0.45em 0.85em 0.55em; font-style: normal; font-size: 1em; }
+.reveal .slides section div.callout.callout-important { font-size: 0.85em; }
+
+/* Printing / PDF handouts: drop the ivory so pages stay white */
+@media print {
+  .reveal, .reveal .slides section, .reveal .slide-background { background: #FFFFFF !important; }
+}

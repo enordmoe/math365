@@ -15,3 +15,8 @@ Content differences from the original: emoji removed from headings, the barplot 
 matches each palette, `footer`/`slide-number` set in YAML, `from: markdown+emoji` dropped.
 Everything else is styling in the `.scss` file, so a chosen style can be applied to the
 other decks by swapping the theme line and removing heading emoji.
+
+**Option F (hybrid):** `Sec5p3_F_hybrid.qmd` + `F_hybrid.scss`. Scholar (A) base with light,
+print-friendly theorem blocks borrowed from C. Use `::: {.callout-important title="Theorem"}`
+for a theorem/proposition block; definitions stay `.callout-note`. The deck has one extra demo
+slide ("Result: Sampling Distribution of p-hat") to show a block. Printing drops the ivory to white.
