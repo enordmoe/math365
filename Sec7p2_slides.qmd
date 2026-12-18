@@ -5,7 +5,8 @@ author: "MATH 365"
 format:
   revealjs:
     chalkboard: true
-    theme: [default, custom.scss]
+    theme: [default, math365.scss]
+    footer: "MATH 365 · Mathematical Statistics"
     toc: false
     toc-depth: 1
     reveal-options:
@@ -15,8 +16,6 @@ format:
     transition: fade
     preview-links: auto
     notes: true
-title-slide-attributes:
-  data-background-color: "#EA6820"
 from: markdown+emoji
 execute:
   echo: true
@@ -26,7 +25,7 @@ editor:
     wrap: 72
 ---
 
-## Review from Section 7.1 :brain:
+## Review from Section 7.1
 
 ::: incremental
 -   What makes a **confidence interval** different from a regular
@@ -37,7 +36,7 @@ editor:
 
 ------------------------------------------------------------------------
 
-## Reflecting on Known $\sigma$ :speech_balloon: {.smaller}
+## Reflecting on Known $\sigma$  {.smaller}
 
 ::: incremental
 -   What are the **limitations** of assuming a known population standard
@@ -54,7 +53,7 @@ population, and when $\sigma$ or $p$ is **estimated from the data**.
 
 ------------------------------------------------------------------------
 
-## Example: Pizza Delivery Times :pizza: {.smaller}
+## Example: Pizza Delivery Times  {.smaller}
 
 > A local pizza shop promises “30 minutes or less” delivery.\
 > You randomly sample 60 deliveries over a month and find:
@@ -69,13 +68,13 @@ $\mu$ when the population standard deviation $\sigma$ is unknown.
 :::
 
 ::: fragment
-:question: What is the likely shape of the distribution of pizza
+What is the likely shape of the distribution of pizza
 delivery times?
 :::
 
 ------------------------------------------------------------------------
 
-## Proposition for Large-Sample CIs :straight_ruler: {.smaller}
+## Proposition for Large-Sample CIs  {.smaller}
 
 Let $X_1, X_2, \dots, X_n$ be a random sample from a population with
 mean $\mu$ and unknown $\sigma.$
@@ -93,7 +92,7 @@ population distribution is not normal.
 
 ------------------------------------------------------------------------
 
-## When Is “Large” Large Enough? :thinking:
+## When Is “Large” Large Enough?
 
 ::: incremental
 -   Rule of thumb: $n > 40$ is often sufficient
@@ -109,7 +108,7 @@ This approach can be extended to estimate other parameters.
 
 ------------------------------------------------------------------------
 
-## A General Large-Sample Confidence Interval :bulb: {.smaller}
+## A General Large-Sample Confidence Interval  {.smaller}
 
 Suppose $\hat{\theta}$ is an estimator for $\theta$ and
 
@@ -140,7 +139,7 @@ approximation to the sampling distribution of the estimator.
 
 ------------------------------------------------------------------------
 
-## Example 7.8: Ignition of Substrate :fire:
+## Example 7.8: Ignition of Substrate
 
 > Researchers conducted 48 trials to test whether a specific type of
 > substrate would ignite when exposed to a lighted cigarette, observing
@@ -156,7 +155,7 @@ ignitions.
 
 ------------------------------------------------------------------------
 
-## Confidence Interval for a Proportion :bar_chart: {.smaller}
+## Confidence Interval for a Proportion  {.smaller}
 
 Let $p$ be the true proportion of “successes” in a population.\
 Given a sample of $n$ individuals with $X$ successes, define: $$
@@ -173,7 +172,7 @@ $$
 
 ------------------------------------------------------------------------
 
-## Wald Interval :abacus:
+## Wald Interval
 
 Using the formula: $$
 \hat{p} \pm z_{\alpha/2} \cdot \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}
@@ -188,7 +187,7 @@ Plug in value to obtain the Wald interval:
 
 ------------------------------------------------------------------------
 
-## The Score CI for a Proportion :abacus: {.smaller}
+## The Score CI for a Proportion  {.smaller}
 
 The pivotal quantity approach to creating a confidence interval using
 
@@ -233,7 +232,7 @@ near 0 or 1.
 For 95% confidence, the **score interval** simplifies closely to the **plus-four interval**,  
 which adds 2 successes and 2 failures before computing $\hat{p}$.
 
-✅ This makes it easy to approximate the score CI by using:  
+This makes it easy to approximate the score CI by using:  
 $$
 \tilde{p} = \frac{x + 2}{n + 4}
 $$  
@@ -323,16 +322,16 @@ $\hat p=.5$ for a guess yields, $n=385$.
 
 ------------------------------------------------------------------------
 
-## Summary :pushpin:
+## Summary
 
 ::: incremental
-:white_check_mark: CIs for a mean:
+CIs for a mean:
 $\bar{x} \pm z_{\alpha/2} \cdot s/\sqrt{n}$ (if $n$ large)\
-:white_check_mark: CIs for a proportion:
+CIs for a proportion:
 $\hat{p} \pm z_{\alpha/2} \cdot \sqrt{\hat{p}(1 - \hat{p})/n}$\
-:white_check_mark: Score CI adjusts for small/moderate $n$ or extreme
+Score CI adjusts for small/moderate $n$ or extreme
 $\hat{p}$\
-:white_check_mark: Sample size formulas help us plan for precision\
-:white_check_mark: Central Limit Theorem justifies use of the normal
+Sample size formulas help us plan for precision\
+Central Limit Theorem justifies use of the normal
 distribution
 :::

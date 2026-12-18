@@ -5,7 +5,8 @@ author: "MATH 365"
 format:
   revealjs:
     chalkboard: true
-    theme: [default, custom.scss]
+    theme: [default, math365.scss]
+    footer: "MATH 365 · Mathematical Statistics"
     toc: false
     toc-depth: 1
     reveal-options:
@@ -15,8 +16,6 @@ format:
     transition: fade
     preview-links: auto
     notes: true
-title-slide-attributes:
-  data-background-color: "#EA6820"
 from: markdown+emoji
 execute:
   echo: true
@@ -26,7 +25,7 @@ editor:
     wrap: 72
 ---
 
-## :dart: Topics for Today
+## Topics for Today
 
 -   Define and apply the **Method of Moments**
 -   Understand and compute **Maximum Likelihood Estimators (MLEs)**
@@ -35,7 +34,7 @@ editor:
 
 ------------------------------------------------------------------------
 
-## :round_pushpin: Motivation: Estimating Parameters
+## Motivation: Estimating Parameters
 
 > A central task in statistics: Use data to estimate unknown parameters
 > of a distribution.
@@ -53,9 +52,9 @@ editor:
 
 ------------------------------------------------------------------------
 
-## :test_tube: Method of Moments (MoM) {.smaller}
+## Method of Moments (MoM) {.smaller}
 
-### :book: Definition
+### Definition
 
 Let $X_1,\dots,X_n \sim f(x;\theta_1,\dots,\theta_m)$\
 The *k*-th sample moment is:
@@ -71,11 +70,11 @@ $$
 M_k = E(X^k),\quad\text{for } k = 1,\dots,m
 $$
 
-:arrow_right: Solve the resulting system for $\theta_1,\dots,\theta_m$
+→ Solve the resulting system for $\theta_1,\dots,\theta_m$
 
 ------------------------------------------------------------------------
 
-## :bulb: Example: MoM for Exponential($\lambda$)
+## Example: MoM for Exponential($\lambda$)
 
 We have $X_1,\dots,X_n \sim \text{Exponential}(\lambda)$, and we know:
 
@@ -93,7 +92,7 @@ $$
 
 ------------------------------------------------------------------------
 
-## :abacus: Example: MoM for Uniform(0,$\theta$)
+## Example: MoM for Uniform(0,$\theta$)
 
 -   Population mean: $E(X) = \frac{\theta}{2}$
 
@@ -101,14 +100,14 @@ Set
 $\bar{X} = \frac{\theta}{2} \Rightarrow \hat{\theta}_{\text{MoM}} = 2\bar{X}$
 
 ::: {.callout-tip icon="true"}
-:white_check_mark: Simple, but doesn't always respect sample bounds.
+Simple, but doesn't always respect sample bounds.
 :::
 
 ------------------------------------------------------------------------
 
-## :chart_with_upwards_trend: Maximum Likelihood Estimation (MLE)
+## Maximum Likelihood Estimation (MLE)
 
-### :book: Definition
+### Definition
 
 Given observed data $x_1,\dots,x_n$, define the **likelihood** function:
 
@@ -122,7 +121,7 @@ MLEs are the parameter values $\hat{\theta}_1,\dots,\hat{\theta}_m$ that
 ------------------------------------------------------------------------
 
 ## {.smaller}
-### ✏️ Let's Visualize: Likelihood with Bernoulli 
+### Let's Visualize: Likelihood with Bernoulli
 
 
 * Suppose $X_1, \ldots, X_n \stackrel{iid}{\sim} \text{Bernoulli}(p)$ with observed data $x_1, \ldots, x_n$ equal to 0 or 1.
@@ -156,7 +155,7 @@ $$
 
 ------------------------------------------------------------------------
 
-## :clipboard: MLE: A Four-Step Template {.smaller}
+## MLE: A Four-Step Template {.smaller}
 
 | Step | Action |
 |------|--------|
@@ -183,7 +182,7 @@ parameter space. We'll see a case soon where that isn't true.
 
 
 
-## :speech_balloon: Try It! MLE for Bernoulli {.smaller}
+## Try It! MLE for Bernoulli {.smaller}
 
 Let $X_1,\dots,X_n \sim \text{Bernoulli}(p)$
 
@@ -204,13 +203,13 @@ Let $X_1,\dots,X_n \sim \text{Bernoulli}(p)$
 ::: fragment
 > Differentiate and solve for $p$ that maximizes $\ell(p)$.
 
-:arrow_right: $\hat{p} = \bar{X}$
+→ $\hat{p} = \bar{X}$
 :::
 
 ------------------------------------------------------------------------
 
 
-## :abacus: Why Use Log-Likelihood?
+## Why Use Log-Likelihood?
 
 > Logarithms turn products into sums!
 
@@ -222,9 +221,9 @@ $$
 
 ::: fragment
 
-:white_check_mark: Same location of maximum\
-:white_check_mark: Easier to differentiate\   
-:white_check_mark: Easier algebra and numeric stability  
+Same location of maximum\
+Easier to differentiate\   
+Easier algebra and numeric stability  
 
 :::
 
@@ -232,7 +231,7 @@ $$
 
 ------------------------------------------------------------------------
 
-## :abacus: MLE for Normal($\mu$, $\theta$) — Setup {.smaller}
+## MLE for Normal($\mu$, $\theta$) — Setup {.smaller}
 
 Let $X_1, \dots, X_n \sim \text{Normal}(\mu, \theta)$, where $\mu$ is
 the mean and $\theta$ is the variance.
@@ -247,7 +246,7 @@ the mean and $\theta$ is the variance.
 
 ------------------------------------------------------------------------
 
-## :abacus: MLE for Normal($\mu$, $\theta$) — Log-likelihood
+## MLE for Normal($\mu$, $\theta$) — Log-likelihood
 
 $$
 \ell(\mu, \theta) = -\frac{n}{2} \ln(2\pi) - \frac{n}{2} \ln(\theta) - \frac{1}{2\theta} \sum_{i=1}^n (x_i - \mu)^2
@@ -259,7 +258,7 @@ To find MLEs, differentiate w.r.t. $\mu$ and $\theta$.
 
 ------------------------------------------------------------------------
 
-## :abacus: MLE for $\mu$ (first derivative)
+## MLE for $\mu$ (first derivative)
 
 Differentiate $\ell$ w.r.t. $\mu$: $$
 \frac{\partial \ell}{\partial \mu} = \frac{1}{\theta} \sum_{i=1}^n (x_i - \mu)
@@ -273,7 +272,7 @@ $$
 
 ------------------------------------------------------------------------
 
-## :abacus: MLE for $\theta$ (first derivative)
+## MLE for $\theta$ (first derivative)
 
 Differentiate $\ell$ w.r.t. $\theta$: $$
 \frac{\partial \ell}{\partial \theta} = -\frac{n}{2\theta} + \frac{1}{2\theta^2} \sum_{i=1}^n (x_i - \mu)^2
@@ -287,7 +286,7 @@ $$
 
 ------------------------------------------------------------------------
 
-## :white_check_mark: MLEs for Normal($\mu$, $\sigma^2$ ) {.smaller}
+## MLEs for Normal($\mu$, $\sigma^2$ ) {.smaller}
 
 -   MLE for mean: $$
     \hat{\mu} = \bar{X}
@@ -305,7 +304,7 @@ which uses $n - 1$ in the denominator.
 
 ------------------------------------------------------------------------
 
-## :speech_balloon: Try It! MLE for Uniform[0,$\theta$] {.smaller}
+## Try It! MLE for Uniform[0,$\theta$] {.smaller}
 
 Let $X_1,\dots,X_n \sim \text{Uniform}[0,\theta]$
 
@@ -324,7 +323,7 @@ Let $X_1,\dots,X_n \sim \text{Uniform}[0,\theta]$
 :::
 
 ::: fragment
-> :warning: Not equal to MoM!Respects bounds.
+>  Not equal to MoM!Respects bounds.
 :::
 
 ::: notes
@@ -333,14 +332,14 @@ What happens if we have an open interval rather than closed?
 
 ------------------------------------------------------------------------
 
-## :blue_book: Properties of MLEs
+## Properties of MLEs
 
 ### The Invariance Principle
 
 > If $\hat{\theta}$ is the MLE of $\theta$,\
 > then $h(\hat{\theta})$ is the MLE of $h(\theta)$
 
-:brain: Examples:\
+Examples:\
 
 -   If $\hat{\lambda}$ is the MLE for exponential rate, then
     $\hat{\mu} = 1 / \hat{\lambda}$ is MLE for mean
@@ -349,9 +348,9 @@ What happens if we have an open interval rather than closed?
 
 ------------------------------------------------------------------------
 
-## :mag: Large Sample Behavior of MLEs {.smaller}
+## Large Sample Behavior of MLEs {.smaller}
 
-### :book: Proposition
+### Proposition
 
 Under general conditions, as $n \to \infty$, the MLE:
 
@@ -368,7 +367,7 @@ Under general conditions, as $n \to \infty$, the MLE:
 
 ------------------------------------------------------------------------
 
-## :warning: Caution
+## Caution
 
 ::: callout-warning
 -   **Not every parameter has an MLE!**
@@ -382,7 +381,7 @@ Under general conditions, as $n \to \infty$, the MLE:
 
 ------------------------------------------------------------------------
 
-## :question: Quick Check-in
+## Quick Check-in
 
 Which of the following are **true** about MLEs?
 
@@ -398,7 +397,7 @@ Which of the following are **true** about MLEs?
 
 ------------------------------------------------------------------------
 
-### :white_check_mark: Summary: What Did We Learn About Estimation? {.smaller}
+### Summary: What Did We Learn About Estimation? {.smaller}
 
 -   **MoM** gives us a simple, intuitive way to estimate parameters by
     aligning the sample with theoretical moments—but it doesn't always

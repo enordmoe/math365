@@ -1,0 +1,72 @@
+/* Option D: Slate -- dark background, warm off-white text, K orange accent; easy on the eyes in a dim room */
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Fira+Code:wght@400;500&display=swap');
+
+$slate:  #1C2128;
+$panel:  #262D36;
+$paper:  #E9E6DF;
+$accent: #E8834A;
+
+$body-bg: $slate;
+$body-color: $paper;
+$link-color: $accent;
+$font-family-sans-serif: "Source Sans 3", "Helvetica Neue", sans-serif;
+$font-family-monospace: "Fira Code", Menlo, monospace;
+$presentation-font-size-root: 38px;
+$presentation-heading-font: "Fraunces", Georgia, serif;
+$presentation-heading-color: #FFFFFF;
+$presentation-heading-font-weight: 500;
+$presentation-h2-font-size: 1.5em;
+$code-block-bg: #161A20;
+$code-block-border-color: #303845;
+$code-color: #F0B48A;
+
+/*-- scss:rules --*/
+.reveal h2 { margin-bottom: 0.8em; }
+.reveal h3 { color: $accent; font-weight: 500; }
+.reveal strong { color: #FFFFFF; font-weight: 600; }
+.reveal ul li::marker { color: $accent; }
+
+/* Title slide */
+#title-slide { text-align: left; }
+#title-slide .title { color: #FFF; font-size: 2.1em; line-height: 1.1; }
+#title-slide .subtitle { color: $accent; font-family: "Source Sans 3", sans-serif; }
+#title-slide .quarto-title-author-name { color: #9AA3AF; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.6em; }
+
+.reveal section.title-slide h1 { color: #FFF; font-size: 1.8em; }
+.reveal section.title-slide h1::after {
+  content: ""; display: block; width: 2.5em; height: 3px; background: $accent; margin: 0.5em auto 0;
+}
+
+/* Definitions: slightly raised panel with an orange rule */
+.reveal div.callout.callout-note {
+  background: $panel; border: none; border-left: 4px solid $accent; border-radius: 4px; box-shadow: none; padding: 0.4em 0.9em;
+}
+.reveal div.callout .callout-icon-container { display: none; }
+.reveal div.callout.callout-note.callout-style-default div.callout-title { background: transparent; padding: 0; }
+.reveal div.callout.callout-note.callout-style-default div.callout-title p {
+  color: $accent; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.65em; font-weight: 600; margin: 0.3em 0;
+}
+.reveal div.callout .callout-content { padding: 0; }
+
+/* Code output and figures sit on a light card so base-R plots still look right */
+.reveal pre code { color: $paper; }
+.reveal .cell-output pre code { color: #C9CED6; }
+.reveal .cell-output-display img, .reveal img {
+  background: #FFF; border-radius: 6px; padding: 8px;
+}
+.reveal blockquote {
+  background: none; box-shadow: none; border-left: none; width: 100%; padding: 0;
+  font-family: "Fraunces", serif; font-size: 1.15em; color: #FFF;
+}
+.reveal .slide-number { background: transparent; color: #7D8694; }
+.reveal .footer { color: #7D8694; font-size: 0.45em !important; letter-spacing: 0.08em; text-transform: uppercase; }
+.reveal .progress { color: $accent; }
+
+.tiny { font-size: 60% !important; line-height: 1.2; }
+.MathJax .mtext { font-family: inherit !important; }
+
+/* Shared fixes */
+.reveal .slides section > h2:empty { display: none; }
+#title-slide .quarto-title-authors { justify-content: flex-start; text-align: left; }
+.reveal div.callout div.callout-title p strong { color: inherit; font-weight: inherit; }

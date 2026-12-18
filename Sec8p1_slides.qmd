@@ -4,7 +4,8 @@ subtitle: "Mathematical Statistics"
 author: "MATH 365"
 format:
   revealjs:
-    theme: [default, custom.scss]
+    theme: [default, math365.scss]
+    footer: "MATH 365 · Mathematical Statistics"
     incremental: false
     transition: fade
     chalkboard: true
@@ -18,8 +19,6 @@ format:
     html-math-method: mathjax
     preview-links: auto
     notes: true
-title-slide-attributes:
-  data-background-color: "#EA6820"
 from: markdown+emoji
 execute:
   echo: true
@@ -32,15 +31,15 @@ editor:
 
 ## Section Overview
 
--   Hypotheses :brain:
+-   Hypotheses 
 -   P-values
--   Test procedures :balance_scale:
+-   Test procedures 
 -   Type I and II errors :exclamation::question:
--   Real-world example: Penny Spins 🪙
+-   Real-world example: Penny Spins 
 
 ------------------------------------------------------------------------
 
-## Basic Terminology :mag:
+## Basic Terminology
 
 > A **statistical hypothesis** is a claim about a population parameter.
 
@@ -61,7 +60,7 @@ editor:
 -   $H_0: p = 0.5$
 -   $H_a: p < 0.5$
 
-:abacus: If we observe 6 heads, how unusual is that?\
+If we observe 6 heads, how unusual is that?\
 
 -   Compute $p$-value using binomial probabilities.
 
@@ -90,7 +89,7 @@ In plain terms, the P-value tells us how surprising our data would be
 
 ------------------------------------------------------------------------
 
-## Visual Overview :framed_picture:
+## Visual Overview
 
 ```{r}
 #| code-fold: true
@@ -130,12 +129,12 @@ text(x = 4, y = max(probs)*0.2, labels = "Rejection\nRegion", pos = 3, col = "re
 > A large P-value means the outcome is **plausible** under $H_0$ — we do
 > not reject.
 
-:test_tube: It is customary to call data **significant** when $H_0$ is
+It is customary to call data **significant** when $H_0$ is
 rejected, and **not significant** otherwise.
 
 ------------------------------------------------------------------------
 
-### Formalized Hypothesis Testing Procedure :hammer_and_wrench:
+### Formalized Hypothesis Testing Procedure
 
 A hypothesis test procedure is specified by the following:
 
@@ -175,7 +174,7 @@ computed test statistic value falls in the rejection region.
 ------------------------------------------------------------------------
 
 
-## Errors in Hypothesis Testing :warning: {.smaller}
+## Errors in Hypothesis Testing  {.smaller}
 
 > Two kinds of mistakes can happen:
 
@@ -187,20 +186,20 @@ computed test statistic value falls in the rejection region.
 -   **Power**: correctly reject $H_0$ when $H_a$ is true
     -   Probability = $1-\beta$
 
-:star2: Trade-off: smaller $\alpha$ often means larger $\beta$.
+Trade-off: smaller $\alpha$ often means larger $\beta$.
 
 ------------------------------------------------------------------------
 
-## Thought Question :thought_balloon:
+## Thought Question
 
 > In the penny spinning example, what would a Type I error mean?\
 > What would a Type II error mean?
 
-:speaking_head: Discuss and share your interpretations!
+Discuss and share your interpretations!
 
 ------------------------------------------------------------------------
 
-## Continuing Example: Penny Spin Test 🪙
+## Continuing Example: Penny Spin Test
 
 -   Suppose we set: - $\alpha = 0.05$ $\Rightarrow$ Rejection region:
     $X \leq 6$
@@ -252,7 +251,7 @@ curve(pbinom(6, 20, x), from = 0, to = .5, xlab = "Values of p'",
 > particular parameter value consistent with $H_a$.
 
 :::: fragment
-#### :brain: Key Ideas:
+#### Key Ideas:
 
 ::: incremental
 -   Reducing $\alpha$ → Shrinks rejection region → Harder to reject
@@ -265,7 +264,7 @@ curve(pbinom(6, 20, x), from = 0, to = .5, xlab = "Values of p'",
 ::::
 
 ::: fragment
-#### :chart_with_upwards_trend: Practical Meaning:
+#### Practical Meaning:
 
 -   A test with $\alpha = \frac{1}{20}$ is more conservative than one
     with $\alpha = \frac{1}{10}$.\
@@ -277,7 +276,7 @@ curve(pbinom(6, 20, x), from = 0, to = .5, xlab = "Values of p'",
 
 ------------------------------------------------------------------------
 
-## Decision Rule Based on P-value :triangular_ruler:
+## Decision Rule Based on P-value
 
 > Select a significance level $\alpha$ (the desired Type I error rate).
 > Then:
@@ -303,7 +302,7 @@ level** (OSL) for the data.
 
 ------------------------------------------------------------------------
 
-## Quick Check :white_check_mark:
+## Quick Check
 
 **Decide if each statement is True or False:**
 
@@ -336,7 +335,7 @@ a hypothesis test?
 
 ------------------------------------------------------------------------
 
-## Summary :scroll:
+## Summary
 
 -   Hypothesis tests evaluate claims about parameters.
 -   Two competing hypotheses: $H_0$ and $H_a$.\

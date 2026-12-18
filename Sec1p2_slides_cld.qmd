@@ -5,7 +5,8 @@ author: "MATH 365"
 format:
   revealjs:
     chalkboard: true
-    theme: [default, custom.scss]
+    theme: [default, math365.scss]
+    footer: "MATH 365 · Mathematical Statistics"
     toc: false
     toc-depth: 1
     reveal-options:
@@ -15,8 +16,6 @@ format:
     transition: fade
     preview-links: auto
     notes: true
-title-slide-attributes:
-  data-background-color: "#EA6820"
 from: markdown+emoji
 execute:
   echo: true
@@ -60,7 +59,7 @@ quantitative? How can you tell?" Give pairs 60 seconds to sort a few
 variable names before moving on.
 :::
 
-# Categorical Data {background-color="#FAD9C7"}
+# Categorical Data
 
 ## What Do You Expect?
 
@@ -164,7 +163,7 @@ their version on the projector or read their code aloud. Low-stakes live
 coding practice; builds early confidence with R documentation.
 :::
 
-# Quantitative Data {background-color="#FAD9C7"}
+# Quantitative Data
 
 ## Still in GSS2018 {.smaller}
 
@@ -310,7 +309,7 @@ $$
 \text{Height} = \frac{6/32}{2} = \frac{0.1875}{2} = 0.094
 $$
 
-So the rectangle covers exactly 18.75% of the data. :white_check_mark:
+So the rectangle covers exactly 18.75% of the data. 
 
 ::: notes
 Walk through this on the board before showing R output. Then ask: "What
@@ -404,7 +403,7 @@ who missed class to know?" Quick informal close that doubles as a
 comprehension check.
 :::
 
-# Practice {background-color="#FAD9C7"}
+# Practice
 
 ## Practice 1: Graduation Rates {.smaller}
 

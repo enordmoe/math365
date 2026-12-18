@@ -4,7 +4,8 @@ subtitle: "Mathematical Statistics"
 author: "MATH 365"
 format:
   revealjs:
-    theme: [default, custom.scss]
+    theme: [default, math365.scss]
+    footer: "MATH 365 · Mathematical Statistics"
     incremental: false
     transition: fade
     chalkboard: true
@@ -17,8 +18,6 @@ format:
     html-math-method: mathjax
     preview-links: auto
     notes: true
-title-slide-attributes:
-  data-background-color: "#EA6820"
 from: markdown+emoji
 execute:
   echo: true
@@ -119,7 +118,7 @@ $$
 
 ---  
 
-## Example: Funnel Lab Data 2.0 🧪
+## Example: Funnel Lab Data 2.0
 
 Use regression to predict $y$ (displacement or time?) from $x$ (height).
 
@@ -133,7 +132,7 @@ Use regression to predict $y$ (displacement or time?) from $x$ (height).
 
 ## Example: Swirling Time vs Distance
 
-:test_tube: From the student funnel lab: use `distance` to predict
+From the student funnel lab: use `distance` to predict
 `tswirl`.
 
 **Variables:**   
@@ -153,7 +152,7 @@ abline(lm_fit)
 
 
 
-### Simulation of Sampling Distribution 🌀 {.smaller}
+### Simulation of Sampling Distribution  {.smaller}
 
 Script for simulating regression line slopes:
 
@@ -191,7 +190,7 @@ hist(slopes,
 
 ---
 
-## Regression and ANOVA 🔄
+## Regression and ANOVA
 
 ::: callout-note
 The model utility test $H_0: \beta_1 = 0$ is equivalent to the ANOVA $F$-test.
@@ -209,7 +208,7 @@ Relation: $t^2 = F$ when testing $\beta_1 = 0$ for a simple linear regression.
 
 ---
 
-## Example: Cats 🐾
+## Example: Cats
 
 Fit regression model: `lm(hwt ~ bwt, data = MASS::cats)`
 
@@ -231,7 +230,7 @@ _Hint: What assumptions are needed?_
 
 ---
 
-## 🤔 Reflection
+## Reflection
 
 > How does $S_{xx}$ affect your ability to detect a relationship?
 

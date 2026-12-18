@@ -5,7 +5,8 @@ author: "MATH 365"
 format:
   revealjs:
     chalkboard: true
-    theme: [default, custom.scss]
+    theme: [default, math365.scss]
+    footer: "MATH 365 · Mathematical Statistics"
     toc: false
     toc-depth: 1
     reveal-options:
@@ -15,8 +16,6 @@ format:
     transition: fade
     preview-links: auto
     notes: true
-title-slide-attributes:
-  data-background-color: "#EA6820"
 from: markdown+emoji
 execute:
   echo: true
@@ -63,19 +62,19 @@ editor:
 
 ## More Research Questions
 
-::: {.callout .callout-note title="🧠 Alzheimer's Disease"}
+::: {.callout .callout-note title="Alzheimer's Disease"}
 Does long-term treatment with **gantenerumab** delay the onset of Alzheimer’s symptoms in people who are genetically at high risk but not yet showing signs of the disease?
 :::
 
 ## More Research Questions
 
-::: {.callout .callout-note title="🪥 Quality Control "}
+::: {.callout .callout-note title="Quality Control"}
 You work for a startup that manufactures **smart toothbrushes** with pressure sensors.Sensors should register a force between **2.0 and 2.5 Newtons** during calibration testing. How do you know if your **production process is working properly**?
 :::
 
 ## More Research Questions
 
-::: {.callout .callout-note title="🏥👧 Anorexia"}
+::: {.callout .callout-note title="Anorexia"}
 A team of psychologists is conducting a study of adolescents diagnosed with **anorexia nervosa**. They wish to know whether **Family-Based Therapy (FT)** or **Cognitive Behavioral Therapy (CBT)** is more effective.
 :::
 
@@ -141,10 +140,10 @@ Ask students: Have you ever encountered biased sampling in a study or article?
 :::
 
 
-# Group Exercise: Exploring Kidney Cancer Data {background-color="#E8F5E9"}
+# Group Exercise: Exploring Kidney Cancer Data
 
 
-# Probability Review  {background-color="#FAD9C7"}
+# Probability Review
 
 ## Random Variables & Probability Models
 
@@ -218,9 +217,9 @@ Let $X$ and $Y$ be random variables, and $a$, $b$ constants.
   $$
 
 
-## Check Your Understanding {data-background-color="#E3F2FD"}
+## Check Your Understanding
 
-::: {.callout .callout-note title="🧠 Think-Pair-Share"}
+::: {.callout .callout-note title="Think-Pair-Share"}
 
 Which of the following best describes an *analytic study*?
 

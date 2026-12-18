@@ -4,7 +4,8 @@ subtitle: "Mathematical Statistics"
 author: "MATH 365"
 format:
   revealjs:
-    theme: [default, custom.scss]
+    theme: [default, math365.scss]
+    footer: "MATH 365 · Mathematical Statistics"
     incremental: false
     transition: fade
     chalkboard: true
@@ -18,8 +19,6 @@ format:
     html-math-method: mathjax
     preview-links: auto
     notes: true
-title-slide-attributes:
-  data-background-color: "#EA6820"
 from: markdown+emoji
 execute:
   echo: true
@@ -30,19 +29,19 @@ editor:
     wrap: 72
 ---
 
-## Topics for Today :dart:
+## Topics for Today
 
 -   Review: Large Sample Confidence Intervals
 -   The $t$ Distribution: Why and When
 -   Confidence Interval for $\mu$ with Small Samples
 -   Prediction Intervals
 -   Tolerance Intervals (brief intro)
--   Applications: Reaction times, Fuel efficiency :car:, and more!
+-   Applications: Reaction times, Fuel efficiency , and more!
 
 ## Review: Large Sample Intervals (Section 7.2) {.smaller}
 
 ::: callout-note
-## Quick Discussion :speech_balloon:
+## Quick Discussion
 
 -   What assumptions underlie the large-sample $z$-based confidence
     intervals?
@@ -55,7 +54,7 @@ editor:
     $$
 :::
 
-# The $t$ Distribution :chart_with_upwards_trend:
+# The $t$ Distribution
 
 ## Assumptions
 
@@ -63,7 +62,7 @@ editor:
 -   Population mean $\mu$ unknown.
 -   Population standard deviation $\sigma$ unknown.
 
-## Theorem :brain:
+## Theorem
 
 The statistic
 
@@ -76,7 +75,7 @@ follows a $t$ distribution with $n-1$ degrees of freedom ($\nu = n-1$).
 ------------------------------------------------------------------------
 
 ::::::: callout-note
-## How the $t$-Statistic is Built :mag:
+## How the $t$-Statistic is Built
 
 The $t$-statistic is constructed as a **ratio** of two key random
 variables:
@@ -125,7 +124,7 @@ introduced by estimating $\sigma$.
 
 :::: fragment
 ::: callout-tip
-## Reflection :mag_right:
+## Reflection
 
 Why does using $S$ (instead of $\sigma$) introduce extra variability?
 :::
@@ -133,7 +132,7 @@ Why does using $S$ (instead of $\sigma$) introduce extra variability?
 
 ------------------------------------------------------------------------
 
-### Getting Familiar with the $t$-Distribution :dart: {.smaller}
+### Getting Familiar with the $t$-Distribution  {.smaller}
 
 ::: callout-note
 ## Practice: Basic $t$ Calculations
@@ -143,7 +142,7 @@ Why does using $S$ (instead of $\sigma$) introduce extra variability?
 -   Find the 97.5th percentile of a $t(5)$ distribution (i.e.,
     $t_{0.025,5}$)
 
-:memo: *Use R to find probabilities and quantiles.*
+*Use R to find probabilities and quantiles.*
 :::
 
 **Helpful R commands:**
@@ -181,7 +180,7 @@ where $t_{\alpha/2, n-1}$ is the critical $t$ value.
 
 ------------------------------------------------------------------------
 
-### Example: Student Reaction Times :zap: {.smaller}
+### Example: Student Reaction Times  {.smaller}
 
 Reaction times (ms) from students in an 8:15 AM class.
 
@@ -191,15 +190,15 @@ Sample Standard Deviation: \_\_\_\_\_\_\_
 
 $n =$ \_\_\_\_\_\_
 
-:memo: *Construct a 95% confidence interval for the average reaction
+*Construct a 95% confidence interval for the average reaction
 time.*
 
 ------------------------------------------------------------------------
 
-### Example: Fuel Efficiency of 2012 Prius :car: {.smaller}
+### Example: Fuel Efficiency of 2012 Prius  {.smaller}
 
 ::::: callout-note
-## Example: Estimating Prius Fuel Efficiency :car:
+## Example: Estimating Prius Fuel Efficiency
 
 Reported MPG from a random sample of 14 drivers:
 
@@ -227,7 +226,7 @@ $$
 $$
 
 ::: fragment
-:memo: *Use Prius data to construct a 95% prediction interval.*
+*Use Prius data to construct a 95% prediction interval.*
 :::
 
 ::: notes
@@ -238,7 +237,7 @@ from.
 ------------------------------------------------------------------------
 
 :::: callout-tip
-## How a Prediction Interval Differs from a Confidence Interval :information_source:
+## How a Prediction Interval Differs from a Confidence Interval
 
 ::: incremental
 -   A **confidence interval** estimates a plausible range for the
@@ -250,10 +249,10 @@ from.
 :::
 ::::
 
-## Investigation: Robustness of $t$ :bar_chart: {.smaller}
+## Investigation: Robustness of $t$  {.smaller}
 
 ::: callout-tip
-## R Experiment :test_tube:
+## R Experiment
 
 Investigate $t$-interval robustness under non-normal distributions!
 :::
@@ -277,12 +276,12 @@ simulate_t_coverage(10, function(n) rexp(n) - 1)
 simulate_t_coverage(30, function(n) rexp(n) - 1)
 ```
 
-:memo: *Note coverage behavior* for various distributions as $n$
+*Note coverage behavior* for various distributions as $n$
 increases. Try other distributions and other levels of confidence.
 
 ------------------------------------------------------------------------
 
-## Tolerance Intervals :books:
+## Tolerance Intervals
 
 A **tolerance interval** aims to capture at least a specified percentage
 $P\%$ of the population with a specified level of confidence.
@@ -293,17 +292,17 @@ $$
 \bar{x} \pm (\text{tolerance critical value}) \times s
 $$
 
-:white_check_mark: Captures individual values, not just the mean.\
-:white_check_mark: Critical value larger than $z$ or $t$ values for
+Captures individual values, not just the mean.\
+Critical value larger than $z$ or $t$ values for
 CIs.\
-:white_check_mark: Depends on both $P$ (population coverage) and
+Depends on both $P$ (population coverage) and
 confidence level.
 
 ------------------------------------------------------------------------
 
-### Example: Tolerance Interval for Reaction Times :zap: {.smaller}
+### Example: Tolerance Interval for Reaction Times  {.smaller}
 
-:memo: *We want to use our reaction time data to obtain a 95% confidence
+*We want to use our reaction time data to obtain a 95% confidence
 tolerance interval that captures at least 95% of student reaction times
 in a class of 30.*
 
@@ -316,17 +315,17 @@ K.factor(n = 9, alpha = .05, P = 0.95, side = 2, method = "WBE")
 
 ```
 
-:white_check_mark: `n` = sample size
+`n` = sample size
 
-:white_check_mark: `alpha` $\Rightarrow 1 -$`alpha` confidence level
+`alpha` $\Rightarrow 1 -$`alpha` confidence level
 
-:white_check_mark: `P = 0.95` desired proportion to cover
+`P = 0.95` desired proportion to cover
 
-:white_check_mark: `side = 2` gives a two-sided interval
+`side = 2` gives a two-sided interval
 
-:white_check_mark: `method = "WBE"` computational method used by Devore
+`method = "WBE"` computational method used by Devore
 
-## Summary Points :white_check_mark: {.smaller}
+## Summary Points  {.smaller}
 
 -   $t$ adjusts for $\sigma$ uncertainty.
 -   Use $t$ for small normal samples.
@@ -336,6 +335,6 @@ K.factor(n = 9, alpha = .05, P = 0.95, side = 2, method = "WBE")
 -   TI captures a fixed proportion of the population, not just the mean
     or a single value.
 
-## Closing Thought :thought_balloon:
+## Closing Thought
 
-:memo: When is normality a poor assumption?
+When is normality a poor assumption?

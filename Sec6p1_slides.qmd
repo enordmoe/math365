@@ -5,7 +5,8 @@ author: "MATH 365"
 format:
   revealjs:
     chalkboard: true
-    theme: [default, custom.scss]
+    theme: [default, math365.scss]
+    footer: "MATH 365 · Mathematical Statistics"
     toc: false
     toc-depth: 1
     reveal-options:
@@ -15,8 +16,6 @@ format:
     transition: fade
     preview-links: auto
     notes: true
-title-slide-attributes:
-  data-background-color: "#EA6820"
 from: markdown+emoji
 execute:
   echo: true
@@ -29,14 +28,14 @@ editor:
 ## Topics for Today
 
 -   Point estimators and their properties
--   Mean Squared Error (MSE) :bulb:
+-   Mean Squared Error (MSE) 
 -   Unbiasedness
 -   MVUEs
 -   Standard errors
 
 ------------------------------------------------------------------------
 
-## Point Estimators :round_pushpin:
+## Point Estimators
 
 ::: callout-important
 **Definition.** A **point estimate** of a parameter $\theta$ is a single
@@ -47,7 +46,7 @@ value. Since it's computed from a random sample, it is itself a **random
 variable**.
 :::
 
-:question: *What’s the difference between a statistic and an estimator?*
+*What’s the difference between a statistic and an estimator?*
 
 ------------------------------------------------------------------------
 
@@ -66,7 +65,7 @@ Source:[https://manoa.hawaii.edu/exploringourfluidearth/](https://manoa.hawaii.e
 :::
 
 
-## Bias and Unbiased Estimators :dart:
+## Bias and Unbiased Estimators
 
 ::: callout-important
 **Definition.**\
@@ -78,7 +77,7 @@ $$
 If not, the bias is: $\text{Bias}(\hat{\theta}) =E(\hat{\theta}-\theta)$
 :::
 
-## :trophy: Hall of Fame of Unbiased Estimators
+## Hall of Fame of Unbiased Estimators
 
 -   The sample mean $\bar{X}$ is an unbiased estimator of $\mu$ from a
     normal distribution.
@@ -136,7 +135,7 @@ So a **biased** estimator can have *lower* MSE than an **unbiased** one — if i
 
 
 ##  {.smaller}
-### Sample Variance: A Setup for Unbiasedness :abacus:
+### Sample Variance: A Setup for Unbiasedness
 
 We define the **sample variance** as: 
 $$
@@ -152,13 +151,13 @@ $$
 E(S^2) = \sigma^2
 $$ So $S^2$ is an **unbiased estimator** of population variance!
 
-:brain: Hint: this involves expanding $(X_i - \bar{X})^2$ and working
+Hint: this involves expanding $(X_i - \bar{X})^2$ and working
 with expectations.
 :::
 
 ------------------------------------------------------------------------
 
-## Estimators with Minimum Variance :brain:
+## Estimators with Minimum Variance
 
 ::: callout-tip
 **Definition.**\
@@ -174,10 +173,10 @@ Let $X_1, \dots, X_n \stackrel{\text{iid}}{\sim} N(\mu, \sigma^2)$.\
 Then $\hat{\theta} = \bar{X}$ is the **MVUE** of $\mu$.
 
 ::: fragment
-:eight_spoked_asterisk: *Minimum variance estimators do more with less!*
+*Minimum variance estimators do more with less!*
 :::
 
-## Standard Error :straight_ruler: {.smaller}
+## Standard Error  {.smaller}
 
 ::: callout-note
 **Definition.** The **standard error** of an estimator $\hat{\theta}$
@@ -193,14 +192,14 @@ standard error**:
 
 $$\hat{\sigma}_{\hat{\theta}}$$
 
-:hammer_and_wrench: Used to construct confidence intervals and assess
+Used to construct confidence intervals and assess
 estimator precision.
 :::
 
 
 ---
 
-## Summary :star2:
+## Summary
 
 -   A **point estimator** is a random variable computed from sample
     data.

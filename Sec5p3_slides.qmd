@@ -5,7 +5,8 @@ author: "MATH 365"
 format:
   revealjs:
     chalkboard: true
-    theme: [default, custom.scss]
+    theme: [default, math365.scss]
+    footer: "MATH 365 · Mathematical Statistics"
     toc: false
     toc-depth: 1
     reveal-options:
@@ -15,8 +16,6 @@ format:
     transition: fade
     preview-links: auto
     notes: true
-title-slide-attributes:
-  data-background-color: "#EA6820"
 from: markdown+emoji
 execute:
   echo: true
@@ -39,7 +38,7 @@ editor:
 
 ------------------------------------------------------------------------
 
-## :bar_chart: Statistics
+## Statistics
 
 ::: {.callout-note title="Definition: Statistic"}
 A **statistic** is any quantity whose value can be calculated from
@@ -52,7 +51,7 @@ $\bar x$) represents an observed or calculated value of the statistic.
 Generally, statistics are computed to estimate a population parameter
 :::
 
-## :bar_chart: Sampling Distributions
+## Sampling Distributions
 
 ::: {.callout-note title="Definition: Sampling Distribution"}
 The **probability distribution** of a statistic is often called its
@@ -60,7 +59,7 @@ The **probability distribution** of a statistic is often called its
 statistic varies across all possible samples.
 :::
 
-## :school: Estimating Faculty Years of Service
+## Estimating Faculty Years of Service
 
 Suppose we're interested in estimating the **average number of years**
 faculty have served in the **Math Department** at Kalamazoo College.
@@ -70,7 +69,7 @@ faculty have served in the **Math Department** at Kalamazoo College.
 
 ------------------------------------------------------------------------
 
-## :coffee: K Coffee Habits {.smaller}
+## K Coffee Habits {.smaller}
 
 At Kalamazoo College, suppose about **30% of students** buy coffee on
 campus at least once a week. Suppose you **randomly sample 10
@@ -113,7 +112,7 @@ barplot(dbinom(x, 10, 0.30), names.arg = x/10, col = "orange")
 
 
 
-## 🎲 Simulation and Sampling Distributions
+## Simulation and Sampling Distributions
 
 *  When a derivation via probability rules is very difficult or even impossible,  we can use **simulation** to approximate the **sampling distribution** of a statistic.  
 
@@ -124,7 +123,7 @@ barplot(dbinom(x, 10, 0.30), names.arg = x/10, col = "orange")
 
 
 ## {.smaller}
-### 📝 Summary: Statistics and Their Distributions
+### Summary: Statistics and Their Distributions
 
 - A **statistic** is a quantity computed from sample data — it is a random variable  
 - The **sampling distribution** describes how a statistic varies across all possible samples

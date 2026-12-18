@@ -5,7 +5,8 @@ author: "MATH 365"
 format:
   revealjs:
     chalkboard: true
-    theme: [default, custom.scss]
+    theme: [default, math365.scss]
+    footer: "MATH 365 · Mathematical Statistics"
     toc: false
     toc-depth: 1
     reveal-options:
@@ -15,8 +16,6 @@ format:
     transition: fade
     preview-links: auto
     show-notes: false
-title-slide-attributes:
-  data-background-color: "#EA6820"
 from: markdown+emoji
 execute:
   echo: true
@@ -89,7 +88,7 @@ The methods for describing data depend on the **type** of variable (e.g., catego
 :::
 :::
 
-# Categorical Data {background-color="#FAD9C7"}
+# Categorical Data
 
 ## Visualizing Categorical Data
 
@@ -200,7 +199,7 @@ why?"
 Live coding moment: you add a title and color to the bar chart with them watching.  Then try demo("colors")
 :::
 
-# Quantitative data {background-color="#FAD9C7"}
+# Quantitative data
 
 ## Examples of Quantitative Variables {.smaller}
 
@@ -428,7 +427,7 @@ if students have wrestled with it.
 Exit question: "What's the one thing from today you'd want a classmate who missed class to know?" Quick informal close that doubles as a comprehension check.
 :::
 
-# Practice Exercises {background-color="#FAD9C7"}
+# Practice Exercises
 
 ## Practice on your own {.smaller}
 

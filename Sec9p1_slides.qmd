@@ -4,7 +4,8 @@ subtitle: "Mathematical Statistics"
 author: "MATH 365"
 format:
   revealjs:
-    theme: [default, custom.scss]
+    theme: [default, math365.scss]
+    footer: "MATH 365 · Mathematical Statistics"
     incremental: false
     transition: fade
     chalkboard: true
@@ -17,8 +18,6 @@ format:
     html-math-method: mathjax
     preview-links: auto
     notes: true
-title-slide-attributes:
-  data-background-color: "#EA6820"
 from: markdown+emoji
 execute:
   echo: true
@@ -29,7 +28,7 @@ editor:
     wrap: 72
 ---
 
-### Topics for Today :dart:
+### Topics for Today
 
 -   Sampling distribution of differences in means
 -   $z$-Test procedures for known population variances
@@ -40,7 +39,7 @@ editor:
 
 ------------------------------------------------------------------------
 
-## Review from Last Time :monocle_face:
+## Review from Last Time
 
 **Recall:**
 
@@ -60,7 +59,7 @@ sleepdata <- read.csv(file = "http://people.kzoo.edu/enordmoe/math365/data/sleep
 <br>
 
 ::: fragment
-:memo: Plot the data and get summary statistics
+Plot the data and get summary statistics
 :::
 
 ------------------------------------------------------------------------
@@ -81,7 +80,7 @@ Z =
 \frac{\bar{X} - \bar{Y} - (\mu_1 - \mu_2)}{\sqrt{\frac{\sigma_1^2}{m} + \frac{\sigma_2^2}{n}}}
 $$
 
-:brain: **Question:** Why do we assume independence between samples?
+**Question:** Why do we assume independence between samples?
 :::
 
 ------------------------------------------------------------------------
@@ -110,14 +109,14 @@ $$
 :::
 
 ::: fragment
-:hammer_and_wrench: Use `pnorm()` to compute $p$-values as before
+Use `pnorm()` to compute $p$-values as before
 :::
 
 ------------------------------------------------------------------------
 
 ### Example: Medical Academics vs Practitioners {.smaller}
 
-:test_tube: A published study reports number of years from graduation to
+A published study reports number of years from graduation to
 death of 215 male physicians (why only males?) :
 
 -   Full-time practice MDs : $\bar{x}_1 = 48.9$, $n_1 = 125$,
@@ -150,10 +149,10 @@ $p=2 P(Z\ge 2.85)= .0044$ so we have strong evidence of a difference.
 
 ------------------------------------------------------------------------
 
-## Publish **and** Perish? :exploding_head:
+## Publish **and** Perish?
 
 ::: fragment
-:mag: **Causality Considerations:**
+**Causality Considerations:**
 
 -   Observational data $\neq$ random assignment
 
@@ -163,7 +162,7 @@ $p=2 P(Z\ge 2.85)= .0044$ so we have strong evidence of a difference.
 :::
 
 ::: fragment
-:point_right: Retrospective study: use caution in interpretation
+→ Retrospective study: use caution in interpretation
 :::
 
 ------------------------------------------------------------------------
@@ -182,7 +181,7 @@ $p=2 P(Z\ge 2.85)= .0044$ so we have strong evidence of a difference.
 
 ------------------------------------------------------------------------
 
-## :bulb: Sample Size for Desired $\alpha$ and $\beta$
+## Sample Size for Desired $\alpha$ and $\beta$
 
 **One-sided test with equal sample sizes:**
 
@@ -216,7 +215,7 @@ Z =
 \frac{\bar{X} - \bar{Y} - \Delta_0}{\sqrt{\frac{S_1^2}{m} + \frac{S_2^2}{n}}}
 $$
 
-:white_check_mark: Use even when population distributions are not normal
+Use even when population distributions are not normal
 
 ------------------------------------------------------------------------
 
@@ -229,7 +228,7 @@ $$
 \sqrt{\frac{S_1^2}{m} + \frac{S_2^2}{n}} 
 $$
 
-:mag: Width of interval depends on:
+Width of interval depends on:
 
 -   Sample sizes
 
@@ -239,7 +238,7 @@ $$
 
 ------------------------------------------------------------------------
 
-## :airplane: Flight Delays: UA vs AA {.smaller}
+## Flight Delays: UA vs AA {.smaller}
 
 The `FlightDelays` dataset from the `resampledata3` package contains
 flight delay info for American and United Airlines.
@@ -263,7 +262,7 @@ boxplot(Delay ~ Carrier, data = FlightDelays, horizontal = TRUE,
 
 ------------------------------------------------------------------------
 
-## :airplane: Flight Delays Carry out $Z$ hypothesis test and confidence interval procedures
+## Flight Delays Carry out $Z$ hypothesis test and confidence interval procedures
 
 
 
@@ -316,7 +315,7 @@ $z$ procedures or (later) $t$-procedures.
 
 
 
-## Summary: Section 9.1 :white_check_mark:
+## Summary: Section 9.1
 
 -   $z$ tests apply with known variances or large $n$
 -   Hypothesis tests and CIs require conditions: independence, normality
@@ -325,4 +324,4 @@ $z$ procedures or (later) $t$-procedures.
 -   Power and Type II error depend on $\Delta$ and $\sigma$
 -   Simulation in R confirms the theory!
 
-:star2: Next: inference for Normal data with unknown variances (back to the $t$!)
+Next: inference for Normal data with unknown variances (back to the $t$!)

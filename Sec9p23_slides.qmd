@@ -4,7 +4,8 @@ subtitle: "Mathematical Statistics"
 author: "MATH 365"
 format:
   revealjs:
-    theme: [default, custom.scss]
+    theme: [default, math365.scss]
+    footer: "MATH 365 · Mathematical Statistics"
     incremental: false
     transition: fade
     chalkboard: true
@@ -17,8 +18,6 @@ format:
     html-math-method: mathjax
     preview-links: auto
     notes: true
-title-slide-attributes:
-  data-background-color: "#EA6820"
 from: markdown+emoji
 execute:
   echo: true
@@ -29,11 +28,11 @@ editor:
     wrap: 72
 ---
 
-## Overview and Motivation :dart:
+## Overview and Motivation
 
 -   Two-Sample $t$-Test with Unknown Variances
 -   Two-Sample $t$ Confidence Intervals
--   Why NOT Pooled $t$ Procedures :x:
+-   Why NOT Pooled $t$ Procedures 
 -   Two-Sample Type II Error Probabilities
 -   Paired $t$-Test and Confidence Intervals
 -   Comparing Two-Sample vs Matched Pairs
@@ -43,17 +42,17 @@ editor:
 ---  
 
 ::: callout-note
-### Motivating Question :thought_balloon:
+### Motivating Question
 
 > How can we compare two groups when we can't assume known variances?  
 :::
 
 ---
 
-## From Known Variances to Unknown 🌎
+## From Known Variances to Unknown
 
 - Previous sections: we assumed population variances were known
-- Reality: Variances are **unknown** 📈  
+- Reality: Variances are **unknown**   
 - Need to estimate using sample variances  
 
 :::{.callout-important}
@@ -69,7 +68,7 @@ The $t$-procedures allow us to account for variability in estimating population 
 -   Independence between samples
 
 ::: callout-note
-No requirement for **equal sample sizes** :white_check_mark:   
+No requirement for **equal sample sizes**    
 Methods are appropriate even for **small samples**.
 :::
 
@@ -107,7 +106,7 @@ $$
 
 ---
 
-## Example: Sleep Hours 🌙🛏️
+## Example: Sleep Hours
 
 Comparing mean sleep hours between **early classes** and **later classes**.
 
@@ -138,7 +137,7 @@ Work out:
 
 ---
 
-## Using `t.test()` in R :desktop_computer:
+## Using `t.test()` in R
 
 ```r
 # Sleep variable: `hours`
@@ -157,7 +156,7 @@ t.test(hours ~ section, var.equal = FALSE, data = sleepdata)
 
 ---
 
-## Why NOT Pooled $t$? 🚫
+## Why NOT Pooled $t$?
 
 ::: callout-important
 - Pooled $t$ assumes $\sigma_1^2 = \sigma_2^2$
@@ -165,7 +164,7 @@ t.test(hours ~ section, var.equal = FALSE, data = sleepdata)
 - When variances are unequal ➔ invalid conclusions!
 :::
 
-✅ Welch’s method (separate variances) is more **robust** even if sample sizes differ.
+Welch’s method (separate variances) is more **robust** even if sample sizes differ.
 
 ---
 
@@ -205,7 +204,7 @@ result$power    # Power
 
 ---
 
-### 🎯 Solve for $n$ (given desired power)**
+### Solve for $n$ (given desired power)**
 
 Suppose we want 90% power. Find sample sizes
 
@@ -222,13 +221,13 @@ power.t.test(
 )
 ```
 
-✅ Result gives **required per-group sample size** (round UP!).
+Result gives **required per-group sample size** (round UP!).
 
 
 
 ---
 
-### Caution About Assumptions 🚨
+### Caution About Assumptions
 
 
 ::: callout-warning
@@ -237,8 +236,8 @@ power.t.test(
 In real studies, if population variances are **very unequal**, the actual power may differ.
 
 > Practical advice:  
-✅ Small/moderate differences in variances ➔ fine.  
-⚠️ Large differences ➔ consider simulations for accuracy!
+Small/moderate differences in variances ➔ fine.  
+Large differences ➔ consider simulations for accuracy!
 :::
 
 
@@ -258,7 +257,7 @@ analysis**!
 
 ---
 
-## Examples: Paired vs Two-Sample 🧠
+## Examples: Paired vs Two-Sample
 
 ::: callout-note
 ### Decide: Paired or Two-Sample?
@@ -319,7 +318,7 @@ $$
 
 ---
 
-## Example: Gosset's Data :bar_chart:
+## Example: Gosset's Data
 
 Using R’s built-in Gosset **sleep** data: increase in sleep for two different drugs
 
@@ -344,7 +343,7 @@ R  carries out a one-sample $t$ test on the differences!
 
 ---  
 
-## Summary :memo:
+## Summary
 
 -   Welch's Two-Sample $t$ and Paired $t$ address unknown variances
 -   Avoid the pooled $t$ test

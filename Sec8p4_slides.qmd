@@ -4,7 +4,8 @@ subtitle: "Mathematical Statistics"
 author: "MATH 365"
 format:
   revealjs:
-    theme: [default, custom.scss]
+    theme: [default, math365.scss]
+    footer: "MATH 365 · Mathematical Statistics"
     incremental: false
     transition: fade
     chalkboard: true
@@ -18,8 +19,6 @@ format:
     html-math-method: mathjax
     preview-links: auto
     notes: true
-title-slide-attributes:
-  data-background-color: "#EA6820"
 from: markdown+emoji
 execute:
   echo: true
@@ -32,10 +31,10 @@ editor:
 
 ## Overview
 
--   What does it mean to test a **proportion**? :test_tube:
+-   What does it mean to test a **proportion**? 
 -   How do large and small sample methods differ?
 -   What role does the **binomial distribution** play?
--   Applications using real data :bar_chart:
+-   Applications using real data 
 
 ------------------------------------------------------------------------
 
@@ -51,7 +50,7 @@ We consider random samples of size $n$ and distinguish two cases:
 
 # Case I: Large-Sample $z$ Test
 
-## :bar_chart: Example — College Affordability (Large Sample)
+## Example — College Affordability (Large Sample)
 
 > Among a sample of 331 American adults without a 4-year degree, 42%
 > said they didn't go to college because they couldn't afford it.
@@ -68,7 +67,7 @@ We consider random samples of size $n$ and distinguish two cases:
 ::: fragment
 -   Test $H_0: p = 0.5$ vs $H_a: p < 0.5$
 
-:question: Is 0.42 statistically significantly less than 0.5?
+Is 0.42 statistically significantly less than 0.5?
 :::
 
 ------------------------------------------------------------------------
@@ -96,7 +95,7 @@ and $n(1-p_0) \ge 10$.
 
 ------------------------------------------------------------------------
 
-## P-Value Determination :mag: {.smaller}
+## P-Value Determination  {.smaller}
 
 | Alternative Hypothesis | P-Value Determination                     |
 |------------------------|-------------------------------------------|
@@ -143,7 +142,7 @@ Adjust formula depending on direction of alternative.
 
 ------------------------------------------------------------------------
 
-### :bar_chart: Example — College Affordability (continued)
+### Example — College Affordability (continued)
 
 Find the Type II error probability $\beta$ for $p'=0.48$ and $p'=0.45$
 with $\alpha=.05$.
@@ -164,7 +163,7 @@ This formula assumes a **one-sided** alternative.
 
 ------------------------------------------------------------------------
 
-### :bar_chart: Example — College Affordability (continued)
+### Example — College Affordability (continued)
 
 Find the sample size required to ensure a Type II error probability no
 more than $0.10$ when $\alpha=.05$ and $p'=0.45$.
@@ -190,7 +189,7 @@ Use `pbinom()` for calculations.
 
 ------------------------------------------------------------------------
 
-### :mag_right: Small-Sample Example — Sustainability
+### Small-Sample Example — Sustainability
 
 A professor surveyed 10 students and found 8 of them bring reusable
 water bottles.
@@ -235,7 +234,7 @@ $P(X \ge x \mid H_0) \le \alpha$.
 
 ------------------------------------------------------------------------
 
-### :bar_chart: Example — Sustainability (continued)
+### Example — Sustainability (continued)
 
 Find the Type II error probability $\beta$ for $p'=0.7$, $p'=.8$ and
 $p'=0.9$ with $\alpha=.05$.
@@ -244,16 +243,16 @@ $p'=0.9$ with $\alpha=.05$.
 
 ### Sample Size Selection in Small-Sample Tests {.smaller}
 
-#### :mag: Can we compute sample size for small $n$ tests?
+#### Can we compute sample size for small $n$ tests?
 
-:white_check_mark: **Yes — in theory**: You can find $n$ such that\
+**Yes — in theory**: You can find $n$ such that\
 - Type I error under $p_0$ is $\leq \alpha$\
 - Type II error under $p'$ is $\leq \beta$
 
 <br>
 
 ::: fragment
-### :abacus: How?
+### How?
 
 Use exact binomial probabilities:\
 - Compute $P(\text{reject } H_0 \mid p_0)$\
@@ -268,8 +267,8 @@ binomial CDF
 
 | Approach | Feasible? | Method | Typical Use? |
 |--------------------|-----------------|------------------|-----------------|
-| **Normal approximation** | :white_check_mark: | Closed-form solution for $n$ | Widely used |
-| **Exact binomial** | :white_check_mark: | Brute-force over $n$ using binomial probabilities | Rare but accurate |
+| **Normal approximation** |  | Closed-form solution for $n$ | Widely used |
+| **Exact binomial** |  | Brute-force over $n$ using binomial probabilities | Rare but accurate |
 
 
 :::{.callout-tip}  
@@ -277,7 +276,7 @@ binomial CDF
 * Use exact binomial for **small** $n$ or when precision is critical. 
 :::
 
-## Summary :brain:
+## Summary
 
 -   Two frameworks for testing population proportions:
     -   **Large-sample z test** (normal approx)

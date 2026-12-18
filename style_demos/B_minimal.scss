@@ -1,0 +1,76 @@
+/* Option B: Modern minimal -- clean sans, lots of white space, one accent color */
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+$ink:    #16181D;
+$muted:  #6B7280;
+$accent: #D2581E;
+
+$body-bg: #FFFFFF;
+$body-color: $ink;
+$link-color: $accent;
+$font-family-sans-serif: "Inter", "Helvetica Neue", Arial, sans-serif;
+$font-family-monospace: "JetBrains Mono", Menlo, monospace;
+$presentation-font-size-root: 36px;
+$presentation-heading-font: "Inter", "Helvetica Neue", Arial, sans-serif;
+$presentation-heading-color: $ink;
+$presentation-heading-font-weight: 700;
+$presentation-heading-letter-spacing: -0.02em;
+$presentation-h2-font-size: 1.5em;
+$code-block-bg: #F6F6F4;
+$code-block-border-color: transparent;
+
+/*-- scss:rules --*/
+.reveal h2::before {
+  content: ""; display: block; width: 1.6em; height: 0.12em; background: $accent; margin-bottom: 0.45em;
+}
+.reveal h2 { margin-bottom: 0.8em; }
+.reveal h3 { color: $muted; font-weight: 500; letter-spacing: -0.01em; }
+.reveal strong { font-weight: 600; }
+.reveal ul li::marker { color: $accent; }
+
+/* Title slide */
+#title-slide { text-align: left; }
+#title-slide .title { font-size: 2.3em; line-height: 1.05; letter-spacing: -0.03em; }
+#title-slide .subtitle { color: $accent; font-weight: 500; font-size: 1em; margin-top: 0.6em; }
+#title-slide .quarto-title-author-name {
+  color: $muted; text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.6em; font-weight: 600;
+}
+
+/* Section slides: big, left aligned */
+.reveal section.title-slide h1 { text-align: left; font-size: 2em; letter-spacing: -0.03em; }
+.reveal section.title-slide h1::before {
+  content: "Investigation"; display: block; font-size: 0.32em; letter-spacing: 0.16em;
+  text-transform: uppercase; color: $accent; font-weight: 600; margin-bottom: 0.5em;
+}
+
+/* Definitions: soft gray card, label in small caps */
+.reveal div.callout.callout-note {
+  background: #F5F5F3; border: none; border-radius: 6px; box-shadow: none; padding: 0.6em 0.9em;
+}
+.reveal div.callout .callout-icon-container { display: none; }
+.reveal div.callout.callout-note.callout-style-default div.callout-title { background: transparent; padding: 0; }
+.reveal div.callout.callout-note.callout-style-default div.callout-title p {
+  color: $accent; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.62em; font-weight: 700; margin: 0 0 0.3em 0;
+}
+.reveal div.callout .callout-content { padding: 0; }
+
+.reveal blockquote {
+  background: none; box-shadow: none; border-left: none; width: 100%; padding: 0;
+  font-size: 1.1em; font-weight: 600; color: $ink;
+}
+.reveal .slide-number { background: transparent; color: $muted; font-family: "Inter", sans-serif; }
+.reveal .footer { color: $muted; font-size: 0.45em !important; letter-spacing: 0.08em; text-transform: uppercase; }
+.reveal .progress { color: $accent; }
+
+.tiny { font-size: 60% !important; line-height: 1.2; }
+.MathJax .mtext { font-family: inherit !important; }
+
+/* Shared fixes */
+.reveal .slides section > h2:empty { display: none; }
+#title-slide .quarto-title-authors { justify-content: flex-start; text-align: left; }
+.reveal div.callout div.callout-title p strong { color: inherit; font-weight: inherit; }
+.reveal .slides section > h2:empty + h3 { color: $ink; font-weight: 700; letter-spacing: -0.02em; }
+.reveal .slides section > h2:empty + h3::before {
+  content: ""; display: block; width: 1.6em; height: 0.12em; background: $accent; margin-bottom: 0.45em;
+}
