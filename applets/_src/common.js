@@ -51,7 +51,9 @@ function ticks(lo,hi,n=6){const raw=(hi-lo)/n,p=10**Math.floor(Math.log10(raw)),
 function tick(v){if(v===0)return'0';const a=Math.abs(v);if(a<1e-3||a>=1e7)return fmt(v).replace(/\.00×/,'×');return(+v.toPrecision(6)).toLocaleString('en-US',{maximumFractionDigits:6}).replace('-','−');}
 
 /* ---------- canvas ---------- */
-const big=()=>document.body.classList.contains('present')?1.25:1;
+const big=()=>innerWidth>900&&innerHeight>560?1.2:1; // text scale: larger on a laptop or projector
+/* height left for the graphs so that everything fits on one screen */
+const room=()=>innerWidth>900?Math.max(430,innerHeight-$('stage').getBoundingClientRect().top-scrollY-30):0;
 const mono=(s=13)=>Math.round(s*big())+'px "IBM Plex Mono",ui-monospace,Menlo,monospace';
 const sans=(s=15,w='')=>w+' '+Math.round(s*big())+'px "Source Sans 3","Segoe UI",system-ui,sans-serif';
 const boards=[];
@@ -91,28 +93,28 @@ function draggable(b,hit,move){
   for(const t of['pointerup','pointercancel'])b.cv.addEventListener(t,()=>{h=null;b.cv.style.touchAction='';});
   b.cv.addEventListener('touchstart',e=>{const r=b.cv.getBoundingClientRect(),t=e.touches[0];if(hit(t.clientX-r.left,t.clientY-r.top)!==null)e.preventDefault();},{passive:false});}
 
-/* ---------- guided steps with a prediction before each demo ---------- */
-function guide(steps){
-  let i=0;const done=steps.map(()=>null),el=$('guide');
-  function render(){
-    const s=steps[i],a=done[i];
-    el.innerHTML=`<p class="series">Step ${i+1} of ${steps.length}</p><h2>${s.title}</h2><p>${s.text}</p><p class="tag">Think first</p><p>${s.ask}</p><div class="opts">${s.opts.map((o,j)=>`<button data-j="${j}" ${a!==null?'disabled':''} class="${a===null?'':j===s.ans?'ok':j===a?'no':''}">${o}</button>`).join('')}</div><div aria-live="polite">${a===null?'':`<div class="fb"><b>${a===s.ans?'Yes.':'Not quite.'}</b> ${s.why}</div>`}</div><div class="nav"><button id="gB" ${i?'':'disabled'}>Back</button><button id="gN" class="pri" ${i<steps.length-1?'':'disabled'}>Next</button></div>`;
-    el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{done[i]=+b.dataset.j;render();if(s.after)s.after();});
-    $('gB').onclick=()=>go(i-1);$('gN').onclick=()=>go(i+1);}
-  function go(k){i=k;render();steps[i].setup();}
-  render();return{go,start:()=>steps[0].setup()};}
+/* ---------- one-click examples: [label, setup] ---------- */
+function examples(list){
+  $('ex').innerHTML=list.map(([t],i)=>`<button data-i="${i}" aria-pressed="false">${t}</button>`).join('');
+  const bs=[...$('ex').children],mark=k=>bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+  bs.forEach((b,i)=>b.onclick=()=>{list[i][1]();mark(i);});
+  for(const id of['controls','panel'])$(id).addEventListener('input',e=>{if(e.target.dataset.setup!==undefined)mark(-1);});
+  return{start:()=>bs[0].click()};}
 
 /* ---------- page furniture ---------- */
 function page(state,rcode){ // state() -> object for the link; rcode() -> R snippet
   $('seedLab').textContent=seed;
-  $('present').onclick=()=>{const on=document.body.classList.toggle('present');$('present').setAttribute('aria-pressed',on);boards.forEach(b=>b.resize());};
+  const fit=()=>boards.forEach(b=>b.resize());
+  $('more').onclick=()=>{const on=$('panel').hidden;$('panel').hidden=!on;$('more').setAttribute('aria-expanded',on);$('more').setAttribute('aria-pressed',on);fit();};
   $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
-  document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='checkbox'&&e.target.type!=='range')return;if(e.key==='p'||e.key==='P')$('present').click();if(e.key==='f'||e.key==='F')$('full').click();});
+  addEventListener('resize',fit);
+  let again=$('d1');for(const id of['d1','d100','d5000'])if($(id))$(id).addEventListener('click',()=>{again=$(id);});
+  document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/SELECT|TEXTAREA/.test(e.target.tagName)||e.target.type==='number')return;const k=e.key.toLowerCase();if(k==='d'&&again)again.click();if(k==='c'&&$('clear'))$('clear').click();if(k==='f')$('full').click();});
   const copy=(txt,b)=>{const t=b.textContent,ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent=t,1400);};
     const old=()=>{const a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();document.execCommand('copy');a.remove();ok();};
     navigator.clipboard?navigator.clipboard.writeText(txt).then(ok,old):old();};
   $('link').onclick=()=>copy(location.href.split(/[?#]/)[0]+'?'+new URLSearchParams({...state(),seed}),$('link'));
   $('rcopy').onclick=()=>copy($('rcode').textContent,$('rcopy'));
   page.r=()=>{$('rcode').textContent=rcode();$('seedLab').textContent=seed;};page.r();
-  document.fonts&&document.fonts.ready.then(()=>boards.forEach(b=>b.draw()));}
+  document.fonts&&document.fonts.ready.then(fit);}
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;

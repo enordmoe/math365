@@ -1,52 +1,20 @@
 title: Likelihood explorer
-section: 6.2
-lede: The data are fixed and the parameter varies. Slide the parameter and see how well each value explains the data you have. The MLE is the value that explains it best.
+dkey: draws a new sample
 <!--SPLIT-->
-<div class="grid">
-<div>
-<div class="card">
+<label>Model <select id="mod" data-setup></select></label>
+<label><b><span id="t1n"></span><span id="t1v"></span></b><input type="range" id="t1" step="any" aria-label="Parameter value"></label>
+<label id="t2box"><b>θ = <span id="t2v"></span></b><input type="range" id="t2" step="any" aria-label="Variance θ"></label>
+<label><input type="checkbox" id="mle"> MLE</label>
+<label><input type="checkbox" id="log"> <span id="logLab">Log-likelihood</span></label>
+<label><b>n = <span id="nLab"></span></b><input type="range" id="n" data-setup min="1" max="40" step="1" aria-label="Sample size n" style="width:110px"></label>
+<button id="d1">New sample</button>
+<!--SPLIT-->
 <canvas id="data" role="img" aria-label="The data, with the probability or density that the current parameter value gives each observation."></canvas>
-<div class="formula" id="form"></div>
-</div>
-<div class="card">
+<div class="fx" id="form"></div>
 <canvas id="like" role="img" aria-label="The likelihood and log-likelihood as functions of the parameter."></canvas>
-<div class="key" id="key"></div>
-<div class="stats" id="stats"></div>
-</div>
-</div>
-<div>
-<section class="card step" id="guide" aria-label="Guided steps"></section>
-<section class="card" aria-label="Controls">
-<label class="lab" for="mod">Model</label>
-<select id="mod"></select>
-<label class="lab" for="t1"><span id="t1n"></span> <b id="t1v"></b></label>
-<input type="range" id="t1" step="any">
-<div id="t2box"><label class="lab" for="t2">θ (the variance) <b id="t2v"></b></label>
-<input type="range" id="t2" step="any"></div>
-<label class="chk"><input type="checkbox" id="mle"> Show the MLE</label>
-<label class="chk"><input type="checkbox" id="mom"> Show the method of moments estimate</label>
-<label class="lab" for="n">Sample size <b>n = <span id="nLab"></span></b></label>
-<input type="range" id="n" min="1" max="40" step="1">
-<div class="row"><button id="fresh" class="pri">New random sample</button></div>
-<p class="note" id="hint" style="margin:8px 0 0"></p>
-</section>
-<section class="card">
-<div class="row"><button id="present" aria-pressed="false">Present (P)</button><button id="full">Fullscreen (F)</button></div>
-<div class="row" style="margin-top:8px"><button id="link">Copy link to this setup</button></div>
-<p class="note" style="margin:8px 0 0">Random seed <span id="seedLab"></span>. The copied link gives everyone the same random sample. Points you moved by hand are not saved in it.</p>
-</section>
-</div>
-</div>
 <!--SPLIT-->
-<section class="card">
-<h2>Grapple with it</h2>
-<div class="grap">
-<div><p class="tag">Predict</p><p>For Bernoulli data, 7 successes in 10 trials and 28 in 40 give the same MLE. Sketch both likelihoods. What differs, and what does it say about how sure you are of p?</p></div>
-<div><p class="tag">Test</p><p>In the exponential model, move one point far to the right. How does the MLE respond? Now set the points any way you like, but keep their sum the same. What happens to the likelihood?</p></div>
-<div><p class="tag">Test</p><p>In the uniform model, find data for which the method of moments estimate gives a likelihood of 0. Why can that never happen to the MLE?</p></div>
-<div><p class="tag">Explain</p><p>Carry out the four-step template for the exponential model by hand, then check each step here: the curve you differentiated, where its slope is 0, and why that point is a maximum.</p></div>
-</div>
-</section>
+<p class="note" id="hint" style="margin:0 0 8px"></p>
+<label class="chk"><input type="checkbox" id="mom"> Method of moments estimate</label>
 <!--SPLIT-->
 const M={
  bern:{name:'Bernoulli(p)',par:'p',tr:[0,1],t0:.4,true:.7,gen:()=>+(runif()<.7),f:(x,p)=>x?p:1-p,
@@ -68,20 +36,21 @@ lik <- function(theta) ifelse(theta >= max(x), theta^(-length(x)), 0)
 curve(lik(x), from = 0.1, to = 20, n = 1000, xname = "x")
 max(x)           # the MLE, on the boundary
 2 * mean(x)      # method of moments`},
- norm:{name:'Normal(μ, θ), θ = variance',par:'μ',two:true,tr:[3,11],t0:5.6,vr:[.2,7],v0:3.5,true:7,xr:[2,12],gen:()=>Math.min(11.9,Math.max(2.1,rnorm(7,1.4))),f:(x,m,v)=>dnorm(x,m,Math.sqrt(v)),
+ norm:{name:'Normal(μ, θ)',par:'μ',two:true,tr:[3,11],t0:5.6,vr:[.2,7],v0:3.5,true:7,xr:[2,12],gen:()=>Math.min(11.9,Math.max(2.1,rnorm(7,1.4))),f:(x,m,v)=>dnorm(x,m,Math.sqrt(v)),
   ll:(x,m,v)=>{let s=0;for(const q of x)s+=(q-m)**2;return-x.length/2*Math.log(2*Math.PI*v)-s/2/v;},mle:mean,mom:mean,
   hint:'Drag a data point, or drag the orange dot on the likelihood map.',r:x=>`x <- c(${[...x].map(v=>+v.toFixed(2)).join(', ')})      # hours of sleep
 negll <- function(par) -sum(dnorm(x, mean = par[1], sd = sqrt(par[2]), log = TRUE))
 optim(c(6, 3), negll, method = "L-BFGS-B", lower = c(-Inf, 0.01))$par
 c(mean(x), mean((x - mean(x))^2))      # the MLEs from calculus: note the n, not n - 1`}};
-const S={mod:M[Q.get('model')]?Q.get('model'):'bern',n:Math.round(qnum('n',10,1,40)),x:[],t:.4,v:3.5,mle:false,mom:false};
+const S={mod:M[Q.get('model')]?Q.get('model'):'bern',n:Math.round(qnum('n',10,1,40)),x:[],t:.4,v:3.5,mle:false,mom:false,log:false};
 const K=()=>M[S.mod];
 $('mod').innerHTML=Object.entries(M).map(([k,m])=>`<option value="${k}">${m.name}</option>`).join('');
 const vhat=()=>Math.max(ss(S.x)/S.x.length,1e-9),LL=(t=S.t,v=S.v)=>K().ll(S.x,t,v);
 const TP=()=>{const k=K(),r=[...k.tr];if(S.mod==='exp'){const m=k.mle(S.x);if(m>1.6)r[1]=Math.min(40,m*2);}return r;};
 
 /* ---------- data graph ---------- */
-const A=board('data',w=>(S.mod==='bern'?150+(S.n>20&&w<620?26:0):big()>1?170:270)*big(),b=>{
+const dataH=()=>S.mod==='bern'?(S.n>20&&$('stage').clientWidth<900?200:140)*big():room()?room()*(S.mod==='norm'?.27:S.log?.27:.36):230;
+const A=board('data',()=>dataH(),b=>{
   const c=b.ctx,k=K(),g=big(),L=14,W=b.W-28;c.textBaseline='alphabetic';
   if(S.mod==='bern'){
     c.fillStyle=C.ink;c.font=sans(15,'600');c.textAlign='left';c.fillText(`Data: ${sum(S.x)} successes in ${S.n} trials`,L,18*g);
@@ -106,29 +75,30 @@ draggable(A,(x,y)=>{if(S.mod==='bern'){const i=(A.box||[]).findIndex(([X,Y,s])=>
 for(const t of['pointerup','pointercancel'])A.cv.addEventListener(t,()=>{A.held=null;});
 
 /* ---------- likelihood graphs ---------- */
-const B=board('like',w=>big()>1?Math.max(S.mod==='norm'?560:390,innerHeight-A.cv.clientHeight-190):S.mod==='norm'?(w<560?600:620):470,b=>S.mod==='norm'?drawMap(b):drawCurves(b));
+const B=board('like',()=>room()?room()-dataH()-$('form').offsetHeight:S.mod==='norm'?(S.log?600:380):S.log?440:260,b=>S.mod==='norm'?drawMap(b):drawCurves(b));
 function drawCurves(b){
-  const c=b.ctx,k=K(),g=big(),L=78*g,W=b.W-L-16,tr=TP(),top=30*g,ax=30*g,H=(b.H-2*top-ax-50*g-6)/2,mh=k.mle(S.x),lm=k.ll(S.x,mh);
+  const c=b.ctx,k=K(),g=big(),L=78*g,W=b.W-L-16,tr=TP(),top=30*g,ax=26*g,H=S.log?(b.H-2*top-ax-46*g-4)/2:b.H-top-46*g-4,mh=k.mle(S.x),lm=k.ll(S.x,mh);
   const edge=v=>S.mod==='bern'?Math.min(1-1e-9,Math.max(1e-9,v)):Math.max(1e-9,v);
   /* L is drawn relative to its maximum so that tiny values survive; the axis shows true values */
-  const P1=new Pane(b,L,top,W,H,tr,[0,1.12]),drop=Math.max(4,Math.min(14,S.n*.55+2)),P2=new Pane(b,L,top*2+ax+H,W,H,tr,[lm-drop,lm+drop*.14]);B.p=[P1,P2];
+  const P1=new Pane(b,L,top,W,H,tr,[0,1.12]),drop=Math.max(4,Math.min(14,S.n*.55+2)),P2=new Pane(b,L,top*2+ax+H,W,H,tr,[lm-drop,lm+drop*.14]);const Ps=B.p=S.log?[P1,P2]:[P1];
   c.font=mono(12);c.textAlign='right';c.textBaseline='middle';for(const q of[0,.5,1]){const Y=P1.Y(q);c.strokeStyle=C.line;c.lineWidth=1;seg(c,L,Y,L+W,Y);c.fillStyle=C.muted;c.fillText(q?fmtL(q*Math.exp(lm)):'0',L-7,Y);}
-  P2.yaxis(4);
+  if(S.log)P2.yaxis(3);
   const rel=t=>Math.exp(k.ll(S.x,edge(t))-lm),lf=t=>k.ll(S.x,edge(t));
-  if(S.mod==='unif'){for(const[P,f]of[[P1,rel],[P2,lf]]){const X=P.X(mh);const gap=1.01*(tr[1]-tr[0])/W;P.curve(t=>t<mh?(P===P1&&t<mh-gap?0:NaN):f(t),C.teal,2.8);if(P===P1){c.strokeStyle=C.teal;c.lineWidth=1.2;c.setLineDash([4,4]);seg(c,X,P.Y(0),X,P.Y(1));c.setLineDash([]);dot(c,X,P.Y(0),4*g,'#fff',C.teal);}dot(c,X,P.Y(f(mh)),4*g,C.teal,C.teal);}}
-  else{P1.curve(rel,C.teal,2.8);P2.curve(lf,C.teal,2.8);}
-  P1.axis();P2.axis(k.par);P1.title(`Likelihood L(${k.par})`,P1.y-10*g);P2.title(`Log-likelihood ℓ(${k.par}) = ln L(${k.par})`,P2.y-10*g);
-  if(S.mle)for(const P of[P1,P2])P.vline(mh,C.rasp,2,[6,4]);
-  if(S.mom){const q=k.mom(S.x);for(const P of[P1,P2])P.vline(q,'#5B4B8A',2,[2,4]);}
+  if(S.mod==='unif'){for(const[P,f]of[[P1,rel],[P2,lf]].slice(0,Ps.length)){const X=P.X(mh);const gap=1.01*(tr[1]-tr[0])/W;P.curve(t=>t<mh?(P===P1&&t<mh-gap?0:NaN):f(t),C.teal,2.8);if(P===P1){c.strokeStyle=C.teal;c.lineWidth=1.2;c.setLineDash([4,4]);seg(c,X,P.Y(0),X,P.Y(1));c.setLineDash([]);dot(c,X,P.Y(0),4*g,'#fff',C.teal);}dot(c,X,P.Y(f(mh)),4*g,C.teal,C.teal);}}
+  else{P1.curve(rel,C.teal,2.8);if(S.log)P2.curve(lf,C.teal,2.8);}
+  P1.axis(S.log?'':k.par);if(S.log){P2.axis(k.par);P2.title(`Log-likelihood ℓ(${k.par})`,P2.y-10*g);}P1.title(`Likelihood L(${k.par})`,P1.y-10*g);
+  if(S.mle)for(const P of Ps)P.vline(mh,C.rasp,2,[6,4]);
+  if(S.mom){const q=k.mom(S.x);for(const P of Ps)P.vline(q,'#5B4B8A',2,[2,4]);}
   const t=S.t,l=lf(t),sl=k.slope(S.x,edge(t));
-  if(isFinite(sl)&&isFinite(l))P2.clip(()=>{const px=(P2.w/(tr[1]-tr[0])),py=P2.h/(P2.yr[1]-P2.yr[0]),dx=1/Math.hypot(px,sl*py)*70*g;c.strokeStyle=C.orange;c.lineWidth=2;seg(c,P2.X(t-dx),P2.Y(l-sl*dx),P2.X(t+dx),P2.Y(l+sl*dx));});
-  for(const[P,y]of[[P1,rel(t)],[P2,l]]){P.vline(t,'rgba(234,104,32,.45)',1.5);if(isFinite(y)&&y>=P.yr[0])dot(c,P.X(t),P.Y(y),7*g,C.orange);else if(P===P2)tagText(c,isFinite(y)?'off the bottom of the graph':'ℓ = −∞',P.X(t),P.y+P.h-14*g,'#B8460C',L,L+W);}
-  if(S.mle)tagText(c,`MLE ${fmt(mh)}`,P1.X(mh)+9,P1.y+6*g,C.rasp,L,L+W,'left');
-  if(S.mom)tagText(c,`MoM ${fmt(k.mom(S.x))}`,P1.X(k.mom(S.x))+(k.mom(S.x)<mh?-9:9),P1.y+(S.mle?30:6)*g,'#5B4B8A',L,L+W,k.mom(S.x)<mh?'right':'left');}
+  if(S.log&&isFinite(sl)&&isFinite(l)){P2.clip(()=>{const px=(P2.w/(tr[1]-tr[0])),py=P2.h/(P2.yr[1]-P2.yr[0]),dx=1/Math.hypot(px,sl*py)*70*g;c.strokeStyle=C.orange;c.lineWidth=2;seg(c,P2.X(t-dx),P2.Y(l-sl*dx),P2.X(t+dx),P2.Y(l+sl*dx));});tagText(c,`ℓ = ${fmt(l,2)}     slope = ${fmt(sl,2)}`,L+W,P2.y-14*g,'#B8460C',L,L+W,'right');}
+  tagText(c,`L(${fmt(t)}) = ${fmtL(Math.exp(l))}`,L+W,P1.y-14*g,'#B8460C',L,L+W,'right');
+  for(const[P,y]of[[P1,rel(t)],[P2,l]].slice(0,Ps.length)){P.vline(t,'rgba(234,104,32,.45)',1.5);if(isFinite(y)&&y>=P.yr[0])dot(c,P.X(t),P.Y(y),7*g,C.orange);else if(P===P2)tagText(c,isFinite(y)?'off the bottom of the graph':'ℓ = −∞',P.X(t),P.y+P.h-14*g,'#B8460C',L,L+W);}
+  if(S.mle)tagText(c,`MLE ${fmt(mh)}`,P1.X(mh),P1.y-14*g,C.rasp,L+(W<500?90:140)*g,L+W-(W<500?0:200)*g);
+  if(S.mom)tagText(c,`MoM ${fmt(k.mom(S.x))}`,P1.X(k.mom(S.x))+(k.mom(S.x)<mh?-9:9),P1.y+6*g,'#5B4B8A',L,L+W,k.mom(S.x)<mh?'right':'left');}
 const fmtL=v=>v>=1e-4&&v<.01?v.toPrecision(3):fmt(v,3);
 let off=null;
 function drawMap(b){
-  const c=b.ctx,k=K(),g=big(),L=58*g,W=b.W-L-16,h1=(b.H-30*g)*.56,h2=b.H-h1-30*g-28*g-100*g,mh=mean(S.x),vh=vhat(),lm=k.ll(S.x,mh,vh);
+  const c=b.ctx,k=K(),g=big(),L=58*g,wide=b.W>760,W0=b.W-L-16,W=S.log&&wide?W0*.6:W0,h1=S.log&&!wide?(b.H-30*g)*.56:b.H-12*g,mh=mean(S.x),vh=vhat(),lm=k.ll(S.x,mh,vh);
   const P=new Pane(b,L,30*g,W,h1-40*g,k.tr,k.vr);B.p=[P];
   /* filled map of relative likelihood, painted at reduced size */
   const nx=160,ny=90;off=off||document.createElement('canvas');off.width=nx;off.height=ny;const o=off.getContext('2d'),im=o.createImageData(nx,ny),lev=[.5,.1,.01,.001,1e-6],cl=[[15,123,127],[76,157,158],[134,190,189],[187,218,216],[222,237,236],[247,250,249]];
@@ -139,48 +109,37 @@ function drawMap(b){
   c.strokeStyle='rgba(234,104,32,.7)';c.lineWidth=1.5;c.setLineDash([5,4]);seg(c,P.x,P.Y(S.v),P.x+P.w,P.Y(S.v));seg(c,P.X(S.t),P.y,P.X(S.t),P.y+P.h);c.setLineDash([]);
   if(S.mle&&vh<=k.vr[1]&&vh>=k.vr[0]){const X=P.X(mh),Y=P.Y(vh);c.lineWidth=3.5;c.strokeStyle='#fff';seg(c,X-9,Y,X+9,Y);seg(c,X,Y-9,X,Y+9);c.lineWidth=2;c.strokeStyle=C.rasp;seg(c,X-8,Y,X+8,Y);seg(c,X,Y-8,X,Y+8);tagText(c,`MLE (${fmt(mh,2)}, ${fmt(vh,2)})`,X+13,Y-15*g,C.rasp,L,L+W,'left');}
   dot(c,P.X(S.t),P.Y(S.v),8*g,C.orange);
+  if(!S.log)return;
   /* slices */
-  const w2=(W-34*g)/2,y2=h1+76*g,D=Math.max(4,Math.min(16,S.n*.6+2)),l=LL(),Yr=[lm-D,lm+D*.12];
-  [[L,k.tr,m=>k.ll(S.x,m,S.v),S.t,'μ','ℓ along μ'],[L+w2+34*g,k.vr,v=>k.ll(S.x,S.t,v),S.v,'θ','ℓ along θ']].forEach(([x,r,f,t,nm,ti],i)=>{const q=new Pane(b,x,y2,w2,h2-30*g,r,Yr);if(!i)q.yaxis(3);else for(const t of ticks(Yr[0],Yr[1],3)){c.strokeStyle=C.line;c.lineWidth=1;seg(c,x,q.Y(t),x+w2,q.Y(t));}
-    q.curve(f,C.teal,2.5);q.axis(nm);q.title(ti,y2-10*g);if(l>=Yr[0])dot(c,q.X(t),q.Y(l),6*g,C.orange);else tagText(c,'too low to show',q.X(t),q.y+q.h-14*g,'#B8460C',x,x+w2);});}
+  const x2=wide?L+W+62*g:L,w2=wide?W0-W-62*g:(W0-34*g)/2,y2=wide?30*g:h1+62*g,hs=wide?(b.H-30*g-46*g-76*g)/2:b.H-y2-46*g,D=Math.max(4,Math.min(16,S.n*.6+2)),l=LL(),Yr=[lm-D,lm+D*.12];
+  [[x2,k.tr,m=>k.ll(S.x,m,S.v),S.t,'μ','ℓ along μ'],[wide?x2:x2+w2+34*g,k.vr,v=>k.ll(S.x,S.t,v),S.v,'θ','ℓ along θ']].forEach(([x,r,f,t,nm,ti],i)=>{const q=new Pane(b,x,wide&&i?y2+hs+76*g:y2,w2,hs,r,Yr);if(!i||wide)q.yaxis(3);else for(const t of ticks(Yr[0],Yr[1],3)){c.strokeStyle=C.line;c.lineWidth=1;seg(c,x,q.Y(t),x+w2,q.Y(t));}
+    q.curve(f,C.teal,2.5);q.axis(nm);q.title(ti,q.y-10*g);if(l>=Yr[0])dot(c,q.X(t),q.Y(l),6*g,C.orange);else tagText(c,'too low to show',q.X(t),q.y+q.h-14*g,'#B8460C',x,x+w2);});}
 draggable(B,(x,y)=>{const p=(B.p||[]).findIndex(P=>x>=P.x-6&&x<=P.x+P.w+6&&y>=P.y-6&&y<=P.y+P.h+6);if(p<0)return null;return S.mod==='norm'?p:Math.abs(x-B.p[p].X(S.t))<26?p:null;},
  (h,x,y)=>{const P=B.p[h],r=P.xr;S.t=Math.min(r[1],Math.max(r[0],P.inv(x)));if(S.mod==='norm')S.v=Math.min(K().vr[1],Math.max(K().vr[0],P.invY(y)));changed();});
 
 /* ---------- text ---------- */
 const sup=t=>`<sup>${t}</sup>`,neg=v=>fmt(v,2);
 function changed(){
-  const k=K(),n=S.n,s=sum(S.x),t=S.t,l=LL(),r=TP();
+  const k=K(),n=S.n,s=sum(S.x),t=S.t,r=TP();
   $('form').innerHTML={bern:()=>`L(p) = p${sup(s)}(1 − p)${sup(n-s)}`,exp:()=>`L(λ) = λ${sup(n)} e${sup('−λ Σxᵢ')} = λ${sup(n)} e${sup('−'+neg(s)+'λ')}`,unif:()=>`L(θ) = 1/θ${sup(n)} if θ ≥ max xᵢ = ${fmt(Math.max(...S.x),2)}, and 0 otherwise`,norm:()=>`ℓ(μ, θ) = −(n/2) ln(2πθ) − Σ(xᵢ − μ)² / (2θ)`}[S.mod]();
-  $('t1n').textContent=k.par+' =';$('t1v').textContent=fmt(t);$('t1').min=r[0];$('t1').max=r[1];$('t1').value=t;$('t2box').hidden=!k.two;$('t2v').textContent='= '+fmt(S.v,2);$('t2').min=.2;$('t2').max=7;$('t2').value=S.v;
-  $('mle').checked=S.mle;$('mom').checked=S.mom;$('hint').textContent=k.hint;$('nLab').textContent=n;$('n').value=n;$('mod').value=S.mod;
-  const e=S.mod==='bern'?Math.min(1-1e-9,Math.max(1e-9,t)):Math.max(1e-9,t),mh=k.mle(S.x);let a;
-  if(k.two)a=[['ℓ at (μ, θ)',fmt(l,2)],['Slope in μ',fmt(n*(mean(S.x)-t)/S.v,2)],['Slope in θ',fmt(-n/2/S.v+sum(S.x.map(q=>(q-t)**2))/2/S.v**2,2)]];
-  else a=[[`L(${k.par})`,fmtL(Math.exp(l))],[`ℓ(${k.par})`,fmt(l,2)],[`Slope of ℓ`,isFinite(l)?fmt(k.slope(S.x,e),2):'–']];
-  if(S.mle)a.push(['MLE',k.two?`${fmt(mh,2)}, ${fmt(vhat(),2)}`:fmt(mh)]);if(S.mom)a.push(['Method of moments',k.two?`${fmt(mh,2)}, ${fmt(vhat(),2)}`:fmt(k.mom(S.x))]);
-  $('stats').innerHTML=a.map(([q,v])=>`<div><div class="k">${q}</div><div class="v">${v}</div></div>`).join('');
-  $('key').innerHTML=`<span><i style="background:${C.orange};width:11px;height:11px;border-radius:50%"></i>your ${k.two?'(μ, θ)':k.par}</span>`+(k.two?'':`<span><i style="background:${C.orange}"></i>slope of ℓ</span>`)+(S.mle?`<span><i style="background:${C.rasp}"></i>MLE</span>`:'')+(S.mom&&!k.two?`<span><i style="background:#5B4B8A"></i>method of moments</span>`:'')+(S.mom&&k.two?'<span>For this model the two methods agree.</span>':'');
+  $('t1n').textContent=k.par+' = ';$('t1v').textContent=fmt(t);$('t1').min=r[0];$('t1').max=r[1];$('t1').value=t;$('t2box').hidden=!k.two;$('t2v').textContent=fmt(S.v,2);$('t2').min=.2;$('t2').max=7;$('t2').value=S.v;
+  $('mle').checked=S.mle;$('log').checked=S.log;$('logLab').textContent=k.two?'Slices of ℓ':'Log-likelihood';$('mom').checked=S.mom;$('hint').textContent=k.hint;$('nLab').textContent=n;$('n').value=n;$('mod').value=S.mod;
   A.draw();B.draw();if(page.r)page.r();}
 function sample(){reseed(seed);S.x=Array.from({length:S.n},()=>K().gen());}
 let last='';
-function sync(){changed();const key=S.mod+(S.n>20);if(key!==last){last=key;boards.forEach(b=>b.resize());}}
-function set(o,x){S.mle=S.mom=false;Object.assign(S,o);const k=K();if(!('t'in o))S.t=k.t0;if(!('v'in o))S.v=k.v0||3.5;if(x){S.x=x;S.n=x.length;}else sample();sync();}
+function sync(){changed();const key=S.mod+(S.n>20)+S.log+$('form').offsetHeight;if(key!==last){last=key;boards.forEach(b=>b.resize());}}
+function set(o,x){S.mle=S.mom=S.log=false;Object.assign(S,o);const k=K();if(!('t'in o))S.t=k.t0;if(!('v'in o))S.v=k.v0||3.5;if(x){S.x=x;S.n=x.length;}else sample();sync();}
 $('mod').onchange=e=>set({mod:e.target.value});
 $('t1').oninput=e=>{S.t=+e.target.value;changed();};$('t2').oninput=e=>{S.v=+e.target.value;changed();};
 $('n').oninput=e=>{S.n=+e.target.value;sample();sync();};
-$('fresh').onclick=()=>{reseed(1+Math.floor(Math.random()*9999));sample();sync();};
+$('log').onchange=e=>{S.log=e.target.checked;sync();};
+$('d1').onclick=()=>{reseed(1+Math.floor(Math.random()*9999));sample();sync();};
 $('mle').onchange=e=>{S.mle=e.target.checked;changed();};$('mom').onchange=e=>{S.mom=e.target.checked;changed();};
-const show=()=>{S.mle=true;changed();};
-const G=guide([
- {title:'Which p explains these data best?',text:'Ten trials gave 7 successes. Each bar is the probability that p gives to that observation, and L(p) is the product of all ten. <b>Slide p</b> and watch L.',
-  ask:'Which p makes these data most probable?',opts:['p = 0.5','p = 0.7','p = 1'],ans:1,why:'L(p) peaks at 7/10, the sample proportion. At p = 1 every failure has probability 0, so L is 0. Click a square to change the data and watch the peak move.',setup:()=>set({mod:'bern'},[1,1,0,1,1,1,0,1,0,1]),after:show},
- {title:'Why take the log?',text:'The upper graph is L(p) and the lower one is ℓ(p) = ln L(p). They have very different heights and shapes.',
-  ask:'Compared with L, the peak of ℓ is:',opts:['at the same p','further left','further right'],ans:0,why:'ln is increasing, so it keeps the order of values and the peak stays put. The orange tangent line is flat there. That is the “set the derivative equal to 0” step.',setup:()=>{set({mod:'bern'},[1,1,0,1,1,1,0,1,0,1]);},after:show},
- {title:'Let the data move the peak',text:'Waiting times are modeled as Exponential(λ), so the mean is 1/λ. Each stem is the density at one data point.',
-  ask:'If you drag one point far to the right, the MLE of λ will:',opts:['increase','decrease','stay the same'],ans:1,why:`The MLE is ${hat('λ')} = 1/x̄, so a larger mean means a smaller rate. Drag a point along the axis to see it.`,setup:()=>set({mod:'exp'},[.4,.9,1.2,1.7,2.3,2.8,3.9,5.2]),after:show},
- {title:'When the derivative is no help',text:'These data come from Uniform(0, θ). Any θ below the largest observation is impossible. Slide θ and read the slope of ℓ.',
-  ask:'Where does the slope of ℓ equal 0?',opts:['at the MLE','at 2x̄','nowhere'],ans:2,why:`The slope is −n/θ, which is never 0. Smaller θ is always better until it reaches the largest observation, so the maximum sits on the boundary: ${hat('θ')} = max(xᵢ).`,setup:()=>set({mod:'unif'},[1.1,1.6,2.4,3,3.5,9.2]),after:()=>{S.mom=true;show();}},
- {title:'Two parameters at once',text:'Hours of sleep are modeled as Normal(μ, θ), where θ is the variance. Every point on the map is one pair (μ, θ). <b>Drag the orange dot uphill</b> to the darkest region.',
-  ask:'At the peak, the estimate of the variance is:',opts:['S², which divides by n − 1','Σ(xᵢ − x̄)²/n'],ans:1,why:'The MLE divides by n, so it is slightly biased. Both slopes are 0 at the peak, one for each partial derivative.',setup:()=>set({mod:'norm'},[4.9,5.8,6.3,6.6,7,7.2,7.6,8.1,8.8,9.5]),after:show}]);
+const G=examples([
+  ['Bernoulli(p)',()=>set({mod:'bern'},[1,1,0,1,1,1,0,1,0,1])],
+  ['Exponential(λ)',()=>set({mod:'exp'},[.4,.9,1.2,1.7,2.3,2.8,3.9,5.2])],
+  ['Uniform(0, θ)',()=>set({mod:'unif'},[1.1,1.6,2.4,3,3.5,9.2])],
+  ['Normal(μ, θ)',()=>set({mod:'norm'},[4.9,5.8,6.3,6.6,7,7.2,7.6,8.1,8.8,9.5])]]);
 page(()=>({model:S.mod,n:S.n}),()=>K().r(S.x));
 if(Q.has('model'))set({mod:S.mod});else G.start();
 window.applet={S,M,set,changed,LL};

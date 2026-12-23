@@ -18,18 +18,8 @@ h1,h2,h3,.serif{font-family:Spectral,Georgia,"Times New Roman",serif}
 .series a{color:inherit}
 h1{font-weight:600;font-size:2rem;line-height:1.15;margin:.15em 0 .25em}
 .lede{margin:0 0 18px;color:var(--muted);max-width:68ch}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:16px}
-.card.step{border-top:4px solid var(--orange)}
-.card h2{font-size:1.2rem;font-weight:600;line-height:1.25;margin:2px 0 6px}
-.card p{margin:0 0 10px}
 canvas{display:block;width:100%;touch-action:pan-y}
 canvas.drag{cursor:grab}
-.formula{font-family:Spectral,Georgia,serif;font-size:1.15rem;background:#F2F5F4;border:1px solid var(--line);border-radius:6px;padding:9px 12px;margin:10px 0;text-align:center;overflow-wrap:anywhere}
-.stats{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
-.stats>div{flex:1 1 130px;background:var(--panel);padding:7px 10px}
-.stats dt,.stats .k{font-size:13px;color:var(--muted);line-height:1.3}
-.stats .v{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:1.05rem}
 .lab{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
 .lab b{color:var(--ink);font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
 .lab:first-child{margin-top:0}
@@ -46,99 +36,72 @@ button.pri:hover:not(:disabled){background:#32454F}
 button:disabled{opacity:.45;cursor:default}
 button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-.opts{display:grid;gap:7px;margin:8px 0}
-.opts button{text-align:left}
-.opts .ok{border-color:var(--teal);background:var(--soft-teal);opacity:1}
-.opts .no{border-color:var(--rasp);background:var(--soft-rasp);opacity:1}
-.fb{border-radius:6px;padding:9px 11px;font-size:16px;margin:8px 0;background:var(--soft-teal)}
-.tag{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#A8450C;margin:0 0 2px}
-.nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.grap{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.grap p{margin:0}
 pre{background:#F2F5F4;border:1px solid var(--line);border-radius:6px;padding:12px;overflow:auto;font:14px/1.5 "IBM Plex Mono",ui-monospace,Menlo,monospace;margin:8px 0}
 .note{font-size:14.5px;color:var(--muted)}
 .key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14.5px;color:var(--muted);margin-top:8px}
 .key i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .ov{text-decoration:overline}
 [hidden]{display:none!important}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:0}.grid>div{display:contents}.step{order:-1}h1{font-size:1.65rem}}
-body.present{font-size:20px}
-body.present .wrap{max-width:none;padding:12px 24px}
-body.present .lede,body.present .below{display:none}
-body.present h1{font-size:1.5rem}
-body.present .grid{grid-template-columns:minmax(0,1fr) 400px}
-@media(max-width:900px){body.present .grid{grid-template-columns:minmax(0,1fr)}}
-
+@media(max-width:900px){h1{font-size:1.65rem}}
+body.demo{padding:10px 18px 14px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.bar h1{font-size:1.45rem;margin:0}
+.ex{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.tools{display:flex;gap:6px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:8px 0}
+.controls label,.controls .g{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.controls select{width:auto;max-width:100%}
+.controls input[type=range]{width:170px}
+.controls b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;display:inline-block;min-width:4.2ch}
+.split{display:flex;gap:16px;align-items:flex-start}
+#stage canvas+canvas{margin-top:0}
+#stage{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+#panel{width:340px;flex:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+#panel h2{font-size:1.1rem;margin:18px 0 4px}
+#panel pre{font-size:13px}
+.fx{font-family:Spectral,Georgia,serif;font-size:1.3rem;line-height:1.6;text-align:center}
+@media(max-width:900px){.split{display:block}#panel{width:auto;margin-top:12px}.bar h1{flex:1;font-size:1.25rem}.ex{flex:1 1 100%;order:3}.ex button{font-size:14.5px;padding:6px 9px}.tools{order:2}.tools #full{display:none}.controls input[type=range]{width:140px}}
 .hat{position:relative;display:inline-block}.hat::before{content:"^";position:absolute;left:0;right:0;top:-.42em;text-align:center;line-height:inherit}
 
 </style>
 </head>
-<body>
-<div class="wrap">
-<header>
-<p class="series">Mathematical Statistics Applets · Section 6.1</p>
+<body class="demo">
+<header class="bar">
 <h1>Bias, variance and MSE</h1>
-<p class="lede">Several estimators, one unknown parameter. Give every estimator the same samples, then judge them by where they center, how much they spread, and how far they miss on average.</p>
+<div class="ex" id="ex" role="group" aria-label="Examples"></div>
+<div class="tools"><button id="more" aria-expanded="false" aria-controls="panel">More</button><button id="full">Fullscreen</button></div>
 </header>
+<div class="controls" id="controls" role="group" aria-label="Controls">
 
-<div class="grid">
-<div>
-<div class="card">
+<label>Estimate <select id="con" data-setup></select></label>
+<label><b>n = <span id="nLab"></span></b><input type="range" id="n" data-setup min="2" max="50" step="1" aria-label="Sample size n"></label>
+<label id="pBox"><b>p = <span id="pLab"></span></b><input type="range" id="p" data-setup min="0.02" max="0.98" step="0.01" aria-label="True proportion p"></label>
+<div class="g">Draw <button class="pri" id="d1">1</button><button class="pri" id="d100">100</button><button class="pri" id="d5000">5,000</button><button id="clear">Clear</button></div>
+<label><input type="checkbox" id="mse"> Show MSE</label>
+
+</div>
+<div class="split">
+<main id="stage">
+
 <canvas id="cv" role="img" aria-label="Sampling distributions of the competing estimators on one axis, with the true parameter value marked."></canvas>
-<div class="key"><span><i style="background:#1C2426;width:3px;height:14px"></i>true value</span><span><i style="background:#1C2426;width:9px;height:9px;border-radius:50%"></i>average of the estimates</span></div>
-</div>
-<div class="card">
-<div class="formula">MSE = E[(<span class="hat">θ</span> − θ)<sup>2</sup>] = Var(<span class="hat">θ</span>) + [Bias(<span class="hat">θ</span>)]<sup>2</sup></div>
 <canvas id="bars" role="img" aria-label="Bars that split each estimator's mean squared error into variance and squared bias."></canvas>
-<div class="key"><span><i style="background:#A9CFCD;height:10px"></i>variance</span><span><i style="background:#EA6820;height:10px"></i>bias²</span></div>
+<canvas id="curve2" role="img" aria-label="Theoretical mean squared error of each estimator."></canvas>
+
+</main>
+<aside id="panel" hidden aria-label="More options">
+
+<p class="note" id="about" style="margin:0 0 8px"></p>
+<label class="chk"><input type="checkbox" id="curve"> Graph the theoretical MSE</label>
+<p class="note" id="curveNote" style="margin:0"></p>
+<label class="chk"><input type="checkbox" id="theory"> Compare with theory</label>
 <div id="tab" style="overflow-x:auto"></div>
-</div>
-<div class="card">
-<canvas id="curve" role="img" aria-label="Theoretical mean squared error of each estimator."></canvas>
-<p class="note" id="curveNote" style="margin:8px 0 0"></p>
-</div>
-</div>
-<div>
-<section class="card step" id="guide" aria-label="Guided steps"></section>
-<section class="card" aria-label="Controls">
-<label class="lab" for="con">What are we estimating?</label>
-<select id="con"></select>
-<p class="note" id="about" style="margin:8px 0 0"></p>
-<label class="lab" for="n">Sample size <b>n = <span id="nLab"></span></b></label>
-<input type="range" id="n" min="2" max="50" step="1">
-<div id="pBox"><label class="lab" for="p">True proportion <b>p = <span id="pLab"></span></b></label>
-<input type="range" id="p" min="0.02" max="0.98" step="0.01"></div>
-<span class="lab">Draw samples (shared by all estimators)</span>
-<div class="row"><button class="pri" id="d1">1</button><button class="pri" id="d100">100</button><button class="pri" id="d5000">5,000</button><button id="clear">Clear</button></div>
-<label class="chk"><input type="checkbox" id="theory"> Show theoretical bias, variance and MSE</label>
-</section>
-<section class="card">
-<div class="row"><button id="present" aria-pressed="false">Present (P)</button><button id="full">Fullscreen (F)</button></div>
-<div class="row" style="margin-top:8px"><button id="link">Copy link to this setup</button></div>
-<p class="note" style="margin:8px 0 0">Random seed <span id="seedLab"></span>. The copied link gives everyone the same samples.</p>
-</section>
-</div>
-</div>
 
-<div class="below">
-
-<section class="card">
-<h2>Grapple with it</h2>
-<div class="grap">
-<div><p class="tag">Predict</p><p>The largest value in a sample from Uniform(0, θ) can never be above θ. Without computing anything, what must be true of its bias?</p></div>
-<div><p class="tag">Test</p><p>For σ², compare dividing by n − 1, n and n + 1 at n = 5 and at n = 40. Which has the smallest MSE each time? How much does the choice matter as n grows?</p></div>
-<div><p class="tag">Explain</p><p>Use E(S²) = σ² to find the bias of the version that divides by n. Then check your formula against the table at two values of n.</p></div>
-<div><p class="tag">Explain</p><p>Find E(max) for Uniform(0, θ) from its density, and use it to show why multiplying by (n + 1)/n removes the bias. Why does that also raise the variance?</p></div>
-</div>
-</section>
-
-<section class="card">
-<h2>Try it in R</h2>
-<p>This code uses the settings currently on screen. Your random numbers will differ from the applet's, but the pattern should not.</p>
-<pre id="rcode" tabindex="0" aria-label="R code"></pre>
+<div class="row" style="margin-top:14px"><button id="link">Copy link to this setup</button></div>
+<h2>R code</h2>
+<pre id="rcode" tabindex="0" aria-label="R code for the current settings"></pre>
 <button id="rcopy">Copy R code</button>
-</section>
-</div>
+<p class="note">Keys: D draws again, C clears, F fullscreen. Random seed <span id="seedLab"></span>.</p>
+</aside>
 </div>
 <script>
 /* Shared helpers for the Mathematical Statistics applets. build.py inlines this file into each page. */
@@ -194,7 +157,9 @@ function ticks(lo,hi,n=6){const raw=(hi-lo)/n,p=10**Math.floor(Math.log10(raw)),
 function tick(v){if(v===0)return'0';const a=Math.abs(v);if(a<1e-3||a>=1e7)return fmt(v).replace(/\.00×/,'×');return(+v.toPrecision(6)).toLocaleString('en-US',{maximumFractionDigits:6}).replace('-','−');}
 
 /* ---------- canvas ---------- */
-const big=()=>document.body.classList.contains('present')?1.25:1;
+const big=()=>innerWidth>900&&innerHeight>560?1.2:1; // text scale: larger on a laptop or projector
+/* height left for the graphs so that everything fits on one screen */
+const room=()=>innerWidth>900?Math.max(430,innerHeight-$('stage').getBoundingClientRect().top-scrollY-30):0;
 const mono=(s=13)=>Math.round(s*big())+'px "IBM Plex Mono",ui-monospace,Menlo,monospace';
 const sans=(s=15,w='')=>w+' '+Math.round(s*big())+'px "Source Sans 3","Segoe UI",system-ui,sans-serif';
 const boards=[];
@@ -234,30 +199,30 @@ function draggable(b,hit,move){
   for(const t of['pointerup','pointercancel'])b.cv.addEventListener(t,()=>{h=null;b.cv.style.touchAction='';});
   b.cv.addEventListener('touchstart',e=>{const r=b.cv.getBoundingClientRect(),t=e.touches[0];if(hit(t.clientX-r.left,t.clientY-r.top)!==null)e.preventDefault();},{passive:false});}
 
-/* ---------- guided steps with a prediction before each demo ---------- */
-function guide(steps){
-  let i=0;const done=steps.map(()=>null),el=$('guide');
-  function render(){
-    const s=steps[i],a=done[i];
-    el.innerHTML=`<p class="series">Step ${i+1} of ${steps.length}</p><h2>${s.title}</h2><p>${s.text}</p><p class="tag">Think first</p><p>${s.ask}</p><div class="opts">${s.opts.map((o,j)=>`<button data-j="${j}" ${a!==null?'disabled':''} class="${a===null?'':j===s.ans?'ok':j===a?'no':''}">${o}</button>`).join('')}</div><div aria-live="polite">${a===null?'':`<div class="fb"><b>${a===s.ans?'Yes.':'Not quite.'}</b> ${s.why}</div>`}</div><div class="nav"><button id="gB" ${i?'':'disabled'}>Back</button><button id="gN" class="pri" ${i<steps.length-1?'':'disabled'}>Next</button></div>`;
-    el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{done[i]=+b.dataset.j;render();if(s.after)s.after();});
-    $('gB').onclick=()=>go(i-1);$('gN').onclick=()=>go(i+1);}
-  function go(k){i=k;render();steps[i].setup();}
-  render();return{go,start:()=>steps[0].setup()};}
+/* ---------- one-click examples: [label, setup] ---------- */
+function examples(list){
+  $('ex').innerHTML=list.map(([t],i)=>`<button data-i="${i}" aria-pressed="false">${t}</button>`).join('');
+  const bs=[...$('ex').children],mark=k=>bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+  bs.forEach((b,i)=>b.onclick=()=>{list[i][1]();mark(i);});
+  for(const id of['controls','panel'])$(id).addEventListener('input',e=>{if(e.target.dataset.setup!==undefined)mark(-1);});
+  return{start:()=>bs[0].click()};}
 
 /* ---------- page furniture ---------- */
 function page(state,rcode){ // state() -> object for the link; rcode() -> R snippet
   $('seedLab').textContent=seed;
-  $('present').onclick=()=>{const on=document.body.classList.toggle('present');$('present').setAttribute('aria-pressed',on);boards.forEach(b=>b.resize());};
+  const fit=()=>boards.forEach(b=>b.resize());
+  $('more').onclick=()=>{const on=$('panel').hidden;$('panel').hidden=!on;$('more').setAttribute('aria-expanded',on);$('more').setAttribute('aria-pressed',on);fit();};
   $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
-  document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='checkbox'&&e.target.type!=='range')return;if(e.key==='p'||e.key==='P')$('present').click();if(e.key==='f'||e.key==='F')$('full').click();});
+  addEventListener('resize',fit);
+  let again=$('d1');for(const id of['d1','d100','d5000'])if($(id))$(id).addEventListener('click',()=>{again=$(id);});
+  document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/SELECT|TEXTAREA/.test(e.target.tagName)||e.target.type==='number')return;const k=e.key.toLowerCase();if(k==='d'&&again)again.click();if(k==='c'&&$('clear'))$('clear').click();if(k==='f')$('full').click();});
   const copy=(txt,b)=>{const t=b.textContent,ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent=t,1400);};
     const old=()=>{const a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();document.execCommand('copy');a.remove();ok();};
     navigator.clipboard?navigator.clipboard.writeText(txt).then(ok,old):old();};
   $('link').onclick=()=>copy(location.href.split(/[?#]/)[0]+'?'+new URLSearchParams({...state(),seed}),$('link'));
   $('rcopy').onclick=()=>copy($('rcode').textContent,$('rcopy'));
   page.r=()=>{$('rcode').textContent=rcode();$('seedLab').textContent=seed;};page.r();
-  document.fonts&&document.fonts.ready.then(()=>boards.forEach(b=>b.draw()));}
+  document.fonts&&document.fonts.ready.then(fit);}
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Each contest: draw() one value, est: the estimators, th(i,n): [bias, variance] or null */
@@ -288,16 +253,17 @@ const CON={
     est:[{l:'p̂ = X/n',s:'X/n',f:mean},{l:'(X + 2)/(n + 4)',s:'plus four',f:x=>(sum(x)+2)/(x.length+4)}],
     th:(i,n,p=S.p)=>i?[(n*p+2)/(n+4)-p,n*p*(1-p)/(n+4)**2]:[0,p*(1-p)/n],xr:()=>[-.05,1.05],
     r:['x <- rbinom(n, size = 1, prob = P)','c(mean(x), (sum(x) + 2) / (n + 4))','P']}};
-const S={con:CON[Q.get('con')]?Q.get('con'):'var',n:Math.round(qnum('n',5,2,50)),p:qnum('p',.4,.02,.98),theory:false,v:[],x:null};
+const S={con:CON[Q.get('con')]?Q.get('con'):'var',n:Math.round(qnum('n',5,2,50)),p:qnum('p',.4,.02,.98),theory:false,mse:false,curve:false,v:[],x:null};
 const K=()=>CON[S.con];
 $('con').innerHTML=Object.entries(CON).map(([k,c])=>`<option value="${k}">${c.name}</option>`).join('');
 const sims=()=>K().est.map((e,i)=>{const v=S.v[i],N=v?v.length:0;if(!N)return null;const m=mean(v),b=m-K().truth(),va=ss(v)/N;return{m,b,va,mse:va+b*b,N};});
 
-const B=board('cv',w=>(70+K().est.length*128)*(w<560?.92:1)*big(),b=>{
+const barH=()=>(K().est.length*30+42)*big(),curveH=()=>210*big();
+const B=board('cv',()=>room()?Math.max(110*K().est.length,room()-(S.mse?barH():0)-(S.curve?curveH():0)):70+K().est.length*118,b=>{
   const c=b.ctx,k=K(),g=big(),L=14,W=b.W-28,r=k.xr(S.n),t=k.truth(),m=k.est.length,ax=48*g,h=(b.H-ax)/m,s=sims();
   const lat=S.con==='prop';
   k.est.forEach((e,i)=>{const P=new Pane(b,L,h*i+30*g,W,h-34*g,r,[0,1]),v=S.v[i]||[],N=v.length;
-    const wd=lat?(i?1/(S.n+4):1/S.n):(r[1]-r[0])/64,off=lat?(i?-.5:-.5)*wd:0,H=new Map();for(const q of v){const j=Math.floor((q-off)/wd+1e-9);H.set(j,(H.get(j)||0)+1);}
+    const wd=lat?(i?1/(S.n+4):1/S.n):(r[1]-r[0])/64,off=lat?-.5*wd:t%wd /* a bin edge at the true value */,H=new Map();for(const q of v){const j=Math.floor((q-off)/wd+1e-9);H.set(j,(H.get(j)||0)+1);}
     let mx=0;for(const q of H.values())mx=Math.max(mx,q);if(N<12)mx=Math.max(mx,4);P.yr=[0,mx*1.05||1];
     const px=P.X(wd)-P.X(0);c.globalAlpha=.55;c.fillStyle=COL[i];P.clip(()=>{for(const[j,q]of H)c.fillRect(P.X(j*wd+off)+.5,P.Y(q),Math.max(1,px-1),P.y+P.h-P.Y(q));});c.globalAlpha=1;
     c.strokeStyle=C.line;c.lineWidth=1;seg(c,L,P.y+P.h,L+W,P.y+P.h);
@@ -305,17 +271,17 @@ const B=board('cv',w=>(70+K().est.length*128)*(w<560?.92:1)*big(),b=>{
     if(s[i]){const y=P.y+P.h-9*g,X=P.X(s[i].m),T=P.X(t);if(N>1&&Math.abs(X-T)>5){c.strokeStyle=C.orange;c.lineWidth=4;seg(c,T,y,X,y);}dot(c,X,y,6*g,C.ink);
       const tx=N===1?`estimate ${fmt(v[0])}`:`average ${fmt(s[i].m)}`+(Math.abs(X-T)>5?`, bias ${fmt(s[i].b)}`:'');tagText(c,tx,L+W,P.y-14*g,C.ink,L,L+W,'right');}});
   const A=new Pane(b,L,0,W,b.H-ax,r,[0,1]);A.vline(t,C.ink,2.5);A.axis(`estimate of ${k.par}  (true value ${tick(+t.toFixed(3))})`);
-  if(!S.v[0]||!S.v[0].length){c.fillStyle=C.muted;c.font=sans(15);c.textAlign='center';c.fillText('Draw samples to begin.',L+W*.5,h*.6);}
+  if(!S.v[0]||!S.v[0].length){c.fillStyle=C.muted;c.font=sans(15);c.textAlign='center';}
 });
-const D=board('bars',()=>(K().est.length*36+44)*big(),b=>{
+const D=board('bars',()=>barH(),b=>{
   const c=b.ctx,k=K(),g=big(),s=sims(),L=88*g,W=b.W-L-20,th=k.est.map((e,i)=>k.th(i,S.n));
   let mx=0;s.forEach(q=>{if(q&&q.N>1)mx=Math.max(mx,q.mse);});if(S.theory)th.forEach(q=>{if(q)mx=Math.max(mx,q[1]+q[0]**2);});if(!mx)mx=Math.max(...th.map(q=>q?q[1]+q[0]**2:0));
-  const P=new Pane(b,L,2,W,b.H-46*g,[0,mx*1.12],[0,1]);
-  k.est.forEach((e,i)=>{const y=8+i*36*g,h=24*g;c.fillStyle=COL[i];c.font=sans(14,'600');c.textAlign='right';c.textBaseline='middle';c.fillText(e.s,L-10,y+h/2);
-    const q=s[i];if(q&&q.N>1){c.fillStyle=C.bar;c.fillRect(L,y,P.X(q.va)-L,h);c.fillStyle=C.orange;c.fillRect(P.X(q.va),y,P.X(q.mse)-P.X(q.va),h);}
+  const P=new Pane(b,L,2,W,b.H-46*g,[0,mx*1.14],[0,1]);
+  k.est.forEach((e,i)=>{const y=6+i*30*g,h=22*g;c.fillStyle=COL[i];c.font=sans(14,'600');c.textAlign='right';c.textBaseline='middle';c.fillText(e.s,L-10,y+h/2);
+    const q=s[i];if(q&&q.N>1){c.fillStyle=C.bar;c.fillRect(L,y,P.X(q.va)-L,h);c.fillStyle=C.orange;c.fillRect(P.X(q.va),y,P.X(q.mse)-P.X(q.va),h);c.fillStyle=C.ink;c.font=mono(13);c.textAlign='left';c.fillText(fmt(q.mse,S.con==='prop'?4:2),Math.max(P.X(q.mse),S.theory&&th[i]?P.X(th[i][1]+th[i][0]**2):0)+8,y+h/2);}
     if(S.theory&&th[i]){const X=P.X(th[i][1]+th[i][0]**2);c.strokeStyle=C.ink;c.lineWidth=2.5;seg(c,X,y-3,X,y+h+3);}});
-  P.axis('mean squared error'+(S.theory?'  (black tick: theory)':''));});
-const U=board('curve',()=>250*big(),b=>{
+  P.axis();c.font=sans(14,'600');c.textAlign='right';c.textBaseline='middle';const ly=P.y+P.h-9*g;let lx=L+W;for(const[t,q]of[['bias²',C.orange],['variance',C.bar]]){c.fillStyle=C.ink;c.fillText(t,lx,ly);const w=c.measureText(t).width;c.fillStyle=q;c.fillRect(lx-w-18*g,ly-6*g,12*g,12*g);lx-=w+34*g;}c.fillStyle=C.ink;c.fillText('MSE  =',lx,ly);});
+const U=board('curve2',()=>curveH(),b=>{
   const k=K(),g=big(),pr=S.con==='prop',L=58*g,W=b.W-L-16,xr=pr?[0,1]:[2,50],f=(i,x)=>{if(k.ap&&i)return k.ap(x);const q=pr?k.th(i,S.n,x):k.th(i,x);return q[1]+q[0]**2;};
   let mx=0;if(pr)k.est.forEach((_,i)=>{for(let x=0;x<=1;x+=.02)mx=Math.max(mx,f(i,x));});else{mx=Math.max(...k.est.map((_,i)=>f(i,Math.max(3,Math.min(S.n,12)*.7))));}
   const P=new Pane(b,L,30*g,W,b.H-78*g,xr,[0,mx*1.1]);P.yaxis(4);P.title(pr?`Theoretical MSE at n = ${S.n}, for every true p`:'Theoretical MSE as n grows',18*g);
@@ -328,27 +294,23 @@ function draw(k){k=Math.min(k,60000-(S.v[0]?S.v[0].length:0));const c=K();if(!S.
 function clear(){S.v=[];reseed(seed);sync();}
 function out(){
   const k=K(),s=sims(),many=s[0]&&s[0].N>1;
-  $('tab').innerHTML=`<table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:15.5px"><thead><tr>${['Estimator','','Bias','Variance','MSE'].map((h,i)=>`<th scope="col" style="text-align:${i<2?'left':'right'};padding:4px 8px;font-weight:600;border-bottom:1px solid var(--line)">${h}</th>`).join('')}</tr></thead><tbody>`+k.est.map((e,i)=>{const q=s[i],t=k.th(i,S.n),td='padding:4px 8px;text-align:right;font-family:IBM Plex Mono,monospace',row=(lab,a,nm)=>`<tr><th scope="row" style="text-align:left;padding:4px 8px;color:${COL[i]};font-weight:600">${nm}</th><td style="padding:4px 8px;color:var(--muted)">${lab}</td>${a.map(v=>`<td style="${td}">${v}</td>`).join('')}</tr>`;const dg=S.con==='prop'?5:3;
+  $('tab').innerHTML=`<table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px"><thead><tr>${['Estimator','','Bias','Variance','MSE'].map((h,i)=>`<th scope="col" style="text-align:${i<2?'left':'right'};padding:4px 5px;font-weight:600;border-bottom:1px solid var(--line)">${h}</th>`).join('')}</tr></thead><tbody>`+k.est.map((e,i)=>{const q=s[i],t=k.th(i,S.n),td='padding:4px 5px;text-align:right;font-family:IBM Plex Mono,monospace',row=(lab,a,nm)=>`<tr><th scope="row" style="text-align:left;padding:4px 5px;color:${COL[i]};font-weight:600">${nm}</th><td style="padding:4px 5px;color:var(--muted)">${lab}</td>${a.map(v=>`<td style="${td}">${v}</td>`).join('')}</tr>`;const dg=S.con==='prop'?5:3;
     return row('simulated',many?[fmt(q.b,dg),fmt(q.va,dg),fmt(q.mse,dg)]:['–','–','–'],e.s)+(S.theory?row('theory',t?[fmt(t[0],dg),fmt(t[1],dg),fmt(t[1]+t[0]**2,dg)]:['0.000','needs odd n',''],''):'');}).join('')+'</tbody></table>';
-  $('curveNote').textContent=k.ap?'The median curve is computed exactly at odd n and joined up in between.':S.con==='prop'?'Move p to see where each estimator wins.':'';
+  $('curveNote').textContent=S.curve&&k.ap?'The median curve is exact at odd n and joined up in between.':'';
   boards.forEach(b=>b.draw());if(page.r)page.r();}
 let last='';
-function sync(){const k=K();$('con').value=S.con;$('about').textContent=k.about;$('n').value=S.n;$('nLab').textContent=S.n;$('p').value=S.p;$('pLab').textContent=S.p.toFixed(2);$('pBox').hidden=S.con!=='prop';$('theory').checked=S.theory;if(last!==S.con){last=S.con;boards.forEach(b=>b.resize());}out();}
+function sync(){const k=K();$('con').value=S.con;$('about').textContent=k.about;$('n').value=S.n;$('nLab').textContent=S.n;$('p').value=S.p;$('pLab').textContent=S.p.toFixed(2);$('pBox').hidden=S.con!=='prop';$('theory').checked=S.theory;for(const k of['mse','curve'])$(k).checked=S[k];$('bars').hidden=!S.mse;$('curve2').hidden=!S.curve;const key=[S.con,S.mse,S.curve].join();if(last!==key){last=key;boards.forEach(b=>b.resize());}out();}
 $('con').onchange=e=>{S.con=e.target.value;clear();};$('n').oninput=e=>{S.n=+e.target.value;clear();};$('p').oninput=e=>{S.p=+e.target.value;clear();};
 $('d1').onclick=()=>draw(1);$('d100').onclick=()=>draw(100);$('d5000').onclick=()=>draw(5000);$('clear').onclick=()=>{reseed(1+Math.floor(Math.random()*9999));clear();};
+$('mse').onchange=e=>{S.mse=e.target.checked;sync();};$('curve').onchange=e=>{S.curve=e.target.checked;sync();};
 $('theory').onchange=e=>{S.theory=e.target.checked;out();};
-const set=o=>{Object.assign(S,{theory:false},o);clear();},run=()=>{if(!S.v.length)draw(5000);};
-const G=guide([
- {title:'Why divide by n − 1?',text:'To estimate σ² = 9 from n = 5 values, start with Σ(xᵢ − x̄)² and divide by something. Try n − 1, n and n + 1.',
-  ask:'Which divisor centers the estimates on 9?',opts:['n − 1','n','n + 1'],ans:0,why:'Dividing by n − 1 gives E(S²) = σ². The other two are too small on average, because the data sit closer to x̄ than to μ. The orange bar is the bias.',setup:()=>set({con:'var',n:5}),after:run},
- {title:'Is unbiased the same as best?',text:'Same three estimators. Now judge them by MSE, the average squared distance from 9.',
-  ask:'Which one has the smallest MSE?',opts:['n − 1, since it is unbiased','n','n + 1'],ans:2,why:'Dividing by n + 1 adds bias but shrinks the variance by more. MSE counts both, so a biased estimator can come out ahead.',setup:()=>{set({con:'var',n:5});draw(5000);},after:()=>{S.theory=true;sync();}},
- {title:'An estimator that always falls short',text:'A sample comes from Uniform(0, θ) with θ = 10 and n = 10. Compare 2X̄, the maximum, and the maximum times (n + 1)/n.',
-  ask:'2X̄ is unbiased and the maximum is not. Which of those two has the smaller MSE?',opts:['2X̄','the maximum'],ans:1,why:'The maximum always falls short of 10, but it stays close. Rescaling it removes the bias and does better still. Watch how fast its MSE drops as n grows.',setup:()=>set({con:'max',n:10}),after:run},
- {title:'Two unbiased estimators',text:'A normal population is symmetric, so the sample mean and sample median both center on μ. That leaves variance to decide.',
-  ask:'For normal data, which has the smaller variance?',opts:['the mean','the median','they tie'],ans:0,why:'For normal data X̄ is the MVUE: no unbiased estimator of μ has a smaller variance. The median needs about 57% more data to match it when n is large.',setup:()=>set({con:'norm',n:25}),after:run},
- {title:'Does the mean always win?',text:'Now the population has heavy tails, so extreme values turn up more often. Everything else stays the same.',
-  ask:'Which has the smaller variance here?',opts:['the mean','the median'],ans:1,why:'Extreme values pull on the mean but barely move the median. “Minimum variance” depends on the population, which is why the MVUE theorem says normal.',setup:()=>set({con:'lap',n:25}),after:run}]);
+const set=o=>{Object.assign(S,{theory:false,mse:false,curve:false},o);clear();};
+const G=examples([
+  ['Dividing by n − 1',()=>set({con:'var',n:5})],
+  ['Uniform maximum',()=>set({con:'max',n:10})],
+  ['Mean or median?',()=>set({con:'norm',n:25})],
+  ['Heavy tails',()=>set({con:'lap',n:25})],
+  ['Plus four',()=>set({con:'prop',n:20,p:.1})]]);
 page(()=>({con:S.con,n:S.n,...(S.con==='prop'?{p:S.p}:{})}),()=>{const[a,b,t]=K().r.map(q=>q.replace('= P)',`= ${S.p})`).replace(/^P$/,S.p));return`n <- ${S.n}
 theta <- ${t}      # true value of ${K().par}
 est <- replicate(10000, {

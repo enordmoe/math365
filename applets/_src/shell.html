@@ -11,23 +11,27 @@
 {{CSS}}
 </style>
 </head>
-<body>
-<div class="wrap">
-<header>
-<p class="series">Mathematical Statistics Applets · Section {{SECTION}}</p>
+<body class="demo">
+<header class="bar">
 <h1>{{TITLE}}</h1>
-<p class="lede">{{LEDE}}</p>
+<div class="ex" id="ex" role="group" aria-label="Examples"></div>
+<div class="tools"><button id="more" aria-expanded="false" aria-controls="panel">More</button><button id="full">Fullscreen</button></div>
 </header>
+<div class="controls" id="controls" role="group" aria-label="Controls">
 {{BODY}}
-<div class="below">
-{{BELOW}}
-<section class="card">
-<h2>Try it in R</h2>
-<p>This code uses the settings currently on screen. Your random numbers will differ from the applet's, but the pattern should not.</p>
-<pre id="rcode" tabindex="0" aria-label="R code"></pre>
-<button id="rcopy">Copy R code</button>
-</section>
 </div>
+<div class="split">
+<main id="stage">
+{{STAGE}}
+</main>
+<aside id="panel" hidden aria-label="More options">
+{{MORE}}
+<div class="row" style="margin-top:14px"><button id="link">Copy link to this setup</button></div>
+<h2>R code</h2>
+<pre id="rcode" tabindex="0" aria-label="R code for the current settings"></pre>
+<button id="rcopy">Copy R code</button>
+<p class="note">Keys: D {{DKEY}}, C clears, F fullscreen. Random seed <span id="seedLab"></span>.</p>
+</aside>
 </div>
 <script>
 {{JS}}
