@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bias, variance and MSE · Mathematical Statistics Applets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#EA6820;--teal:#0F7B7F;--amber:#C9781E;--rasp:#B23A55;--navy:#22313B;
+--bg:#F6F7F6;--panel:#FFFFFF;--ink:#1C2426;--muted:#5A6564;--line:#D9DEDC;--soft-teal:#E1F1F0;--soft-orange:#FDEEE3;--soft-rasp:#F7E4E9;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:1160px;margin:0 auto;padding:22px 20px 56px}
+h1,h2,h3,.serif{font-family:Spectral,Georgia,"Times New Roman",serif}
+.series{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0}
+.series a{color:inherit}
+h1{font-weight:600;font-size:2rem;line-height:1.15;margin:.15em 0 .25em}
+.lede{margin:0 0 18px;color:var(--muted);max-width:68ch}
+canvas{display:block;width:100%;touch-action:pan-y}
+canvas.drag{cursor:grab}
+.lab{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+.lab b{color:var(--ink);font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.lab:first-child{margin-top:0}
+select,input[type=number]{font:inherit;width:100%;padding:7px 8px;border:1px solid #AEB7B5;border-radius:6px;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--navy);margin:4px 0;height:24px}
+input[type=checkbox]{accent-color:var(--teal);width:17px;height:17px;flex:none;margin:0}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:16px;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1 1 0;min-width:max-content}
+button{font:inherit;font-size:15.5px;padding:7px 12px;border-radius:6px;border:1px solid #AEB7B5;background:#fff;color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){background:#EEF2F1}
+button.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+button.pri:hover:not(:disabled){background:#32454F}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+pre{background:#F2F5F4;border:1px solid var(--line);border-radius:6px;padding:12px;overflow:auto;font:14px/1.5 "IBM Plex Mono",ui-monospace,Menlo,monospace;margin:8px 0}
+.note{font-size:14.5px;color:var(--muted)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14.5px;color:var(--muted);margin-top:8px}
+.key i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.ov{text-decoration:overline}
+[hidden]{display:none!important}
+@media(max-width:900px){h1{font-size:1.65rem}}
+body.demo{padding:10px 18px 14px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.bar h1{font-size:1.45rem;margin:0}
+.ex{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.tools{display:flex;gap:6px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:8px 0}
+.controls label,.controls .g{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.controls select{width:auto;max-width:100%}
+.controls input[type=range]{width:170px}
+.controls b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;display:inline-block;min-width:4.2ch}
+.split{display:flex;gap:16px;align-items:flex-start}
+#stage canvas+canvas{margin-top:0}
+#stage{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+#panel{width:340px;flex:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+#panel h2{font-size:1.1rem;margin:18px 0 4px}
+#panel pre{font-size:13px}
+.fx{font-family:Spectral,Georgia,serif;font-size:1.3rem;line-height:1.6;text-align:center}
+@media(max-width:900px){.split{display:block}#panel{width:auto;margin-top:12px}.bar h1{flex:1;font-size:1.25rem}.ex{flex:1 1 100%;order:3}.ex button{font-size:14.5px;padding:6px 9px}.tools{order:2}.tools #full{display:none}.controls input[type=range]{width:140px}}
+.hat{position:relative;display:inline-block}.hat::before{content:"^";position:absolute;left:0;right:0;top:-.42em;text-align:center;line-height:inherit}
+
+</style>
+</head>
+<body class="demo">
+<header class="bar">
+<h1>Bias, variance and MSE</h1>
+<div class="ex" id="ex" role="group" aria-label="Examples"></div>
+<div class="tools"><button id="more" aria-expanded="false" aria-controls="panel">More</button><button id="full">Fullscreen</button></div>
+</header>
+<div class="controls" id="controls" role="group" aria-label="Controls">
+
+<label>Estimate <select id="con" data-setup></select></label>
+<label><b>n = <span id="nLab"></span></b><input type="range" id="n" data-setup min="2" max="50" step="1" aria-label="Sample size n"></label>
+<label id="pBox"><b>p = <span id="pLab"></span></b><input type="range" id="p" data-setup min="0.02" max="0.98" step="0.01" aria-label="True proportion p"></label>
+<div class="g">Draw <button class="pri" id="d1">1</button><button class="pri" id="d100">100</button><button class="pri" id="d5000">5,000</button><button id="clear">Clear</button></div>
+<label><input type="checkbox" id="mse"> Show MSE</label>
+
+</div>
+<div class="split">
+<main id="stage">
+
+<canvas id="cv" role="img" aria-label="Sampling distributions of the competing estimators on one axis, with the true parameter value marked."></canvas>
+<canvas id="bars" role="img" aria-label="Bars that split each estimator's mean squared error into variance and squared bias."></canvas>
+<canvas id="curve2" role="img" aria-label="Theoretical mean squared error of each estimator."></canvas>
+
+</main>
+<aside id="panel" hidden aria-label="More options">
+
+<p class="note" id="about" style="margin:0 0 8px"></p>
+<label class="chk"><input type="checkbox" id="curve"> Graph the theoretical MSE</label>
+<p class="note" id="curveNote" style="margin:0"></p>
+<label class="chk"><input type="checkbox" id="theory"> Compare with theory</label>
+<div id="tab" style="overflow-x:auto"></div>
+
+<div class="row" style="margin-top:14px"><button id="link">Copy link to this setup</button></div>
+<h2>R code</h2>
+<pre id="rcode" tabindex="0" aria-label="R code for the current settings"></pre>
+<button id="rcopy">Copy R code</button>
+<p class="note">Keys: D draws again, C clears, F fullscreen. Random seed <span id="seedLab"></span>.</p>
+</aside>
+</div>
+<script>
+/* Shared helpers for the Mathematical Statistics applets. build.py inlines this file into each page. */
+const $=id=>document.getElementById(id);
+const C={orange:'#EA6820',teal:'#0F7B7F',amber:'#C9781E',rasp:'#B23A55',ink:'#1C2426',muted:'#5A6564',line:'#D9DEDC',bar:'#A9CFCD',soft:'#E1F1F0'};
+const Q=new URLSearchParams(location.search);
+const qnum=(k,d,lo,hi)=>{const v=parseFloat(Q.get(k));return isFinite(v)?Math.min(hi,Math.max(lo,v)):d;};
+
+/* ---------- random numbers (seeded, so a link can reproduce a run) ---------- */
+let seed=Math.round(qnum('seed',1+Math.floor(Math.random()*9999),1,999999)),rngState=0;
+function reseed(s){seed=s;rngState=(s*2654435761)>>>0;}
+reseed(seed);
+function runif(){rngState=(rngState+0x6D2B79F5)|0;let t=Math.imul(rngState^rngState>>>15,1|rngState);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
+function rnorm(m=0,s=1){let u;do u=runif();while(u===0);return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*runif());}
+function rexp(rate=1){return-Math.log(1-runif())/rate;}
+function rgamma(a,scale=1){ // Marsaglia-Tsang
+  if(a<1){let u;do u=runif();while(u===0);return rgamma(a+1,scale)*Math.pow(u,1/a);}
+  const d=a-1/3,c=1/Math.sqrt(9*d);
+  for(;;){let x,v;do{x=rnorm();v=1+c*x;}while(v<=0);v=v*v*v;const u=runif();if(Math.log(u)<.5*x*x+d-d*v+d*Math.log(v))return d*v*scale;}
+}
+
+/* ---------- distributions ---------- */
+function lgam(x){const g=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const c of g)s+=c/++y;return-t+Math.log(2.5066282746310005*s/x);}
+const dnorm=(x,m=0,s=1)=>Math.exp(-.5*((x-m)/s)**2)/(s*Math.sqrt(2*Math.PI));
+function pnorm(x,m=0,s=1){ // upper tail by continued fraction, series near 0
+  const z=(x-m)/s,a=Math.abs(z);let p;
+  if(a<3){let t=a,sum=a;for(let i=1;i<200;i++){t*=a*a/(2*i+1);sum+=t;if(t<1e-17*sum)break;}p=.5+sum*dnorm(a);}
+  else{let f=0;for(let i=60;i>0;i--)f=i/(a+f);p=1-dnorm(a)/(a+f);}
+  return z<0?1-p:p;}
+const dgamma=(x,a,sc)=>x<=0?0:Math.exp((a-1)*Math.log(x/sc)-x/sc-lgam(a))/sc;
+const lchoose=(n,k)=>lgam(n+1)-lgam(k+1)-lgam(n-k+1);
+const dbinom=(k,n,p)=>p<=0?+(k===0):p>=1?+(k===n):Math.exp(lchoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p));
+const dnbinom=(k,r,mu)=>Math.exp(lgam(k+r)-lgam(r)-lgam(k+1)+r*Math.log(r/(r+mu))+k*Math.log(mu/(r+mu)));
+
+/* ---------- summaries ---------- */
+const sum=a=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i];return s;};
+const mean=a=>sum(a)/a.length;
+const ss=a=>{const m=mean(a);let s=0;for(let i=0;i<a.length;i++)s+=(a[i]-m)**2;return s;};
+const sorted=a=>Float64Array.from(a).sort();
+const median=a=>{const s=sorted(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;};
+
+/* ---------- number formatting ---------- */
+function fmt(v,d=3){
+  if(v===null||v===undefined||Number.isNaN(v))return'–';
+  if(!isFinite(v))return v>0?'∞':'−∞';
+  const a=Math.abs(v);let s;
+  if(a!==0&&(a<1e-4||a>=1e7)){const[m,e]=v.toExponential(2).split('e');s=m+'×10'+[...String(+e)].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]||'⁻').join('');}
+  else if(a>=1000)s=v.toLocaleString('en-US',{maximumFractionDigits:a>=1e4?0:1});
+  else s=v.toFixed(a>=100?Math.min(d,1):a>=10?Math.min(d,2):d);
+  return s.replace('-','−');}
+const hat=s=>`<span class="hat">${s}</span>`;
+function ticks(lo,hi,n=6){const raw=(hi-lo)/n,p=10**Math.floor(Math.log10(raw)),r=raw/p,st=(r<1.5?1:r<3.5?2:r<7.5?5:10)*p,o=[];for(let k=Math.ceil(lo/st-1e-9);k*st<=hi+st*1e-9;k++)o.push(+(k*st).toPrecision(12));return o;}
+function tick(v){if(v===0)return'0';const a=Math.abs(v);if(a<1e-3||a>=1e7)return fmt(v).replace(/\.00×/,'×');return(+v.toPrecision(6)).toLocaleString('en-US',{maximumFractionDigits:6}).replace('-','−');}
+
+/* ---------- canvas ---------- */
+const big=()=>innerWidth>900&&innerHeight>560?1.2:1; // text scale: larger on a laptop or projector
+/* height left for the graphs so that everything fits on one screen */
+const room=()=>innerWidth>900?Math.max(430,innerHeight-$('stage').getBoundingClientRect().top-scrollY-30):0;
+const mono=(s=13)=>Math.round(s*big())+'px "IBM Plex Mono",ui-monospace,Menlo,monospace';
+const sans=(s=15,w='')=>w+' '+Math.round(s*big())+'px "Source Sans 3","Segoe UI",system-ui,sans-serif';
+const boards=[];
+function board(id,height,draw){
+  const cv=$(id),ctx=cv.getContext('2d'),b={cv,ctx,W:0,H:0};
+  b.draw=()=>{if(!b.W)return;ctx.clearRect(0,0,b.W,b.H);draw(b);};
+  b.resize=()=>{const w=cv.clientWidth;if(w<20)return;const h=typeof height==='function'?height(w):height,d=window.devicePixelRatio||1;cv.style.height=h+'px';cv.width=Math.round(w*d);cv.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);b.W=w;b.H=h;b.draw();};
+  new ResizeObserver(()=>{if(cv.clientWidth!==b.W)b.resize();}).observe(cv);
+  boards.push(b);return b;}
+class Pane{
+  constructor(b,x,y,w,h,xr,yr){Object.assign(this,{b,c:b.ctx,x,y,w,h,xr,yr});}
+  X(v){return this.x+(v-this.xr[0])/(this.xr[1]-this.xr[0])*this.w;}
+  Y(v){return this.y+this.h-(v-this.yr[0])/(this.yr[1]-this.yr[0])*this.h;}
+  inv(px){return this.xr[0]+(px-this.x)/this.w*(this.xr[1]-this.xr[0]);}
+  invY(py){return this.yr[0]+(this.y+this.h-py)/this.h*(this.yr[1]-this.yr[0]);}
+  clip(f){const c=this.c;c.save();c.beginPath();c.rect(this.x-1,this.y-4,this.w+2,this.h+4);c.clip();f();c.restore();}
+  axis(label){const c=this.c,y=this.y+this.h;c.strokeStyle=C.muted;c.lineWidth=1;seg(c,this.x,y,this.x+this.w,y);
+    c.fillStyle=C.muted;c.font=mono();c.textAlign='center';c.textBaseline='top';
+    let last=-1e9;for(const t of ticks(this.xr[0],this.xr[1],Math.max(3,this.w/(80*big())))){const X=this.X(t),s=tick(t),w=c.measureText(s).width;seg(c,X,y,X,y+5);if(X-w/2>last+6){c.fillText(s,X,y+9);last=X+w/2;}}
+    if(label){c.font=sans(14);c.fillText(label,this.x+this.w/2,y+9+16*big());}}
+  yaxis(n=4){const c=this.c;c.font=mono(12);c.textAlign='right';c.textBaseline='middle';for(const t of ticks(this.yr[0],this.yr[1],n)){const Y=this.Y(t);c.strokeStyle=C.line;c.lineWidth=1;seg(c,this.x,Y,this.x+this.w,Y);c.fillStyle=C.muted;c.fillText(tick(t),this.x-7,Y);}}
+  curve(f,col,lw=2.5,dash=[]){const c=this.c;this.clip(()=>{c.strokeStyle=col;c.lineWidth=lw;c.setLineDash(dash);c.beginPath();let on=false;for(let i=0;i<=this.w;i+=1){const v=f(this.inv(this.x+i));if(!isFinite(v)){on=false;continue;}const Y=Math.min(this.Y(v),this.y+this.h+1e4);on?c.lineTo(this.x+i,Y):c.moveTo(this.x+i,Y);on=true;}c.stroke();c.setLineDash([]);});}
+  area(f,col){const c=this.c;this.clip(()=>{c.fillStyle=col;c.beginPath();c.moveTo(this.x,this.y+this.h);for(let i=0;i<=this.w;i++)c.lineTo(this.x+i,this.Y(f(this.inv(this.x+i))));c.lineTo(this.x+this.w,this.y+this.h);c.fill();});}
+  vline(v,col,lw=2,dash=[]){if(v<this.xr[0]||v>this.xr[1])return;const c=this.c;c.strokeStyle=col;c.lineWidth=lw;c.setLineDash(dash);seg(c,this.X(v),this.y,this.X(v),this.y+this.h);c.setLineDash([]);}
+  title(t,y=this.y-9*big()){const c=this.c;c.fillStyle=C.ink;let z=15;do c.font=sans(z,'600');while(c.measureText(t).width>this.b.W-this.x-4&&--z>10);c.textAlign='left';c.textBaseline='alphabetic';c.fillText(t,this.x,y);}
+}
+function seg(c,x1,y1,x2,y2){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}
+function dot(c,x,y,r,fill,stroke='#fff'){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=fill;c.fill();if(stroke){c.lineWidth=1.5;c.strokeStyle=stroke;c.stroke();}}
+function tri(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(x-r,y+1.6*r);c.lineTo(x+r,y+1.6*r);c.fill();}
+/* text with a white backing, kept inside [lo,hi] */
+function tagText(c,s,x,y,col,lo,hi,align='center'){c.font=sans(14,'600');c.textBaseline='middle';const w=c.measureText(s).width;let l=align==='left'?x:align==='right'?x-w:x-w/2;l=Math.max(lo,Math.min(hi-w,l));c.fillStyle='rgba(255,255,255,.88)';c.fillRect(l-3,y-10*big(),w+6,20*big());c.fillStyle=col;c.textAlign='left';c.fillText(s,l,y);}
+/* pointer dragging: hit(x,y) returns a handle or null; move(handle,x,y) */
+function draggable(b,hit,move){
+  const pos=e=>{const r=b.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};let h=null;
+  b.cv.addEventListener('pointerdown',e=>{h=hit(...pos(e));if(h!==null){b.cv.setPointerCapture(e.pointerId);b.cv.style.touchAction='none';b.cv.style.cursor='grabbing';move(h,...pos(e));e.preventDefault();}});
+  b.cv.addEventListener('pointermove',e=>{if(h!==null)move(h,...pos(e));else b.cv.style.cursor=hit(...pos(e))!==null?'grab':'default';});
+  for(const t of['pointerup','pointercancel'])b.cv.addEventListener(t,()=>{h=null;b.cv.style.touchAction='';});
+  b.cv.addEventListener('touchstart',e=>{const r=b.cv.getBoundingClientRect(),t=e.touches[0];if(hit(t.clientX-r.left,t.clientY-r.top)!==null)e.preventDefault();},{passive:false});}
+
+/* ---------- one-click examples: [label, setup] ---------- */
+function examples(list){
+  $('ex').innerHTML=list.map(([t],i)=>`<button data-i="${i}" aria-pressed="false">${t}</button>`).join('');
+  const bs=[...$('ex').children],mark=k=>bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+  bs.forEach((b,i)=>b.onclick=()=>{list[i][1]();mark(i);});
+  for(const id of['controls','panel'])$(id).addEventListener('input',e=>{if(e.target.dataset.setup!==undefined)mark(-1);});
+  return{start:()=>bs[0].click()};}
+
+/* ---------- page furniture ---------- */
+function page(state,rcode){ // state() -> object for the link; rcode() -> R snippet
+  $('seedLab').textContent=seed;
+  const fit=()=>boards.forEach(b=>b.resize());
+  $('more').onclick=()=>{const on=$('panel').hidden;$('panel').hidden=!on;$('more').setAttribute('aria-expanded',on);$('more').setAttribute('aria-pressed',on);fit();};
+  $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+  addEventListener('resize',fit);
+  let again=$('d1');for(const id of['d1','d100','d5000'])if($(id))$(id).addEventListener('click',()=>{again=$(id);});
+  document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/SELECT|TEXTAREA/.test(e.target.tagName)||e.target.type==='number')return;const k=e.key.toLowerCase();if(k==='d'&&again)again.click();if(k==='c'&&$('clear'))$('clear').click();if(k==='f')$('full').click();});
+  const copy=(txt,b)=>{const t=b.textContent,ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent=t,1400);};
+    const old=()=>{const a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();document.execCommand('copy');a.remove();ok();};
+    navigator.clipboard?navigator.clipboard.writeText(txt).then(ok,old):old();};
+  $('link').onclick=()=>copy(location.href.split(/[?#]/)[0]+'?'+new URLSearchParams({...state(),seed}),$('link'));
+  $('rcopy').onclick=()=>copy($('rcode').textContent,$('rcopy'));
+  page.r=()=>{$('rcode').textContent=rcode();$('seedLab').textContent=seed;};page.r();
+  document.fonts&&document.fonts.ready.then(fit);}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Each contest: draw() one value, est: the estimators, th(i,n): [bias, variance] or null */
+const COL=[C.teal,'#5B4B8A',C.rasp];
+const laplace=()=>{const u=runif()-.5;return 50-10/Math.SQRT2*Math.sign(u)*Math.log(1-2*Math.abs(u));};
+/* Exact variance of the sample median for odd n, by integrating its density; even n is interpolated for the curve only */
+const DIST={norm:[z=>dnorm(z),z=>pnorm(z)],lap:[z=>Math.exp(-Math.SQRT2*Math.abs(z))/Math.SQRT2,z=>z<0?.5*Math.exp(Math.SQRT2*z):1-.5*Math.exp(-Math.SQRT2*z)]},memo={};
+function medVar(d,n){const key=d+n;if(memo[key])return memo[key];if(n<1.5)return 100;const m=(n-1)/2,[f,F]=DIST[d],k=Math.exp(lgam(n+1)-2*lgam(m+1));let s=0;const N=2400,h=12/N;for(let i=0;i<=N;i++){const z=i*h,q=F(z);s+=z*z*k*(q*(1-q))**m*f(z)*(i===0||i===N?1:i%2?4:2);}return memo[key]=200*s*h/3;}
+const medCurve=(d,x)=>{const a=2*Math.floor((x-1)/2)+1,t=(x-a)/2;return medVar(d,a)*(1-t)+(t?medVar(d,a+2)*t:0);};
+const CON={
+  var:{name:'σ², a normal variance',par:'σ²',about:'Normal population with μ = 50 and σ² = 9. All three start from Σ(xᵢ − x̄)² and differ only in the divisor.',truth:()=>9,draw:()=>rnorm(50,3),
+    est:[{l:'divide by n − 1 (S²)',s:'n − 1',f:x=>ss(x)/(x.length-1)},{l:'divide by n (MLE)',s:'n',f:x=>ss(x)/x.length},{l:'divide by n + 1',s:'n + 1',f:x=>ss(x)/(x.length+1)}],
+    th:(i,n)=>{const d=n-1+i,m=9*(n-1)/d;return[m-9,162*(n-1)/d/d];},xr:n=>[0,Math.min(45,9+36*Math.sqrt(2/(n-1))*1.02)],
+    r:['x <- rnorm(n, mean = 50, sd = 3)','ssx <- sum((x - mean(x))^2)\n  c(ssx / (n - 1), ssx / n, ssx / (n + 1))','9']},
+  max:{name:'θ, the top of Uniform(0, θ)',par:'θ',about:'Uniform population on [0, θ] with θ = 10. The mean is θ/2, so 2X̄ is one natural estimator.',truth:()=>10,draw:()=>10*runif(),
+    est:[{l:'2X̄ (method of moments)',s:'2X̄',f:x=>2*mean(x)},{l:'max(Xᵢ) (MLE)',s:'max',f:x=>x.reduce((a,b)=>a>b?a:b)},{l:'(n + 1)/n · max(Xᵢ)',s:'adj. max',f:x=>(x.length+1)/x.length*x.reduce((a,b)=>a>b?a:b)}],
+    th:(i,n)=>i===0?[0,100/(3*n)]:i===1?[-10/(n+1),100*n/((n+1)**2*(n+2))]:[0,100/(n*(n+2))],xr:n=>[Math.max(0,10-24/Math.sqrt(n)),Math.min(20,10+24/Math.sqrt(n))],
+    r:['x <- runif(n, 0, 10)','c(2 * mean(x), max(x), (n + 1) / n * max(x))','10']},
+  norm:{name:'μ, normal population',par:'μ',about:'Normal population with μ = 50 and σ = 10. It is symmetric, so the mean and the median both aim at μ.',truth:()=>50,draw:()=>rnorm(50,10),
+    est:[{l:'sample mean',s:'mean',f:mean},{l:'sample median',s:'median',f:median}],
+    th:(i,n)=>i?(n%2?[0,medVar('norm',n)]:null):[0,100/n],ap:n=>medCurve('norm',n),xr:n=>[50-42/Math.sqrt(n),50+42/Math.sqrt(n)],
+    r:['x <- rnorm(n, mean = 50, sd = 10)','c(mean(x), median(x))','50']},
+  lap:{name:'μ, heavy-tailed population',par:'μ',about:'Double-exponential (Laplace) population with μ = 50 and σ = 10. It is symmetric, with a sharp peak and heavy tails.',truth:()=>50,draw:laplace,
+    est:[{l:'sample mean',s:'mean',f:mean},{l:'sample median',s:'median',f:median}],
+    th:(i,n)=>i?(n%2?[0,medVar('lap',n)]:null):[0,100/n],ap:n=>medCurve('lap',n),xr:n=>[50-42/Math.sqrt(n),50+42/Math.sqrt(n)],
+    r:['x <- 50 + sample(c(-1, 1), n, replace = TRUE) * rexp(n, rate = sqrt(2) / 10)','c(mean(x), median(x))','50']},
+  prop:{name:'p, a population proportion',par:'p',about:'Each observation is 1 with probability p and 0 otherwise. The plus-four estimator adds 2 successes and 2 failures; you will meet it again with the score interval in 7.2.',truth:()=>S.p,draw:()=>+(runif()<S.p),
+    est:[{l:'p̂ = X/n',s:'X/n',f:mean},{l:'(X + 2)/(n + 4)',s:'plus four',f:x=>(sum(x)+2)/(x.length+4)}],
+    th:(i,n,p=S.p)=>i?[(n*p+2)/(n+4)-p,n*p*(1-p)/(n+4)**2]:[0,p*(1-p)/n],xr:()=>[-.05,1.05],
+    r:['x <- rbinom(n, size = 1, prob = P)','c(mean(x), (sum(x) + 2) / (n + 4))','P']}};
+const S={con:CON[Q.get('con')]?Q.get('con'):'var',n:Math.round(qnum('n',5,2,50)),p:qnum('p',.4,.02,.98),theory:false,mse:false,curve:false,v:[],x:null};
+const K=()=>CON[S.con];
+$('con').innerHTML=Object.entries(CON).map(([k,c])=>`<option value="${k}">${c.name}</option>`).join('');
+const sims=()=>K().est.map((e,i)=>{const v=S.v[i],N=v?v.length:0;if(!N)return null;const m=mean(v),b=m-K().truth(),va=ss(v)/N;return{m,b,va,mse:va+b*b,N};});
+
+const barH=()=>(K().est.length*30+42)*big(),curveH=()=>210*big();
+const B=board('cv',()=>room()?Math.max(110*K().est.length,room()-(S.mse?barH():0)-(S.curve?curveH():0)):70+K().est.length*118,b=>{
+  const c=b.ctx,k=K(),g=big(),L=14,W=b.W-28,r=k.xr(S.n),t=k.truth(),m=k.est.length,ax=48*g,h=(b.H-ax)/m,s=sims();
+  const lat=S.con==='prop';
+  k.est.forEach((e,i)=>{const P=new Pane(b,L,h*i+30*g,W,h-34*g,r,[0,1]),v=S.v[i]||[],N=v.length;
+    const wd=lat?(i?1/(S.n+4):1/S.n):(r[1]-r[0])/64,off=lat?-.5*wd:t%wd /* a bin edge at the true value */,H=new Map();for(const q of v){const j=Math.floor((q-off)/wd+1e-9);H.set(j,(H.get(j)||0)+1);}
+    let mx=0;for(const q of H.values())mx=Math.max(mx,q);if(N<12)mx=Math.max(mx,4);P.yr=[0,mx*1.05||1];
+    const px=P.X(wd)-P.X(0);c.globalAlpha=.55;c.fillStyle=COL[i];P.clip(()=>{for(const[j,q]of H)c.fillRect(P.X(j*wd+off)+.5,P.Y(q),Math.max(1,px-1),P.y+P.h-P.Y(q));});c.globalAlpha=1;
+    c.strokeStyle=C.line;c.lineWidth=1;seg(c,L,P.y+P.h,L+W,P.y+P.h);
+    c.fillStyle=COL[i];c.font=sans(15,'600');c.textAlign='left';c.textBaseline='alphabetic';c.fillText(e.l,L,P.y-9*g);
+    if(s[i]){const y=P.y+P.h-9*g,X=P.X(s[i].m),T=P.X(t);if(N>1&&Math.abs(X-T)>5){c.strokeStyle=C.orange;c.lineWidth=4;seg(c,T,y,X,y);}dot(c,X,y,6*g,C.ink);
+      const tx=N===1?`estimate ${fmt(v[0])}`:`average ${fmt(s[i].m)}`+(Math.abs(X-T)>5?`, bias ${fmt(s[i].b)}`:'');tagText(c,tx,L+W,P.y-14*g,C.ink,L,L+W,'right');}});
+  const A=new Pane(b,L,0,W,b.H-ax,r,[0,1]);A.vline(t,C.ink,2.5);A.axis(`estimate of ${k.par}  (true value ${tick(+t.toFixed(3))})`);
+  if(!S.v[0]||!S.v[0].length){c.fillStyle=C.muted;c.font=sans(15);c.textAlign='center';}
+});
+const D=board('bars',()=>barH(),b=>{
+  const c=b.ctx,k=K(),g=big(),s=sims(),L=88*g,W=b.W-L-20,th=k.est.map((e,i)=>k.th(i,S.n));
+  let mx=0;s.forEach(q=>{if(q&&q.N>1)mx=Math.max(mx,q.mse);});if(S.theory)th.forEach(q=>{if(q)mx=Math.max(mx,q[1]+q[0]**2);});if(!mx)mx=Math.max(...th.map(q=>q?q[1]+q[0]**2:0));
+  const P=new Pane(b,L,2,W,b.H-46*g,[0,mx*1.14],[0,1]);
+  k.est.forEach((e,i)=>{const y=6+i*30*g,h=22*g;c.fillStyle=COL[i];c.font=sans(14,'600');c.textAlign='right';c.textBaseline='middle';c.fillText(e.s,L-10,y+h/2);
+    const q=s[i];if(q&&q.N>1){c.fillStyle=C.bar;c.fillRect(L,y,P.X(q.va)-L,h);c.fillStyle=C.orange;c.fillRect(P.X(q.va),y,P.X(q.mse)-P.X(q.va),h);c.fillStyle=C.ink;c.font=mono(13);c.textAlign='left';c.fillText(fmt(q.mse,S.con==='prop'?4:2),Math.max(P.X(q.mse),S.theory&&th[i]?P.X(th[i][1]+th[i][0]**2):0)+8,y+h/2);}
+    if(S.theory&&th[i]){const X=P.X(th[i][1]+th[i][0]**2);c.strokeStyle=C.ink;c.lineWidth=2.5;seg(c,X,y-3,X,y+h+3);}});
+  P.axis();c.font=sans(14,'600');c.textAlign='right';c.textBaseline='middle';const ly=P.y+P.h-9*g;let lx=L+W;for(const[t,q]of[['bias²',C.orange],['variance',C.bar]]){c.fillStyle=C.ink;c.fillText(t,lx,ly);const w=c.measureText(t).width;c.fillStyle=q;c.fillRect(lx-w-18*g,ly-6*g,12*g,12*g);lx-=w+34*g;}c.fillStyle=C.ink;c.fillText('MSE  =',lx,ly);});
+const U=board('curve2',()=>curveH(),b=>{
+  const k=K(),g=big(),pr=S.con==='prop',L=58*g,W=b.W-L-16,xr=pr?[0,1]:[2,50],f=(i,x)=>{if(k.ap&&i)return k.ap(x);const q=pr?k.th(i,S.n,x):k.th(i,x);return q[1]+q[0]**2;};
+  let mx=0;if(pr)k.est.forEach((_,i)=>{for(let x=0;x<=1;x+=.02)mx=Math.max(mx,f(i,x));});else{mx=Math.max(...k.est.map((_,i)=>f(i,Math.max(3,Math.min(S.n,12)*.7))));}
+  const P=new Pane(b,L,30*g,W,b.H-78*g,xr,[0,mx*1.1]);P.yaxis(4);P.title(pr?`Theoretical MSE at n = ${S.n}, for every true p`:'Theoretical MSE as n grows',18*g);
+  k.est.forEach((e,i)=>P.curve(x=>f(i,x),COL[i],2.5,[]));
+  const x0=pr?S.p:S.n;P.vline(x0,C.muted,1,[4,4]);k.est.forEach((e,i)=>{const v=f(i,x0);if(v<=P.yr[1])dot(b.ctx,P.X(x0),P.Y(v),5*g,COL[i]);});
+  let lx=L+W;const c=b.ctx;c.font=sans(14,'600');[...k.est].map((e,i)=>[e,i]).reverse().forEach(([e,i])=>{const w=c.measureText(e.s).width;c.fillStyle='rgba(255,255,255,.9)';c.fillRect(lx-w-26*g,P.y+2,w+26*g,20*g);c.textAlign='right';c.textBaseline='middle';c.fillStyle=COL[i];c.fillText(e.s,lx,P.y+12*g);c.fillRect(lx-w-20*g,P.y+10*g,14*g,4);lx-=w+32*g;});
+  P.axis(pr?'true proportion p':'sample size n');});
+
+function draw(k){k=Math.min(k,60000-(S.v[0]?S.v[0].length:0));const c=K();if(!S.v.length)S.v=c.est.map(()=>[]);for(let j=0;j<k;j++){const x=new Float64Array(S.n);for(let i=0;i<S.n;i++)x[i]=c.draw();c.est.forEach((e,i)=>S.v[i].push(e.f(x)));}out();}
+function clear(){S.v=[];reseed(seed);sync();}
+function out(){
+  const k=K(),s=sims(),many=s[0]&&s[0].N>1;
+  $('tab').innerHTML=`<table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px"><thead><tr>${['Estimator','','Bias','Variance','MSE'].map((h,i)=>`<th scope="col" style="text-align:${i<2?'left':'right'};padding:4px 5px;font-weight:600;border-bottom:1px solid var(--line)">${h}</th>`).join('')}</tr></thead><tbody>`+k.est.map((e,i)=>{const q=s[i],t=k.th(i,S.n),td='padding:4px 5px;text-align:right;font-family:IBM Plex Mono,monospace',row=(lab,a,nm)=>`<tr><th scope="row" style="text-align:left;padding:4px 5px;color:${COL[i]};font-weight:600">${nm}</th><td style="padding:4px 5px;color:var(--muted)">${lab}</td>${a.map(v=>`<td style="${td}">${v}</td>`).join('')}</tr>`;const dg=S.con==='prop'?5:3;
+    return row('simulated',many?[fmt(q.b,dg),fmt(q.va,dg),fmt(q.mse,dg)]:['–','–','–'],e.s)+(S.theory?row('theory',t?[fmt(t[0],dg),fmt(t[1],dg),fmt(t[1]+t[0]**2,dg)]:['0.000','needs odd n',''],''):'');}).join('')+'</tbody></table>';
+  $('curveNote').textContent=S.curve&&k.ap?'The median curve is exact at odd n and joined up in between.':'';
+  boards.forEach(b=>b.draw());if(page.r)page.r();}
+let last='';
+function sync(){const k=K();$('con').value=S.con;$('about').textContent=k.about;$('n').value=S.n;$('nLab').textContent=S.n;$('p').value=S.p;$('pLab').textContent=S.p.toFixed(2);$('pBox').hidden=S.con!=='prop';$('theory').checked=S.theory;for(const k of['mse','curve'])$(k).checked=S[k];$('bars').hidden=!S.mse;$('curve2').hidden=!S.curve;const key=[S.con,S.mse,S.curve].join();if(last!==key){last=key;boards.forEach(b=>b.resize());}out();}
+$('con').onchange=e=>{S.con=e.target.value;clear();};$('n').oninput=e=>{S.n=+e.target.value;clear();};$('p').oninput=e=>{S.p=+e.target.value;clear();};
+$('d1').onclick=()=>draw(1);$('d100').onclick=()=>draw(100);$('d5000').onclick=()=>draw(5000);$('clear').onclick=()=>{reseed(1+Math.floor(Math.random()*9999));clear();};
+$('mse').onchange=e=>{S.mse=e.target.checked;sync();};$('curve').onchange=e=>{S.curve=e.target.checked;sync();};
+$('theory').onchange=e=>{S.theory=e.target.checked;out();};
+const set=o=>{Object.assign(S,{theory:false,mse:false,curve:false},o);clear();};
+const G=examples([
+  ['Dividing by n − 1',()=>set({con:'var',n:5})],
+  ['Uniform maximum',()=>set({con:'max',n:10})],
+  ['Mean or median?',()=>set({con:'norm',n:25})],
+  ['Heavy tails',()=>set({con:'lap',n:25})],
+  ['Plus four',()=>set({con:'prop',n:20,p:.1})]]);
+page(()=>({con:S.con,n:S.n,...(S.con==='prop'?{p:S.p}:{})}),()=>{const[a,b,t]=K().r.map(q=>q.replace('= P)',`= ${S.p})`).replace(/^P$/,S.p));return`n <- ${S.n}
+theta <- ${t}      # true value of ${K().par}
+est <- replicate(10000, {
+  ${a}
+  ${b}
+})
+rownames(est) <- c(${K().est.map(e=>`"${e.s.replace('−','-').replace('X̄','xbar')}"`).join(', ')})
+bias <- rowMeans(est) - theta
+variance <- apply(est, 1, var)
+mse <- rowMeans((est - theta)^2)
+round(cbind(bias, variance, mse, check = variance + bias^2), ${S.con==='prop'?5:3})`;});
+if(Q.has('con'))clear();else G.start();
+window.applet={S,CON,draw,set,sims};
+
+</script>
+</body>
+</html>

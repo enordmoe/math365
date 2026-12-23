@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Likelihood explorer · Mathematical Statistics Applets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#EA6820;--teal:#0F7B7F;--amber:#C9781E;--rasp:#B23A55;--navy:#22313B;
+--bg:#F6F7F6;--panel:#FFFFFF;--ink:#1C2426;--muted:#5A6564;--line:#D9DEDC;--soft-teal:#E1F1F0;--soft-orange:#FDEEE3;--soft-rasp:#F7E4E9;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:1160px;margin:0 auto;padding:22px 20px 56px}
+h1,h2,h3,.serif{font-family:Spectral,Georgia,"Times New Roman",serif}
+.series{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0}
+.series a{color:inherit}
+h1{font-weight:600;font-size:2rem;line-height:1.15;margin:.15em 0 .25em}
+.lede{margin:0 0 18px;color:var(--muted);max-width:68ch}
+canvas{display:block;width:100%;touch-action:pan-y}
+canvas.drag{cursor:grab}
+.lab{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+.lab b{color:var(--ink);font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.lab:first-child{margin-top:0}
+select,input[type=number]{font:inherit;width:100%;padding:7px 8px;border:1px solid #AEB7B5;border-radius:6px;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--navy);margin:4px 0;height:24px}
+input[type=checkbox]{accent-color:var(--teal);width:17px;height:17px;flex:none;margin:0}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:16px;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1 1 0;min-width:max-content}
+button{font:inherit;font-size:15.5px;padding:7px 12px;border-radius:6px;border:1px solid #AEB7B5;background:#fff;color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){background:#EEF2F1}
+button.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+button.pri:hover:not(:disabled){background:#32454F}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+pre{background:#F2F5F4;border:1px solid var(--line);border-radius:6px;padding:12px;overflow:auto;font:14px/1.5 "IBM Plex Mono",ui-monospace,Menlo,monospace;margin:8px 0}
+.note{font-size:14.5px;color:var(--muted)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14.5px;color:var(--muted);margin-top:8px}
+.key i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.ov{text-decoration:overline}
+[hidden]{display:none!important}
+@media(max-width:900px){h1{font-size:1.65rem}}
+body.demo{padding:10px 18px 14px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.bar h1{font-size:1.45rem;margin:0}
+.ex{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.tools{display:flex;gap:6px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:8px 0}
+.controls label,.controls .g{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.controls select{width:auto;max-width:100%}
+.controls input[type=range]{width:170px}
+.controls b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500;display:inline-block;min-width:4.2ch}
+.split{display:flex;gap:16px;align-items:flex-start}
+#stage canvas+canvas{margin-top:0}
+#stage{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+#panel{width:340px;flex:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+#panel h2{font-size:1.1rem;margin:18px 0 4px}
+#panel pre{font-size:13px}
+.fx{font-family:Spectral,Georgia,serif;font-size:1.3rem;line-height:1.6;text-align:center}
+@media(max-width:900px){.split{display:block}#panel{width:auto;margin-top:12px}.bar h1{flex:1;font-size:1.25rem}.ex{flex:1 1 100%;order:3}.ex button{font-size:14.5px;padding:6px 9px}.tools{order:2}.tools #full{display:none}.controls input[type=range]{width:140px}}
+.hat{position:relative;display:inline-block}.hat::before{content:"^";position:absolute;left:0;right:0;top:-.42em;text-align:center;line-height:inherit}
+
+</style>
+</head>
+<body class="demo">
+<header class="bar">
+<h1>Likelihood explorer</h1>
+<div class="ex" id="ex" role="group" aria-label="Examples"></div>
+<div class="tools"><button id="more" aria-expanded="false" aria-controls="panel">More</button><button id="full">Fullscreen</button></div>
+</header>
+<div class="controls" id="controls" role="group" aria-label="Controls">
+
+<label>Model <select id="mod" data-setup></select></label>
+<label><b><span id="t1n"></span><span id="t1v"></span></b><input type="range" id="t1" step="any" aria-label="Parameter value"></label>
+<label id="t2box"><b>θ = <span id="t2v"></span></b><input type="range" id="t2" step="any" aria-label="Variance θ"></label>
+<label><input type="checkbox" id="mle"> MLE</label>
+<label><input type="checkbox" id="log"> <span id="logLab">Log-likelihood</span></label>
+<label><b>n = <span id="nLab"></span></b><input type="range" id="n" data-setup min="1" max="40" step="1" aria-label="Sample size n" style="width:110px"></label>
+<button id="d1">New sample</button>
+
+</div>
+<div class="split">
+<main id="stage">
+
+<canvas id="data" role="img" aria-label="The data, with the probability or density that the current parameter value gives each observation."></canvas>
+<div class="fx" id="form"></div>
+<canvas id="like" role="img" aria-label="The likelihood and log-likelihood as functions of the parameter."></canvas>
+
+</main>
+<aside id="panel" hidden aria-label="More options">
+
+<p class="note" id="hint" style="margin:0 0 8px"></p>
+<label class="chk"><input type="checkbox" id="mom"> Method of moments estimate</label>
+
+<div class="row" style="margin-top:14px"><button id="link">Copy link to this setup</button></div>
+<h2>R code</h2>
+<pre id="rcode" tabindex="0" aria-label="R code for the current settings"></pre>
+<button id="rcopy">Copy R code</button>
+<p class="note">Keys: D draws a new sample, C clears, F fullscreen. Random seed <span id="seedLab"></span>.</p>
+</aside>
+</div>
+<script>
+/* Shared helpers for the Mathematical Statistics applets. build.py inlines this file into each page. */
+const $=id=>document.getElementById(id);
+const C={orange:'#EA6820',teal:'#0F7B7F',amber:'#C9781E',rasp:'#B23A55',ink:'#1C2426',muted:'#5A6564',line:'#D9DEDC',bar:'#A9CFCD',soft:'#E1F1F0'};
+const Q=new URLSearchParams(location.search);
+const qnum=(k,d,lo,hi)=>{const v=parseFloat(Q.get(k));return isFinite(v)?Math.min(hi,Math.max(lo,v)):d;};
+
+/* ---------- random numbers (seeded, so a link can reproduce a run) ---------- */
+let seed=Math.round(qnum('seed',1+Math.floor(Math.random()*9999),1,999999)),rngState=0;
+function reseed(s){seed=s;rngState=(s*2654435761)>>>0;}
+reseed(seed);
+function runif(){rngState=(rngState+0x6D2B79F5)|0;let t=Math.imul(rngState^rngState>>>15,1|rngState);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
+function rnorm(m=0,s=1){let u;do u=runif();while(u===0);return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*runif());}
+function rexp(rate=1){return-Math.log(1-runif())/rate;}
+function rgamma(a,scale=1){ // Marsaglia-Tsang
+  if(a<1){let u;do u=runif();while(u===0);return rgamma(a+1,scale)*Math.pow(u,1/a);}
+  const d=a-1/3,c=1/Math.sqrt(9*d);
+  for(;;){let x,v;do{x=rnorm();v=1+c*x;}while(v<=0);v=v*v*v;const u=runif();if(Math.log(u)<.5*x*x+d-d*v+d*Math.log(v))return d*v*scale;}
+}
+
+/* ---------- distributions ---------- */
+function lgam(x){const g=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const c of g)s+=c/++y;return-t+Math.log(2.5066282746310005*s/x);}
+const dnorm=(x,m=0,s=1)=>Math.exp(-.5*((x-m)/s)**2)/(s*Math.sqrt(2*Math.PI));
+function pnorm(x,m=0,s=1){ // upper tail by continued fraction, series near 0
+  const z=(x-m)/s,a=Math.abs(z);let p;
+  if(a<3){let t=a,sum=a;for(let i=1;i<200;i++){t*=a*a/(2*i+1);sum+=t;if(t<1e-17*sum)break;}p=.5+sum*dnorm(a);}
+  else{let f=0;for(let i=60;i>0;i--)f=i/(a+f);p=1-dnorm(a)/(a+f);}
+  return z<0?1-p:p;}
+const dgamma=(x,a,sc)=>x<=0?0:Math.exp((a-1)*Math.log(x/sc)-x/sc-lgam(a))/sc;
+const lchoose=(n,k)=>lgam(n+1)-lgam(k+1)-lgam(n-k+1);
+const dbinom=(k,n,p)=>p<=0?+(k===0):p>=1?+(k===n):Math.exp(lchoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p));
+const dnbinom=(k,r,mu)=>Math.exp(lgam(k+r)-lgam(r)-lgam(k+1)+r*Math.log(r/(r+mu))+k*Math.log(mu/(r+mu)));
+
+/* ---------- summaries ---------- */
+const sum=a=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i];return s;};
+const mean=a=>sum(a)/a.length;
+const ss=a=>{const m=mean(a);let s=0;for(let i=0;i<a.length;i++)s+=(a[i]-m)**2;return s;};
+const sorted=a=>Float64Array.from(a).sort();
+const median=a=>{const s=sorted(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;};
+
+/* ---------- number formatting ---------- */
+function fmt(v,d=3){
+  if(v===null||v===undefined||Number.isNaN(v))return'–';
+  if(!isFinite(v))return v>0?'∞':'−∞';
+  const a=Math.abs(v);let s;
+  if(a!==0&&(a<1e-4||a>=1e7)){const[m,e]=v.toExponential(2).split('e');s=m+'×10'+[...String(+e)].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]||'⁻').join('');}
+  else if(a>=1000)s=v.toLocaleString('en-US',{maximumFractionDigits:a>=1e4?0:1});
+  else s=v.toFixed(a>=100?Math.min(d,1):a>=10?Math.min(d,2):d);
+  return s.replace('-','−');}
+const hat=s=>`<span class="hat">${s}</span>`;
+function ticks(lo,hi,n=6){const raw=(hi-lo)/n,p=10**Math.floor(Math.log10(raw)),r=raw/p,st=(r<1.5?1:r<3.5?2:r<7.5?5:10)*p,o=[];for(let k=Math.ceil(lo/st-1e-9);k*st<=hi+st*1e-9;k++)o.push(+(k*st).toPrecision(12));return o;}
+function tick(v){if(v===0)return'0';const a=Math.abs(v);if(a<1e-3||a>=1e7)return fmt(v).replace(/\.00×/,'×');return(+v.toPrecision(6)).toLocaleString('en-US',{maximumFractionDigits:6}).replace('-','−');}
+
+/* ---------- canvas ---------- */
+const big=()=>innerWidth>900&&innerHeight>560?1.2:1; // text scale: larger on a laptop or projector
+/* height left for the graphs so that everything fits on one screen */
+const room=()=>innerWidth>900?Math.max(430,innerHeight-$('stage').getBoundingClientRect().top-scrollY-30):0;
+const mono=(s=13)=>Math.round(s*big())+'px "IBM Plex Mono",ui-monospace,Menlo,monospace';
+const sans=(s=15,w='')=>w+' '+Math.round(s*big())+'px "Source Sans 3","Segoe UI",system-ui,sans-serif';
+const boards=[];
+function board(id,height,draw){
+  const cv=$(id),ctx=cv.getContext('2d'),b={cv,ctx,W:0,H:0};
+  b.draw=()=>{if(!b.W)return;ctx.clearRect(0,0,b.W,b.H);draw(b);};
+  b.resize=()=>{const w=cv.clientWidth;if(w<20)return;const h=typeof height==='function'?height(w):height,d=window.devicePixelRatio||1;cv.style.height=h+'px';cv.width=Math.round(w*d);cv.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);b.W=w;b.H=h;b.draw();};
+  new ResizeObserver(()=>{if(cv.clientWidth!==b.W)b.resize();}).observe(cv);
+  boards.push(b);return b;}
+class Pane{
+  constructor(b,x,y,w,h,xr,yr){Object.assign(this,{b,c:b.ctx,x,y,w,h,xr,yr});}
+  X(v){return this.x+(v-this.xr[0])/(this.xr[1]-this.xr[0])*this.w;}
+  Y(v){return this.y+this.h-(v-this.yr[0])/(this.yr[1]-this.yr[0])*this.h;}
+  inv(px){return this.xr[0]+(px-this.x)/this.w*(this.xr[1]-this.xr[0]);}
+  invY(py){return this.yr[0]+(this.y+this.h-py)/this.h*(this.yr[1]-this.yr[0]);}
+  clip(f){const c=this.c;c.save();c.beginPath();c.rect(this.x-1,this.y-4,this.w+2,this.h+4);c.clip();f();c.restore();}
+  axis(label){const c=this.c,y=this.y+this.h;c.strokeStyle=C.muted;c.lineWidth=1;seg(c,this.x,y,this.x+this.w,y);
+    c.fillStyle=C.muted;c.font=mono();c.textAlign='center';c.textBaseline='top';
+    let last=-1e9;for(const t of ticks(this.xr[0],this.xr[1],Math.max(3,this.w/(80*big())))){const X=this.X(t),s=tick(t),w=c.measureText(s).width;seg(c,X,y,X,y+5);if(X-w/2>last+6){c.fillText(s,X,y+9);last=X+w/2;}}
+    if(label){c.font=sans(14);c.fillText(label,this.x+this.w/2,y+9+16*big());}}
+  yaxis(n=4){const c=this.c;c.font=mono(12);c.textAlign='right';c.textBaseline='middle';for(const t of ticks(this.yr[0],this.yr[1],n)){const Y=this.Y(t);c.strokeStyle=C.line;c.lineWidth=1;seg(c,this.x,Y,this.x+this.w,Y);c.fillStyle=C.muted;c.fillText(tick(t),this.x-7,Y);}}
+  curve(f,col,lw=2.5,dash=[]){const c=this.c;this.clip(()=>{c.strokeStyle=col;c.lineWidth=lw;c.setLineDash(dash);c.beginPath();let on=false;for(let i=0;i<=this.w;i+=1){const v=f(this.inv(this.x+i));if(!isFinite(v)){on=false;continue;}const Y=Math.min(this.Y(v),this.y+this.h+1e4);on?c.lineTo(this.x+i,Y):c.moveTo(this.x+i,Y);on=true;}c.stroke();c.setLineDash([]);});}
+  area(f,col){const c=this.c;this.clip(()=>{c.fillStyle=col;c.beginPath();c.moveTo(this.x,this.y+this.h);for(let i=0;i<=this.w;i++)c.lineTo(this.x+i,this.Y(f(this.inv(this.x+i))));c.lineTo(this.x+this.w,this.y+this.h);c.fill();});}
+  vline(v,col,lw=2,dash=[]){if(v<this.xr[0]||v>this.xr[1])return;const c=this.c;c.strokeStyle=col;c.lineWidth=lw;c.setLineDash(dash);seg(c,this.X(v),this.y,this.X(v),this.y+this.h);c.setLineDash([]);}
+  title(t,y=this.y-9*big()){const c=this.c;c.fillStyle=C.ink;let z=15;do c.font=sans(z,'600');while(c.measureText(t).width>this.b.W-this.x-4&&--z>10);c.textAlign='left';c.textBaseline='alphabetic';c.fillText(t,this.x,y);}
+}
+function seg(c,x1,y1,x2,y2){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}
+function dot(c,x,y,r,fill,stroke='#fff'){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=fill;c.fill();if(stroke){c.lineWidth=1.5;c.strokeStyle=stroke;c.stroke();}}
+function tri(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(x-r,y+1.6*r);c.lineTo(x+r,y+1.6*r);c.fill();}
+/* text with a white backing, kept inside [lo,hi] */
+function tagText(c,s,x,y,col,lo,hi,align='center'){c.font=sans(14,'600');c.textBaseline='middle';const w=c.measureText(s).width;let l=align==='left'?x:align==='right'?x-w:x-w/2;l=Math.max(lo,Math.min(hi-w,l));c.fillStyle='rgba(255,255,255,.88)';c.fillRect(l-3,y-10*big(),w+6,20*big());c.fillStyle=col;c.textAlign='left';c.fillText(s,l,y);}
+/* pointer dragging: hit(x,y) returns a handle or null; move(handle,x,y) */
+function draggable(b,hit,move){
+  const pos=e=>{const r=b.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};let h=null;
+  b.cv.addEventListener('pointerdown',e=>{h=hit(...pos(e));if(h!==null){b.cv.setPointerCapture(e.pointerId);b.cv.style.touchAction='none';b.cv.style.cursor='grabbing';move(h,...pos(e));e.preventDefault();}});
+  b.cv.addEventListener('pointermove',e=>{if(h!==null)move(h,...pos(e));else b.cv.style.cursor=hit(...pos(e))!==null?'grab':'default';});
+  for(const t of['pointerup','pointercancel'])b.cv.addEventListener(t,()=>{h=null;b.cv.style.touchAction='';});
+  b.cv.addEventListener('touchstart',e=>{const r=b.cv.getBoundingClientRect(),t=e.touches[0];if(hit(t.clientX-r.left,t.clientY-r.top)!==null)e.preventDefault();},{passive:false});}
+
+/* ---------- one-click examples: [label, setup] ---------- */
+function examples(list){
+  $('ex').innerHTML=list.map(([t],i)=>`<button data-i="${i}" aria-pressed="false">${t}</button>`).join('');
+  const bs=[...$('ex').children],mark=k=>bs.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+  bs.forEach((b,i)=>b.onclick=()=>{list[i][1]();mark(i);});
+  for(const id of['controls','panel'])$(id).addEventListener('input',e=>{if(e.target.dataset.setup!==undefined)mark(-1);});
+  return{start:()=>bs[0].click()};}
+
+/* ---------- page furniture ---------- */
+function page(state,rcode){ // state() -> object for the link; rcode() -> R snippet
+  $('seedLab').textContent=seed;
+  const fit=()=>boards.forEach(b=>b.resize());
+  $('more').onclick=()=>{const on=$('panel').hidden;$('panel').hidden=!on;$('more').setAttribute('aria-expanded',on);$('more').setAttribute('aria-pressed',on);fit();};
+  $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+  addEventListener('resize',fit);
+  let again=$('d1');for(const id of['d1','d100','d5000'])if($(id))$(id).addEventListener('click',()=>{again=$(id);});
+  document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/SELECT|TEXTAREA/.test(e.target.tagName)||e.target.type==='number')return;const k=e.key.toLowerCase();if(k==='d'&&again)again.click();if(k==='c'&&$('clear'))$('clear').click();if(k==='f')$('full').click();});
+  const copy=(txt,b)=>{const t=b.textContent,ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent=t,1400);};
+    const old=()=>{const a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();document.execCommand('copy');a.remove();ok();};
+    navigator.clipboard?navigator.clipboard.writeText(txt).then(ok,old):old();};
+  $('link').onclick=()=>copy(location.href.split(/[?#]/)[0]+'?'+new URLSearchParams({...state(),seed}),$('link'));
+  $('rcopy').onclick=()=>copy($('rcode').textContent,$('rcopy'));
+  page.r=()=>{$('rcode').textContent=rcode();$('seedLab').textContent=seed;};page.r();
+  document.fonts&&document.fonts.ready.then(fit);}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const M={
+ bern:{name:'Bernoulli(p)',par:'p',tr:[0,1],t0:.4,true:.7,gen:()=>+(runif()<.7),f:(x,p)=>x?p:1-p,
+  ll:(x,p)=>{const k=sum(x),n=x.length;return(k?k*Math.log(p):0)+(n-k?(n-k)*Math.log(1-p):0);},slope:(x,p)=>{const k=sum(x),n=x.length;return(k?k/p:0)-(n-k?(n-k)/(1-p):0);},mle:mean,mom:mean,
+  hint:'Click a square to switch it between 1 (success) and 0 (failure).',r:x=>`x <- c(${[...x].join(', ')})
+loglik <- function(p) sum(dbinom(x, size = 1, prob = p, log = TRUE))
+optimize(loglik, interval = c(0, 1), maximum = TRUE)$maximum
+mean(x)      # the MLE from calculus`},
+ exp:{name:'Exponential(λ)',par:'λ',tr:[0,2],t0:1.1,true:.5,xr:[0,10],gen:()=>Math.min(9.9,Math.max(.05,rexp(.5))),f:(x,l)=>l*Math.exp(-l*x),
+  ll:(x,l)=>l<=0?-Infinity:x.length*Math.log(l)-l*sum(x),slope:(x,l)=>x.length/l-sum(x),mle:x=>1/mean(x),mom:x=>1/mean(x),
+  hint:'Drag a data point left or right. The height of each stem is f(xᵢ; λ).',r:x=>`x <- c(${[...x].map(v=>+v.toFixed(2)).join(', ')})
+loglik <- function(lambda) sum(dexp(x, rate = lambda, log = TRUE))
+optimize(loglik, interval = c(0.001, 20), maximum = TRUE)$maximum
+1 / mean(x)      # the MLE from calculus`},
+ unif:{name:'Uniform(0, θ)',par:'θ',tr:[0,20],t0:15,true:10,xr:[0,20],gen:()=>10*runif(),f:(x,t)=>x<=t&&t>0?1/t:0,
+  ll:(x,t)=>t>0&&t>=Math.max(...x)?-x.length*Math.log(t):-Infinity,slope:(x,t)=>t>=Math.max(...x)?-x.length/t:NaN,mle:x=>Math.max(...x),mom:x=>2*mean(x),
+  hint:'Drag a data point left or right. The height of each stem is f(xᵢ; θ).',r:x=>`x <- c(${[...x].map(v=>+v.toFixed(2)).join(', ')})
+lik <- function(theta) ifelse(theta >= max(x), theta^(-length(x)), 0)
+curve(lik(x), from = 0.1, to = 20, n = 1000, xname = "x")
+max(x)           # the MLE, on the boundary
+2 * mean(x)      # method of moments`},
+ norm:{name:'Normal(μ, θ)',par:'μ',two:true,tr:[3,11],t0:5.6,vr:[.2,7],v0:3.5,true:7,xr:[2,12],gen:()=>Math.min(11.9,Math.max(2.1,rnorm(7,1.4))),f:(x,m,v)=>dnorm(x,m,Math.sqrt(v)),
+  ll:(x,m,v)=>{let s=0;for(const q of x)s+=(q-m)**2;return-x.length/2*Math.log(2*Math.PI*v)-s/2/v;},mle:mean,mom:mean,
+  hint:'Drag a data point, or drag the orange dot on the likelihood map.',r:x=>`x <- c(${[...x].map(v=>+v.toFixed(2)).join(', ')})      # hours of sleep
+negll <- function(par) -sum(dnorm(x, mean = par[1], sd = sqrt(par[2]), log = TRUE))
+optim(c(6, 3), negll, method = "L-BFGS-B", lower = c(-Inf, 0.01))$par
+c(mean(x), mean((x - mean(x))^2))      # the MLEs from calculus: note the n, not n - 1`}};
+const S={mod:M[Q.get('model')]?Q.get('model'):'bern',n:Math.round(qnum('n',10,1,40)),x:[],t:.4,v:3.5,mle:false,mom:false,log:false};
+const K=()=>M[S.mod];
+$('mod').innerHTML=Object.entries(M).map(([k,m])=>`<option value="${k}">${m.name}</option>`).join('');
+const vhat=()=>Math.max(ss(S.x)/S.x.length,1e-9),LL=(t=S.t,v=S.v)=>K().ll(S.x,t,v);
+const TP=()=>{const k=K(),r=[...k.tr];if(S.mod==='exp'){const m=k.mle(S.x);if(m>1.6)r[1]=Math.min(40,m*2);}return r;};
+
+/* ---------- data graph ---------- */
+const dataH=()=>S.mod==='bern'?(S.n>20&&$('stage').clientWidth<900?200:140)*big():room()?room()*(S.mod==='norm'?.27:S.log?.27:.36):230;
+const A=board('data',()=>dataH(),b=>{
+  const c=b.ctx,k=K(),g=big(),L=14,W=b.W-28;c.textBaseline='alphabetic';
+  if(S.mod==='bern'){
+    c.fillStyle=C.ink;c.font=sans(15,'600');c.textAlign='left';c.fillText(`Data: ${sum(S.x)} successes in ${S.n} trials`,L,18*g);
+    const cols=W<590&&S.n>20?20:Math.max(S.n,10),s=Math.min(44*g,W/cols),rows=Math.ceil(S.n/cols),bh=(b.H-52*g-rows*(s+4))/rows;A.box=[];
+    S.x.forEach((x,i)=>{const X=L+(i%cols)*s,row=Math.floor(i/cols),y0=30*g+row*(bh+s+8),h=bh*k.f(x,S.t),y=y0+bh;c.fillStyle=x?C.bar:'#E3B4C0';c.fillRect(X+3,y-h,s-6,h);
+      c.strokeStyle=x?C.teal:C.rasp;c.lineWidth=1.5;c.fillStyle=x?C.soft:'#F7E4E9';c.fillRect(X+2,y+3,s-4,s-4);c.strokeRect(X+2,y+3,s-4,s-4);
+      if(s>13){c.fillStyle=C.ink;c.font=mono(s>26?16:11);c.textAlign='center';c.textBaseline='middle';c.fillText(x,X+s/2,y+3+(s-4)/2);c.textBaseline='alphabetic';}A.box.push([X,y,s]);});
+    if(s>30*g&&S.n<=16){c.font=mono(12);c.fillStyle=C.muted;c.textAlign='center';S.x.forEach((x,i)=>{const[X,y]=A.box[i];const yy=y-bh*k.f(x,S.t)-4;c.fillText(k.f(x,S.t).toFixed(2),X+s/2,yy);});}
+    return;}
+  const P=A.p=new Pane(b,L,30*g,W,b.H-78*g,k.xr,[0,1]);
+  let m=0;const F=x=>k.f(x,S.t,S.v);if(S.mod==='unif')m=Math.min(1/S.t,.35);else if(S.mod==='exp')m=Math.min(S.t,1.6);else m=F(S.t);P.yr=[0,m*1.12||1];
+  if(S.mod==='unif'){const X=P.X(Math.min(S.t,20)),Y=P.Y(1/S.t);P.clip(()=>{c.fillStyle=C.soft;c.fillRect(L,Y,X-L,P.y+P.h-Y);c.strokeStyle=C.teal;c.lineWidth=2.5;c.beginPath();c.moveTo(L,Y);c.lineTo(X,Y);c.lineTo(X,P.y+P.h);c.stroke();});}
+  else{P.area(F,C.soft);P.curve(F,C.teal);}
+  P.axis(S.mod==='norm'?'hours of sleep':'x');P.title(S.mod==='norm'?`Data and the density f(x; μ, θ) at μ = ${fmt(S.t,2)}, θ = ${fmt(S.v,2)}`:`Data and the density f(x; ${k.par}) at ${k.par} = ${fmt(S.t)}`,18*g);
+  P.clip(()=>S.x.forEach(x=>{const y=P.Y(F(x));c.strokeStyle=C.orange;c.lineWidth=2;c.globalAlpha=.8;seg(c,P.X(x),P.y+P.h,P.X(x),y);c.globalAlpha=1;}));
+  S.x.forEach(x=>{const z=F(x)===0;dot(c,P.X(x),P.y+P.h,7*g,z?C.rasp:C.ink);});
+  if(S.x.some(x=>F(x)===0))tagText(c,'density 0 here, so L = 0',P.X(Math.max(...S.x)),P.y+P.h-26*g,C.rasp,L,L+W);
+});
+draggable(A,(x,y)=>{if(S.mod==='bern'){const i=(A.box||[]).findIndex(([X,Y,s])=>x>=X&&x<X+s&&y>=Y-2&&y<=Y+s+4);return i<0?null:i;}
+  const P=A.p;if(!P||y<P.y+P.h-26||y>P.y+P.h+20)return null;let j=null,d=16;S.x.forEach((v,i)=>{const q=Math.abs(P.X(v)-x);if(q<d){d=q;j=i;}});return j;},
+ (h,x)=>{if(S.mod==='bern'){if(A.held!==h){A.held=h;S.x[h]=1-S.x[h];changed();}}else{const r=K().xr;S.x[h]=Math.min(r[1]-.02,Math.max(r[0]+.02,A.p.inv(x)));changed();}});
+for(const t of['pointerup','pointercancel'])A.cv.addEventListener(t,()=>{A.held=null;});
+
+/* ---------- likelihood graphs ---------- */
+const B=board('like',()=>room()?room()-dataH()-$('form').offsetHeight:S.mod==='norm'?(S.log?600:380):S.log?440:260,b=>S.mod==='norm'?drawMap(b):drawCurves(b));
+function drawCurves(b){
+  const c=b.ctx,k=K(),g=big(),L=78*g,W=b.W-L-16,tr=TP(),top=30*g,ax=26*g,H=S.log?(b.H-2*top-ax-46*g-4)/2:b.H-top-46*g-4,mh=k.mle(S.x),lm=k.ll(S.x,mh);
+  const edge=v=>S.mod==='bern'?Math.min(1-1e-9,Math.max(1e-9,v)):Math.max(1e-9,v);
+  /* L is drawn relative to its maximum so that tiny values survive; the axis shows true values */
+  const P1=new Pane(b,L,top,W,H,tr,[0,1.12]),drop=Math.max(4,Math.min(14,S.n*.55+2)),P2=new Pane(b,L,top*2+ax+H,W,H,tr,[lm-drop,lm+drop*.14]);const Ps=B.p=S.log?[P1,P2]:[P1];
+  c.font=mono(12);c.textAlign='right';c.textBaseline='middle';for(const q of[0,.5,1]){const Y=P1.Y(q);c.strokeStyle=C.line;c.lineWidth=1;seg(c,L,Y,L+W,Y);c.fillStyle=C.muted;c.fillText(q?fmtL(q*Math.exp(lm)):'0',L-7,Y);}
+  if(S.log)P2.yaxis(3);
+  const rel=t=>Math.exp(k.ll(S.x,edge(t))-lm),lf=t=>k.ll(S.x,edge(t));
+  if(S.mod==='unif'){for(const[P,f]of[[P1,rel],[P2,lf]].slice(0,Ps.length)){const X=P.X(mh);const gap=1.01*(tr[1]-tr[0])/W;P.curve(t=>t<mh?(P===P1&&t<mh-gap?0:NaN):f(t),C.teal,2.8);if(P===P1){c.strokeStyle=C.teal;c.lineWidth=1.2;c.setLineDash([4,4]);seg(c,X,P.Y(0),X,P.Y(1));c.setLineDash([]);dot(c,X,P.Y(0),4*g,'#fff',C.teal);}dot(c,X,P.Y(f(mh)),4*g,C.teal,C.teal);}}
+  else{P1.curve(rel,C.teal,2.8);if(S.log)P2.curve(lf,C.teal,2.8);}
+  P1.axis(S.log?'':k.par);if(S.log){P2.axis(k.par);P2.title(`Log-likelihood ℓ(${k.par})`,P2.y-10*g);}P1.title(`Likelihood L(${k.par})`,P1.y-10*g);
+  if(S.mle)for(const P of Ps)P.vline(mh,C.rasp,2,[6,4]);
+  if(S.mom){const q=k.mom(S.x);for(const P of Ps)P.vline(q,'#5B4B8A',2,[2,4]);}
+  const t=S.t,l=lf(t),sl=k.slope(S.x,edge(t));
+  if(S.log&&isFinite(sl)&&isFinite(l)){P2.clip(()=>{const px=(P2.w/(tr[1]-tr[0])),py=P2.h/(P2.yr[1]-P2.yr[0]),dx=1/Math.hypot(px,sl*py)*70*g;c.strokeStyle=C.orange;c.lineWidth=2;seg(c,P2.X(t-dx),P2.Y(l-sl*dx),P2.X(t+dx),P2.Y(l+sl*dx));});tagText(c,`ℓ = ${fmt(l,2)}     slope = ${fmt(sl,2)}`,L+W,P2.y-14*g,'#B8460C',L,L+W,'right');}
+  tagText(c,`L(${fmt(t)}) = ${fmtL(Math.exp(l))}`,L+W,P1.y-14*g,'#B8460C',L,L+W,'right');
+  for(const[P,y]of[[P1,rel(t)],[P2,l]].slice(0,Ps.length)){P.vline(t,'rgba(234,104,32,.45)',1.5);if(isFinite(y)&&y>=P.yr[0])dot(c,P.X(t),P.Y(y),7*g,C.orange);else if(P===P2)tagText(c,isFinite(y)?'off the bottom of the graph':'ℓ = −∞',P.X(t),P.y+P.h-14*g,'#B8460C',L,L+W);}
+  if(S.mle)tagText(c,`MLE ${fmt(mh)}`,P1.X(mh),P1.y-14*g,C.rasp,L+(W<500?90:140)*g,L+W-(W<500?0:200)*g);
+  if(S.mom)tagText(c,`MoM ${fmt(k.mom(S.x))}`,P1.X(k.mom(S.x))+(k.mom(S.x)<mh?-9:9),P1.y+6*g,'#5B4B8A',L,L+W,k.mom(S.x)<mh?'right':'left');}
+const fmtL=v=>v>=1e-4&&v<.01?v.toPrecision(3):fmt(v,3);
+let off=null;
+function drawMap(b){
+  const c=b.ctx,k=K(),g=big(),L=58*g,wide=b.W>760,W0=b.W-L-16,W=S.log&&wide?W0*.6:W0,h1=S.log&&!wide?(b.H-30*g)*.56:b.H-12*g,mh=mean(S.x),vh=vhat(),lm=k.ll(S.x,mh,vh);
+  const P=new Pane(b,L,30*g,W,h1-40*g,k.tr,k.vr);B.p=[P];
+  /* filled map of relative likelihood, painted at reduced size */
+  const nx=160,ny=90;off=off||document.createElement('canvas');off.width=nx;off.height=ny;const o=off.getContext('2d'),im=o.createImageData(nx,ny),lev=[.5,.1,.01,.001,1e-6],cl=[[15,123,127],[76,157,158],[134,190,189],[187,218,216],[222,237,236],[247,250,249]];
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const m=k.tr[0]+(i+.5)/nx*(k.tr[1]-k.tr[0]),v=k.vr[1]-(j+.5)/ny*(k.vr[1]-k.vr[0]),q=Math.exp(k.ll(S.x,m,v)-lm);let z=lev.findIndex(a=>q>=a);if(z<0)z=5;const d=4*(j*nx+i);im.data.set([...cl[z],255],d);}
+  o.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(off,P.x,P.y,P.w,P.h);c.strokeStyle=C.line;c.lineWidth=1;c.strokeRect(P.x,P.y,P.w,P.h);
+  c.fillStyle=C.muted;c.font=mono(12);c.textAlign='right';c.textBaseline='middle';for(const t of ticks(k.vr[0],k.vr[1],6)){c.fillText(tick(t),P.x-7,P.Y(t));}
+  P.axis('μ');P.title('Likelihood of each pair (μ, θ): darker is higher',18*g);c.save();c.translate(16*g,P.y+P.h/2);c.rotate(-Math.PI/2);c.font=sans(14);c.textAlign='center';c.fillText('θ (variance)',0,0);c.restore();
+  c.strokeStyle='rgba(234,104,32,.7)';c.lineWidth=1.5;c.setLineDash([5,4]);seg(c,P.x,P.Y(S.v),P.x+P.w,P.Y(S.v));seg(c,P.X(S.t),P.y,P.X(S.t),P.y+P.h);c.setLineDash([]);
+  if(S.mle&&vh<=k.vr[1]&&vh>=k.vr[0]){const X=P.X(mh),Y=P.Y(vh);c.lineWidth=3.5;c.strokeStyle='#fff';seg(c,X-9,Y,X+9,Y);seg(c,X,Y-9,X,Y+9);c.lineWidth=2;c.strokeStyle=C.rasp;seg(c,X-8,Y,X+8,Y);seg(c,X,Y-8,X,Y+8);tagText(c,`MLE (${fmt(mh,2)}, ${fmt(vh,2)})`,X+13,Y-15*g,C.rasp,L,L+W,'left');}
+  dot(c,P.X(S.t),P.Y(S.v),8*g,C.orange);
+  if(!S.log)return;
+  /* slices */
+  const x2=wide?L+W+62*g:L,w2=wide?W0-W-62*g:(W0-34*g)/2,y2=wide?30*g:h1+62*g,hs=wide?(b.H-30*g-46*g-76*g)/2:b.H-y2-46*g,D=Math.max(4,Math.min(16,S.n*.6+2)),l=LL(),Yr=[lm-D,lm+D*.12];
+  [[x2,k.tr,m=>k.ll(S.x,m,S.v),S.t,'μ','ℓ along μ'],[wide?x2:x2+w2+34*g,k.vr,v=>k.ll(S.x,S.t,v),S.v,'θ','ℓ along θ']].forEach(([x,r,f,t,nm,ti],i)=>{const q=new Pane(b,x,wide&&i?y2+hs+76*g:y2,w2,hs,r,Yr);if(!i||wide)q.yaxis(3);else for(const t of ticks(Yr[0],Yr[1],3)){c.strokeStyle=C.line;c.lineWidth=1;seg(c,x,q.Y(t),x+w2,q.Y(t));}
+    q.curve(f,C.teal,2.5);q.axis(nm);q.title(ti,q.y-10*g);if(l>=Yr[0])dot(c,q.X(t),q.Y(l),6*g,C.orange);else tagText(c,'too low to show',q.X(t),q.y+q.h-14*g,'#B8460C',x,x+w2);});}
+draggable(B,(x,y)=>{const p=(B.p||[]).findIndex(P=>x>=P.x-6&&x<=P.x+P.w+6&&y>=P.y-6&&y<=P.y+P.h+6);if(p<0)return null;return S.mod==='norm'?p:Math.abs(x-B.p[p].X(S.t))<26?p:null;},
+ (h,x,y)=>{const P=B.p[h],r=P.xr;S.t=Math.min(r[1],Math.max(r[0],P.inv(x)));if(S.mod==='norm')S.v=Math.min(K().vr[1],Math.max(K().vr[0],P.invY(y)));changed();});
+
+/* ---------- text ---------- */
+const sup=t=>`<sup>${t}</sup>`,neg=v=>fmt(v,2);
+function changed(){
+  const k=K(),n=S.n,s=sum(S.x),t=S.t,r=TP();
+  $('form').innerHTML={bern:()=>`L(p) = p${sup(s)}(1 − p)${sup(n-s)}`,exp:()=>`L(λ) = λ${sup(n)} e${sup('−λ Σxᵢ')} = λ${sup(n)} e${sup('−'+neg(s)+'λ')}`,unif:()=>`L(θ) = 1/θ${sup(n)} if θ ≥ max xᵢ = ${fmt(Math.max(...S.x),2)}, and 0 otherwise`,norm:()=>`ℓ(μ, θ) = −(n/2) ln(2πθ) − Σ(xᵢ − μ)² / (2θ)`}[S.mod]();
+  $('t1n').textContent=k.par+' = ';$('t1v').textContent=fmt(t);$('t1').min=r[0];$('t1').max=r[1];$('t1').value=t;$('t2box').hidden=!k.two;$('t2v').textContent=fmt(S.v,2);$('t2').min=.2;$('t2').max=7;$('t2').value=S.v;
+  $('mle').checked=S.mle;$('log').checked=S.log;$('logLab').textContent=k.two?'Slices of ℓ':'Log-likelihood';$('mom').checked=S.mom;$('hint').textContent=k.hint;$('nLab').textContent=n;$('n').value=n;$('mod').value=S.mod;
+  A.draw();B.draw();if(page.r)page.r();}
+function sample(){reseed(seed);S.x=Array.from({length:S.n},()=>K().gen());}
+let last='';
+function sync(){changed();const key=S.mod+(S.n>20)+S.log+$('form').offsetHeight;if(key!==last){last=key;boards.forEach(b=>b.resize());}}
+function set(o,x){S.mle=S.mom=S.log=false;Object.assign(S,o);const k=K();if(!('t'in o))S.t=k.t0;if(!('v'in o))S.v=k.v0||3.5;if(x){S.x=x;S.n=x.length;}else sample();sync();}
+$('mod').onchange=e=>set({mod:e.target.value});
+$('t1').oninput=e=>{S.t=+e.target.value;changed();};$('t2').oninput=e=>{S.v=+e.target.value;changed();};
+$('n').oninput=e=>{S.n=+e.target.value;sample();sync();};
+$('log').onchange=e=>{S.log=e.target.checked;sync();};
+$('d1').onclick=()=>{reseed(1+Math.floor(Math.random()*9999));sample();sync();};
+$('mle').onchange=e=>{S.mle=e.target.checked;changed();};$('mom').onchange=e=>{S.mom=e.target.checked;changed();};
+const G=examples([
+  ['Bernoulli(p)',()=>set({mod:'bern'},[1,1,0,1,1,1,0,1,0,1])],
+  ['Exponential(λ)',()=>set({mod:'exp'},[.4,.9,1.2,1.7,2.3,2.8,3.9,5.2])],
+  ['Uniform(0, θ)',()=>set({mod:'unif'},[1.1,1.6,2.4,3,3.5,9.2])],
+  ['Normal(μ, θ)',()=>set({mod:'norm'},[4.9,5.8,6.3,6.6,7,7.2,7.6,8.1,8.8,9.5])]]);
+page(()=>({model:S.mod,n:S.n}),()=>K().r(S.x));
+if(Q.has('model'))set({mod:S.mod});else G.start();
+window.applet={S,M,set,changed,LL};
+
+</script>
+</body>
+</html>

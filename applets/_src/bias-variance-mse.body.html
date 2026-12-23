@@ -1,0 +1,118 @@
+title: Bias, variance and MSE
+dkey: draws again
+<!--SPLIT-->
+<label>Estimate <select id="con" data-setup></select></label>
+<label><b>n = <span id="nLab"></span></b><input type="range" id="n" data-setup min="2" max="50" step="1" aria-label="Sample size n"></label>
+<label id="pBox"><b>p = <span id="pLab"></span></b><input type="range" id="p" data-setup min="0.02" max="0.98" step="0.01" aria-label="True proportion p"></label>
+<div class="g">Draw <button class="pri" id="d1">1</button><button class="pri" id="d100">100</button><button class="pri" id="d5000">5,000</button><button id="clear">Clear</button></div>
+<label><input type="checkbox" id="mse"> Show MSE</label>
+<!--SPLIT-->
+<canvas id="cv" role="img" aria-label="Sampling distributions of the competing estimators on one axis, with the true parameter value marked."></canvas>
+<canvas id="bars" role="img" aria-label="Bars that split each estimator's mean squared error into variance and squared bias."></canvas>
+<canvas id="curve2" role="img" aria-label="Theoretical mean squared error of each estimator."></canvas>
+<!--SPLIT-->
+<p class="note" id="about" style="margin:0 0 8px"></p>
+<label class="chk"><input type="checkbox" id="curve"> Graph the theoretical MSE</label>
+<p class="note" id="curveNote" style="margin:0"></p>
+<label class="chk"><input type="checkbox" id="theory"> Compare with theory</label>
+<div id="tab" style="overflow-x:auto"></div>
+<!--SPLIT-->
+/* Each contest: draw() one value, est: the estimators, th(i,n): [bias, variance] or null */
+const COL=[C.teal,'#5B4B8A',C.rasp];
+const laplace=()=>{const u=runif()-.5;return 50-10/Math.SQRT2*Math.sign(u)*Math.log(1-2*Math.abs(u));};
+/* Exact variance of the sample median for odd n, by integrating its density; even n is interpolated for the curve only */
+const DIST={norm:[z=>dnorm(z),z=>pnorm(z)],lap:[z=>Math.exp(-Math.SQRT2*Math.abs(z))/Math.SQRT2,z=>z<0?.5*Math.exp(Math.SQRT2*z):1-.5*Math.exp(-Math.SQRT2*z)]},memo={};
+function medVar(d,n){const key=d+n;if(memo[key])return memo[key];if(n<1.5)return 100;const m=(n-1)/2,[f,F]=DIST[d],k=Math.exp(lgam(n+1)-2*lgam(m+1));let s=0;const N=2400,h=12/N;for(let i=0;i<=N;i++){const z=i*h,q=F(z);s+=z*z*k*(q*(1-q))**m*f(z)*(i===0||i===N?1:i%2?4:2);}return memo[key]=200*s*h/3;}
+const medCurve=(d,x)=>{const a=2*Math.floor((x-1)/2)+1,t=(x-a)/2;return medVar(d,a)*(1-t)+(t?medVar(d,a+2)*t:0);};
+const CON={
+  var:{name:'σ², a normal variance',par:'σ²',about:'Normal population with μ = 50 and σ² = 9. All three start from Σ(xᵢ − x̄)² and differ only in the divisor.',truth:()=>9,draw:()=>rnorm(50,3),
+    est:[{l:'divide by n − 1 (S²)',s:'n − 1',f:x=>ss(x)/(x.length-1)},{l:'divide by n (MLE)',s:'n',f:x=>ss(x)/x.length},{l:'divide by n + 1',s:'n + 1',f:x=>ss(x)/(x.length+1)}],
+    th:(i,n)=>{const d=n-1+i,m=9*(n-1)/d;return[m-9,162*(n-1)/d/d];},xr:n=>[0,Math.min(45,9+36*Math.sqrt(2/(n-1))*1.02)],
+    r:['x <- rnorm(n, mean = 50, sd = 3)','ssx <- sum((x - mean(x))^2)\n  c(ssx / (n - 1), ssx / n, ssx / (n + 1))','9']},
+  max:{name:'θ, the top of Uniform(0, θ)',par:'θ',about:'Uniform population on [0, θ] with θ = 10. The mean is θ/2, so 2X̄ is one natural estimator.',truth:()=>10,draw:()=>10*runif(),
+    est:[{l:'2X̄ (method of moments)',s:'2X̄',f:x=>2*mean(x)},{l:'max(Xᵢ) (MLE)',s:'max',f:x=>x.reduce((a,b)=>a>b?a:b)},{l:'(n + 1)/n · max(Xᵢ)',s:'adj. max',f:x=>(x.length+1)/x.length*x.reduce((a,b)=>a>b?a:b)}],
+    th:(i,n)=>i===0?[0,100/(3*n)]:i===1?[-10/(n+1),100*n/((n+1)**2*(n+2))]:[0,100/(n*(n+2))],xr:n=>[Math.max(0,10-24/Math.sqrt(n)),Math.min(20,10+24/Math.sqrt(n))],
+    r:['x <- runif(n, 0, 10)','c(2 * mean(x), max(x), (n + 1) / n * max(x))','10']},
+  norm:{name:'μ, normal population',par:'μ',about:'Normal population with μ = 50 and σ = 10. It is symmetric, so the mean and the median both aim at μ.',truth:()=>50,draw:()=>rnorm(50,10),
+    est:[{l:'sample mean',s:'mean',f:mean},{l:'sample median',s:'median',f:median}],
+    th:(i,n)=>i?(n%2?[0,medVar('norm',n)]:null):[0,100/n],ap:n=>medCurve('norm',n),xr:n=>[50-42/Math.sqrt(n),50+42/Math.sqrt(n)],
+    r:['x <- rnorm(n, mean = 50, sd = 10)','c(mean(x), median(x))','50']},
+  lap:{name:'μ, heavy-tailed population',par:'μ',about:'Double-exponential (Laplace) population with μ = 50 and σ = 10. It is symmetric, with a sharp peak and heavy tails.',truth:()=>50,draw:laplace,
+    est:[{l:'sample mean',s:'mean',f:mean},{l:'sample median',s:'median',f:median}],
+    th:(i,n)=>i?(n%2?[0,medVar('lap',n)]:null):[0,100/n],ap:n=>medCurve('lap',n),xr:n=>[50-42/Math.sqrt(n),50+42/Math.sqrt(n)],
+    r:['x <- 50 + sample(c(-1, 1), n, replace = TRUE) * rexp(n, rate = sqrt(2) / 10)','c(mean(x), median(x))','50']},
+  prop:{name:'p, a population proportion',par:'p',about:'Each observation is 1 with probability p and 0 otherwise. The plus-four estimator adds 2 successes and 2 failures; you will meet it again with the score interval in 7.2.',truth:()=>S.p,draw:()=>+(runif()<S.p),
+    est:[{l:'p̂ = X/n',s:'X/n',f:mean},{l:'(X + 2)/(n + 4)',s:'plus four',f:x=>(sum(x)+2)/(x.length+4)}],
+    th:(i,n,p=S.p)=>i?[(n*p+2)/(n+4)-p,n*p*(1-p)/(n+4)**2]:[0,p*(1-p)/n],xr:()=>[-.05,1.05],
+    r:['x <- rbinom(n, size = 1, prob = P)','c(mean(x), (sum(x) + 2) / (n + 4))','P']}};
+const S={con:CON[Q.get('con')]?Q.get('con'):'var',n:Math.round(qnum('n',5,2,50)),p:qnum('p',.4,.02,.98),theory:false,mse:false,curve:false,v:[],x:null};
+const K=()=>CON[S.con];
+$('con').innerHTML=Object.entries(CON).map(([k,c])=>`<option value="${k}">${c.name}</option>`).join('');
+const sims=()=>K().est.map((e,i)=>{const v=S.v[i],N=v?v.length:0;if(!N)return null;const m=mean(v),b=m-K().truth(),va=ss(v)/N;return{m,b,va,mse:va+b*b,N};});
+
+const barH=()=>(K().est.length*30+42)*big(),curveH=()=>210*big();
+const B=board('cv',()=>room()?Math.max(110*K().est.length,room()-(S.mse?barH():0)-(S.curve?curveH():0)):70+K().est.length*118,b=>{
+  const c=b.ctx,k=K(),g=big(),L=14,W=b.W-28,r=k.xr(S.n),t=k.truth(),m=k.est.length,ax=48*g,h=(b.H-ax)/m,s=sims();
+  const lat=S.con==='prop';
+  k.est.forEach((e,i)=>{const P=new Pane(b,L,h*i+30*g,W,h-34*g,r,[0,1]),v=S.v[i]||[],N=v.length;
+    const wd=lat?(i?1/(S.n+4):1/S.n):(r[1]-r[0])/64,off=lat?-.5*wd:t%wd /* a bin edge at the true value */,H=new Map();for(const q of v){const j=Math.floor((q-off)/wd+1e-9);H.set(j,(H.get(j)||0)+1);}
+    let mx=0;for(const q of H.values())mx=Math.max(mx,q);if(N<12)mx=Math.max(mx,4);P.yr=[0,mx*1.05||1];
+    const px=P.X(wd)-P.X(0);c.globalAlpha=.55;c.fillStyle=COL[i];P.clip(()=>{for(const[j,q]of H)c.fillRect(P.X(j*wd+off)+.5,P.Y(q),Math.max(1,px-1),P.y+P.h-P.Y(q));});c.globalAlpha=1;
+    c.strokeStyle=C.line;c.lineWidth=1;seg(c,L,P.y+P.h,L+W,P.y+P.h);
+    c.fillStyle=COL[i];c.font=sans(15,'600');c.textAlign='left';c.textBaseline='alphabetic';c.fillText(e.l,L,P.y-9*g);
+    if(s[i]){const y=P.y+P.h-9*g,X=P.X(s[i].m),T=P.X(t);if(N>1&&Math.abs(X-T)>5){c.strokeStyle=C.orange;c.lineWidth=4;seg(c,T,y,X,y);}dot(c,X,y,6*g,C.ink);
+      const tx=N===1?`estimate ${fmt(v[0])}`:`average ${fmt(s[i].m)}`+(Math.abs(X-T)>5?`, bias ${fmt(s[i].b)}`:'');tagText(c,tx,L+W,P.y-14*g,C.ink,L,L+W,'right');}});
+  const A=new Pane(b,L,0,W,b.H-ax,r,[0,1]);A.vline(t,C.ink,2.5);A.axis(`estimate of ${k.par}  (true value ${tick(+t.toFixed(3))})`);
+  if(!S.v[0]||!S.v[0].length){c.fillStyle=C.muted;c.font=sans(15);c.textAlign='center';}
+});
+const D=board('bars',()=>barH(),b=>{
+  const c=b.ctx,k=K(),g=big(),s=sims(),L=88*g,W=b.W-L-20,th=k.est.map((e,i)=>k.th(i,S.n));
+  let mx=0;s.forEach(q=>{if(q&&q.N>1)mx=Math.max(mx,q.mse);});if(S.theory)th.forEach(q=>{if(q)mx=Math.max(mx,q[1]+q[0]**2);});if(!mx)mx=Math.max(...th.map(q=>q?q[1]+q[0]**2:0));
+  const P=new Pane(b,L,2,W,b.H-46*g,[0,mx*1.14],[0,1]);
+  k.est.forEach((e,i)=>{const y=6+i*30*g,h=22*g;c.fillStyle=COL[i];c.font=sans(14,'600');c.textAlign='right';c.textBaseline='middle';c.fillText(e.s,L-10,y+h/2);
+    const q=s[i];if(q&&q.N>1){c.fillStyle=C.bar;c.fillRect(L,y,P.X(q.va)-L,h);c.fillStyle=C.orange;c.fillRect(P.X(q.va),y,P.X(q.mse)-P.X(q.va),h);c.fillStyle=C.ink;c.font=mono(13);c.textAlign='left';c.fillText(fmt(q.mse,S.con==='prop'?4:2),Math.max(P.X(q.mse),S.theory&&th[i]?P.X(th[i][1]+th[i][0]**2):0)+8,y+h/2);}
+    if(S.theory&&th[i]){const X=P.X(th[i][1]+th[i][0]**2);c.strokeStyle=C.ink;c.lineWidth=2.5;seg(c,X,y-3,X,y+h+3);}});
+  P.axis();c.font=sans(14,'600');c.textAlign='right';c.textBaseline='middle';const ly=P.y+P.h-9*g;let lx=L+W;for(const[t,q]of[['bias²',C.orange],['variance',C.bar]]){c.fillStyle=C.ink;c.fillText(t,lx,ly);const w=c.measureText(t).width;c.fillStyle=q;c.fillRect(lx-w-18*g,ly-6*g,12*g,12*g);lx-=w+34*g;}c.fillStyle=C.ink;c.fillText('MSE  =',lx,ly);});
+const U=board('curve2',()=>curveH(),b=>{
+  const k=K(),g=big(),pr=S.con==='prop',L=58*g,W=b.W-L-16,xr=pr?[0,1]:[2,50],f=(i,x)=>{if(k.ap&&i)return k.ap(x);const q=pr?k.th(i,S.n,x):k.th(i,x);return q[1]+q[0]**2;};
+  let mx=0;if(pr)k.est.forEach((_,i)=>{for(let x=0;x<=1;x+=.02)mx=Math.max(mx,f(i,x));});else{mx=Math.max(...k.est.map((_,i)=>f(i,Math.max(3,Math.min(S.n,12)*.7))));}
+  const P=new Pane(b,L,30*g,W,b.H-78*g,xr,[0,mx*1.1]);P.yaxis(4);P.title(pr?`Theoretical MSE at n = ${S.n}, for every true p`:'Theoretical MSE as n grows',18*g);
+  k.est.forEach((e,i)=>P.curve(x=>f(i,x),COL[i],2.5,[]));
+  const x0=pr?S.p:S.n;P.vline(x0,C.muted,1,[4,4]);k.est.forEach((e,i)=>{const v=f(i,x0);if(v<=P.yr[1])dot(b.ctx,P.X(x0),P.Y(v),5*g,COL[i]);});
+  let lx=L+W;const c=b.ctx;c.font=sans(14,'600');[...k.est].map((e,i)=>[e,i]).reverse().forEach(([e,i])=>{const w=c.measureText(e.s).width;c.fillStyle='rgba(255,255,255,.9)';c.fillRect(lx-w-26*g,P.y+2,w+26*g,20*g);c.textAlign='right';c.textBaseline='middle';c.fillStyle=COL[i];c.fillText(e.s,lx,P.y+12*g);c.fillRect(lx-w-20*g,P.y+10*g,14*g,4);lx-=w+32*g;});
+  P.axis(pr?'true proportion p':'sample size n');});
+
+function draw(k){k=Math.min(k,60000-(S.v[0]?S.v[0].length:0));const c=K();if(!S.v.length)S.v=c.est.map(()=>[]);for(let j=0;j<k;j++){const x=new Float64Array(S.n);for(let i=0;i<S.n;i++)x[i]=c.draw();c.est.forEach((e,i)=>S.v[i].push(e.f(x)));}out();}
+function clear(){S.v=[];reseed(seed);sync();}
+function out(){
+  const k=K(),s=sims(),many=s[0]&&s[0].N>1;
+  $('tab').innerHTML=`<table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px"><thead><tr>${['Estimator','','Bias','Variance','MSE'].map((h,i)=>`<th scope="col" style="text-align:${i<2?'left':'right'};padding:4px 5px;font-weight:600;border-bottom:1px solid var(--line)">${h}</th>`).join('')}</tr></thead><tbody>`+k.est.map((e,i)=>{const q=s[i],t=k.th(i,S.n),td='padding:4px 5px;text-align:right;font-family:IBM Plex Mono,monospace',row=(lab,a,nm)=>`<tr><th scope="row" style="text-align:left;padding:4px 5px;color:${COL[i]};font-weight:600">${nm}</th><td style="padding:4px 5px;color:var(--muted)">${lab}</td>${a.map(v=>`<td style="${td}">${v}</td>`).join('')}</tr>`;const dg=S.con==='prop'?5:3;
+    return row('simulated',many?[fmt(q.b,dg),fmt(q.va,dg),fmt(q.mse,dg)]:['–','–','–'],e.s)+(S.theory?row('theory',t?[fmt(t[0],dg),fmt(t[1],dg),fmt(t[1]+t[0]**2,dg)]:['0.000','needs odd n',''],''):'');}).join('')+'</tbody></table>';
+  $('curveNote').textContent=S.curve&&k.ap?'The median curve is exact at odd n and joined up in between.':'';
+  boards.forEach(b=>b.draw());if(page.r)page.r();}
+let last='';
+function sync(){const k=K();$('con').value=S.con;$('about').textContent=k.about;$('n').value=S.n;$('nLab').textContent=S.n;$('p').value=S.p;$('pLab').textContent=S.p.toFixed(2);$('pBox').hidden=S.con!=='prop';$('theory').checked=S.theory;for(const k of['mse','curve'])$(k).checked=S[k];$('bars').hidden=!S.mse;$('curve2').hidden=!S.curve;const key=[S.con,S.mse,S.curve].join();if(last!==key){last=key;boards.forEach(b=>b.resize());}out();}
+$('con').onchange=e=>{S.con=e.target.value;clear();};$('n').oninput=e=>{S.n=+e.target.value;clear();};$('p').oninput=e=>{S.p=+e.target.value;clear();};
+$('d1').onclick=()=>draw(1);$('d100').onclick=()=>draw(100);$('d5000').onclick=()=>draw(5000);$('clear').onclick=()=>{reseed(1+Math.floor(Math.random()*9999));clear();};
+$('mse').onchange=e=>{S.mse=e.target.checked;sync();};$('curve').onchange=e=>{S.curve=e.target.checked;sync();};
+$('theory').onchange=e=>{S.theory=e.target.checked;out();};
+const set=o=>{Object.assign(S,{theory:false,mse:false,curve:false},o);clear();};
+const G=examples([
+  ['Dividing by n − 1',()=>set({con:'var',n:5})],
+  ['Uniform maximum',()=>set({con:'max',n:10})],
+  ['Mean or median?',()=>set({con:'norm',n:25})],
+  ['Heavy tails',()=>set({con:'lap',n:25})],
+  ['Plus four',()=>set({con:'prop',n:20,p:.1})]]);
+page(()=>({con:S.con,n:S.n,...(S.con==='prop'?{p:S.p}:{})}),()=>{const[a,b,t]=K().r.map(q=>q.replace('= P)',`= ${S.p})`).replace(/^P$/,S.p));return`n <- ${S.n}
+theta <- ${t}      # true value of ${K().par}
+est <- replicate(10000, {
+  ${a}
+  ${b}
+})
+rownames(est) <- c(${K().est.map(e=>`"${e.s.replace('−','-').replace('X̄','xbar')}"`).join(', ')})
+bias <- rowMeans(est) - theta
+variance <- apply(est, 1, var)
+mse <- rowMeans((est - theta)^2)
+round(cbind(bias, variance, mse, check = variance + bias^2), ${S.con==='prop'?5:3})`;});
+if(Q.has('con'))clear();else G.start();
+window.applet={S,CON,draw,set,sims};
