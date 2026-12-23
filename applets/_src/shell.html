@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · Mathematical Statistics Applets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="series">Mathematical Statistics Applets · Section {{SECTION}}</p>
+<h1>{{TITLE}}</h1>
+<p class="lede">{{LEDE}}</p>
+</header>
+{{BODY}}
+<div class="below">
+{{BELOW}}
+<section class="card">
+<h2>Try it in R</h2>
+<p>This code uses the settings currently on screen. Your random numbers will differ from the applet's, but the pattern should not.</p>
+<pre id="rcode" tabindex="0" aria-label="R code"></pre>
+<button id="rcopy">Copy R code</button>
+</section>
+</div>
+</div>
+<script>
+{{JS}}
+</script>
+</body>
+</html>

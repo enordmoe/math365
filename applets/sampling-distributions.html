@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sampling distributions · Mathematical Statistics Applets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#EA6820;--teal:#0F7B7F;--amber:#C9781E;--rasp:#B23A55;--navy:#22313B;
+--bg:#F6F7F6;--panel:#FFFFFF;--ink:#1C2426;--muted:#5A6564;--line:#D9DEDC;--soft-teal:#E1F1F0;--soft-orange:#FDEEE3;--soft-rasp:#F7E4E9;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:1160px;margin:0 auto;padding:22px 20px 56px}
+h1,h2,h3,.serif{font-family:Spectral,Georgia,"Times New Roman",serif}
+.series{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0}
+.series a{color:inherit}
+h1{font-weight:600;font-size:2rem;line-height:1.15;margin:.15em 0 .25em}
+.lede{margin:0 0 18px;color:var(--muted);max-width:68ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:16px}
+.card.step{border-top:4px solid var(--orange)}
+.card h2{font-size:1.2rem;font-weight:600;line-height:1.25;margin:2px 0 6px}
+.card p{margin:0 0 10px}
+canvas{display:block;width:100%;touch-action:pan-y}
+canvas.drag{cursor:grab}
+.formula{font-family:Spectral,Georgia,serif;font-size:1.15rem;background:#F2F5F4;border:1px solid var(--line);border-radius:6px;padding:9px 12px;margin:10px 0;text-align:center;overflow-wrap:anywhere}
+.stats{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.stats>div{flex:1 1 130px;background:var(--panel);padding:7px 10px}
+.stats dt,.stats .k{font-size:13px;color:var(--muted);line-height:1.3}
+.stats .v{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:1.05rem}
+.lab{display:block;font-size:14px;color:var(--muted);margin:12px 0 4px}
+.lab b{color:var(--ink);font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:500}
+.lab:first-child{margin-top:0}
+select,input[type=number]{font:inherit;width:100%;padding:7px 8px;border:1px solid #AEB7B5;border-radius:6px;background:#fff;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--navy);margin:4px 0;height:24px}
+input[type=checkbox]{accent-color:var(--teal);width:17px;height:17px;flex:none;margin:0}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:16px;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1 1 0;min-width:max-content}
+button{font:inherit;font-size:15.5px;padding:7px 12px;border-radius:6px;border:1px solid #AEB7B5;background:#fff;color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){background:#EEF2F1}
+button.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+button.pri:hover:not(:disabled){background:#32454F}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.opts{display:grid;gap:7px;margin:8px 0}
+.opts button{text-align:left}
+.opts .ok{border-color:var(--teal);background:var(--soft-teal);opacity:1}
+.opts .no{border-color:var(--rasp);background:var(--soft-rasp);opacity:1}
+.fb{border-radius:6px;padding:9px 11px;font-size:16px;margin:8px 0;background:var(--soft-teal)}
+.tag{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#A8450C;margin:0 0 2px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.grap{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.grap p{margin:0}
+pre{background:#F2F5F4;border:1px solid var(--line);border-radius:6px;padding:12px;overflow:auto;font:14px/1.5 "IBM Plex Mono",ui-monospace,Menlo,monospace;margin:8px 0}
+.note{font-size:14.5px;color:var(--muted)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14.5px;color:var(--muted);margin-top:8px}
+.key i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.ov{text-decoration:overline}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:0}.grid>div{display:contents}.step{order:-1}h1{font-size:1.65rem}}
+body.present{font-size:20px}
+body.present .wrap{max-width:none;padding:12px 24px}
+body.present .lede,body.present .below{display:none}
+body.present h1{font-size:1.5rem}
+body.present .grid{grid-template-columns:minmax(0,1fr) 400px}
+@media(max-width:900px){body.present .grid{grid-template-columns:minmax(0,1fr)}}
+
+.hat{position:relative;display:inline-block}.hat::before{content:"^";position:absolute;left:0;right:0;top:-.42em;text-align:center;line-height:inherit}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="series">Mathematical Statistics Applets · Section 5.3–5.4</p>
+<h1>Sampling distributions</h1>
+<p class="lede">A statistic is a random variable: take a new sample and it changes. Draw samples from a known population, compute one statistic from each, and watch its sampling distribution build up.</p>
+</header>
+
+<div class="grid">
+<div>
+<div class="card">
+<canvas id="cv" class="drag" role="img" aria-label="Three graphs: the population, the current sample, and the sampling distribution of the chosen statistic."></canvas>
+<div class="key" id="key"></div>
+<div class="stats" id="stats"></div>
+</div>
+</div>
+<div>
+<section class="card step" id="guide" aria-label="Guided steps"></section>
+<section class="card" aria-label="Controls">
+<label class="lab" for="pop">Population</label>
+<select id="pop"></select>
+<label class="lab" for="stat">Statistic</label>
+<select id="stat"></select>
+<label class="lab" for="n">Sample size <b>n = <span id="nLab"></span></b></label>
+<input type="range" id="n" min="2" max="100" step="1">
+<span class="lab">Draw samples</span>
+<div class="row"><button class="pri" id="d1">1</button><button class="pri" id="d100">100</button><button class="pri" id="d5000">5,000</button><button id="clear">Clear</button></div>
+<label class="chk"><input type="checkbox" id="norm"> Normal curve with the same mean and SD</label>
+<label class="chk"><input type="checkbox" id="exact"> <span id="exactLab">Exact distribution</span></label>
+<label class="chk"><input type="checkbox" id="zoom"> Zoom in on the bottom graph</label>
+<label class="lab" for="cut">Find P(statistic &gt; c) for c =</label>
+<input type="number" id="cut" step="any">
+<p class="note" id="tail" aria-live="polite" style="margin:8px 0 0"></p>
+</section>
+<section class="card">
+<div class="row"><button id="present" aria-pressed="false">Present (P)</button><button id="full">Fullscreen (F)</button></div>
+<div class="row" style="margin-top:8px"><button id="link">Copy link to this setup</button></div>
+<p class="note" style="margin:8px 0 0">Random seed <span id="seedLab"></span>. Anyone who opens the copied link and presses the same buttons gets the same samples.</p>
+</section>
+</div>
+</div>
+
+<div class="below">
+
+<section class="card">
+<h2>Grapple with it</h2>
+<div class="grap">
+<div><p class="tag">Predict</p><p>The number of people texted per day has mean 7 and SD 6. Sketch the population, then sketch the sampling distribution of the mean for n = 40. Which one do you need for P(<span class="ov">X</span> &gt; 8)?</p></div>
+<div><p class="tag">Test</p><p>For daily steps, record the SD of the sample means at n = 5, 20 and 80. By what factor does it change each time? Which theorem predicts that, and does it need a normal population?</p></div>
+<div><p class="tag">Test</p><p>Find a population and an n above 30 where the normal curve still misses badly for the sample mean, or for another statistic. What went wrong?</p></div>
+<div><p class="tag">Explain</p><p>The middle graph and the bottom graph both show dots or bars along the same axis. Say precisely what one observation is in each. Which graph changes shape as n grows, and why doesn't the other become normal?</p></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Try it in R</h2>
+<p>This code uses the settings currently on screen. Your random numbers will differ from the applet's, but the pattern should not.</p>
+<pre id="rcode" tabindex="0" aria-label="R code"></pre>
+<button id="rcopy">Copy R code</button>
+</section>
+</div>
+</div>
+<script>
+/* Shared helpers for the Mathematical Statistics applets. build.py inlines this file into each page. */
+const $=id=>document.getElementById(id);
+const C={orange:'#EA6820',teal:'#0F7B7F',amber:'#C9781E',rasp:'#B23A55',ink:'#1C2426',muted:'#5A6564',line:'#D9DEDC',bar:'#A9CFCD',soft:'#E1F1F0'};
+const Q=new URLSearchParams(location.search);
+const qnum=(k,d,lo,hi)=>{const v=parseFloat(Q.get(k));return isFinite(v)?Math.min(hi,Math.max(lo,v)):d;};
+
+/* ---------- random numbers (seeded, so a link can reproduce a run) ---------- */
+let seed=Math.round(qnum('seed',1+Math.floor(Math.random()*9999),1,999999)),rngState=0;
+function reseed(s){seed=s;rngState=(s*2654435761)>>>0;}
+reseed(seed);
+function runif(){rngState=(rngState+0x6D2B79F5)|0;let t=Math.imul(rngState^rngState>>>15,1|rngState);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}
+function rnorm(m=0,s=1){let u;do u=runif();while(u===0);return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*runif());}
+function rexp(rate=1){return-Math.log(1-runif())/rate;}
+function rgamma(a,scale=1){ // Marsaglia-Tsang
+  if(a<1){let u;do u=runif();while(u===0);return rgamma(a+1,scale)*Math.pow(u,1/a);}
+  const d=a-1/3,c=1/Math.sqrt(9*d);
+  for(;;){let x,v;do{x=rnorm();v=1+c*x;}while(v<=0);v=v*v*v;const u=runif();if(Math.log(u)<.5*x*x+d-d*v+d*Math.log(v))return d*v*scale;}
+}
+
+/* ---------- distributions ---------- */
+function lgam(x){const g=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const c of g)s+=c/++y;return-t+Math.log(2.5066282746310005*s/x);}
+const dnorm=(x,m=0,s=1)=>Math.exp(-.5*((x-m)/s)**2)/(s*Math.sqrt(2*Math.PI));
+function pnorm(x,m=0,s=1){ // upper tail by continued fraction, series near 0
+  const z=(x-m)/s,a=Math.abs(z);let p;
+  if(a<3){let t=a,sum=a;for(let i=1;i<200;i++){t*=a*a/(2*i+1);sum+=t;if(t<1e-17*sum)break;}p=.5+sum*dnorm(a);}
+  else{let f=0;for(let i=60;i>0;i--)f=i/(a+f);p=1-dnorm(a)/(a+f);}
+  return z<0?1-p:p;}
+const dgamma=(x,a,sc)=>x<=0?0:Math.exp((a-1)*Math.log(x/sc)-x/sc-lgam(a))/sc;
+const lchoose=(n,k)=>lgam(n+1)-lgam(k+1)-lgam(n-k+1);
+const dbinom=(k,n,p)=>p<=0?+(k===0):p>=1?+(k===n):Math.exp(lchoose(n,k)+k*Math.log(p)+(n-k)*Math.log(1-p));
+const dnbinom=(k,r,mu)=>Math.exp(lgam(k+r)-lgam(r)-lgam(k+1)+r*Math.log(r/(r+mu))+k*Math.log(mu/(r+mu)));
+
+/* ---------- summaries ---------- */
+const sum=a=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i];return s;};
+const mean=a=>sum(a)/a.length;
+const ss=a=>{const m=mean(a);let s=0;for(let i=0;i<a.length;i++)s+=(a[i]-m)**2;return s;};
+const sorted=a=>Float64Array.from(a).sort();
+const median=a=>{const s=sorted(a),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;};
+
+/* ---------- number formatting ---------- */
+function fmt(v,d=3){
+  if(v===null||v===undefined||Number.isNaN(v))return'–';
+  if(!isFinite(v))return v>0?'∞':'−∞';
+  const a=Math.abs(v);let s;
+  if(a!==0&&(a<1e-4||a>=1e7)){const[m,e]=v.toExponential(2).split('e');s=m+'×10'+[...String(+e)].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]||'⁻').join('');}
+  else if(a>=1000)s=v.toLocaleString('en-US',{maximumFractionDigits:a>=1e4?0:1});
+  else s=v.toFixed(a>=100?Math.min(d,1):a>=10?Math.min(d,2):d);
+  return s.replace('-','−');}
+const hat=s=>`<span class="hat">${s}</span>`;
+function ticks(lo,hi,n=6){const raw=(hi-lo)/n,p=10**Math.floor(Math.log10(raw)),r=raw/p,st=(r<1.5?1:r<3.5?2:r<7.5?5:10)*p,o=[];for(let k=Math.ceil(lo/st-1e-9);k*st<=hi+st*1e-9;k++)o.push(+(k*st).toPrecision(12));return o;}
+function tick(v){if(v===0)return'0';const a=Math.abs(v);if(a<1e-3||a>=1e7)return fmt(v).replace(/\.00×/,'×');return(+v.toPrecision(6)).toLocaleString('en-US',{maximumFractionDigits:6}).replace('-','−');}
+
+/* ---------- canvas ---------- */
+const big=()=>document.body.classList.contains('present')?1.25:1;
+const mono=(s=13)=>Math.round(s*big())+'px "IBM Plex Mono",ui-monospace,Menlo,monospace';
+const sans=(s=15,w='')=>w+' '+Math.round(s*big())+'px "Source Sans 3","Segoe UI",system-ui,sans-serif';
+const boards=[];
+function board(id,height,draw){
+  const cv=$(id),ctx=cv.getContext('2d'),b={cv,ctx,W:0,H:0};
+  b.draw=()=>{if(!b.W)return;ctx.clearRect(0,0,b.W,b.H);draw(b);};
+  b.resize=()=>{const w=cv.clientWidth;if(w<20)return;const h=typeof height==='function'?height(w):height,d=window.devicePixelRatio||1;cv.style.height=h+'px';cv.width=Math.round(w*d);cv.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);b.W=w;b.H=h;b.draw();};
+  new ResizeObserver(()=>{if(cv.clientWidth!==b.W)b.resize();}).observe(cv);
+  boards.push(b);return b;}
+class Pane{
+  constructor(b,x,y,w,h,xr,yr){Object.assign(this,{b,c:b.ctx,x,y,w,h,xr,yr});}
+  X(v){return this.x+(v-this.xr[0])/(this.xr[1]-this.xr[0])*this.w;}
+  Y(v){return this.y+this.h-(v-this.yr[0])/(this.yr[1]-this.yr[0])*this.h;}
+  inv(px){return this.xr[0]+(px-this.x)/this.w*(this.xr[1]-this.xr[0]);}
+  invY(py){return this.yr[0]+(this.y+this.h-py)/this.h*(this.yr[1]-this.yr[0]);}
+  clip(f){const c=this.c;c.save();c.beginPath();c.rect(this.x-1,this.y-4,this.w+2,this.h+4);c.clip();f();c.restore();}
+  axis(label){const c=this.c,y=this.y+this.h;c.strokeStyle=C.muted;c.lineWidth=1;seg(c,this.x,y,this.x+this.w,y);
+    c.fillStyle=C.muted;c.font=mono();c.textAlign='center';c.textBaseline='top';
+    let last=-1e9;for(const t of ticks(this.xr[0],this.xr[1],Math.max(3,this.w/(80*big())))){const X=this.X(t),s=tick(t),w=c.measureText(s).width;seg(c,X,y,X,y+5);if(X-w/2>last+6){c.fillText(s,X,y+9);last=X+w/2;}}
+    if(label){c.font=sans(14);c.fillText(label,this.x+this.w/2,y+9+16*big());}}
+  yaxis(n=4){const c=this.c;c.font=mono(12);c.textAlign='right';c.textBaseline='middle';for(const t of ticks(this.yr[0],this.yr[1],n)){const Y=this.Y(t);c.strokeStyle=C.line;c.lineWidth=1;seg(c,this.x,Y,this.x+this.w,Y);c.fillStyle=C.muted;c.fillText(tick(t),this.x-7,Y);}}
+  curve(f,col,lw=2.5,dash=[]){const c=this.c;this.clip(()=>{c.strokeStyle=col;c.lineWidth=lw;c.setLineDash(dash);c.beginPath();let on=false;for(let i=0;i<=this.w;i+=1){const v=f(this.inv(this.x+i));if(!isFinite(v)){on=false;continue;}const Y=Math.min(this.Y(v),this.y+this.h+1e4);on?c.lineTo(this.x+i,Y):c.moveTo(this.x+i,Y);on=true;}c.stroke();c.setLineDash([]);});}
+  area(f,col){const c=this.c;this.clip(()=>{c.fillStyle=col;c.beginPath();c.moveTo(this.x,this.y+this.h);for(let i=0;i<=this.w;i++)c.lineTo(this.x+i,this.Y(f(this.inv(this.x+i))));c.lineTo(this.x+this.w,this.y+this.h);c.fill();});}
+  vline(v,col,lw=2,dash=[]){if(v<this.xr[0]||v>this.xr[1])return;const c=this.c;c.strokeStyle=col;c.lineWidth=lw;c.setLineDash(dash);seg(c,this.X(v),this.y,this.X(v),this.y+this.h);c.setLineDash([]);}
+  title(t,y=this.y-9*big()){const c=this.c;c.fillStyle=C.ink;let z=15;do c.font=sans(z,'600');while(c.measureText(t).width>this.b.W-this.x-4&&--z>10);c.textAlign='left';c.textBaseline='alphabetic';c.fillText(t,this.x,y);}
+}
+function seg(c,x1,y1,x2,y2){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();}
+function dot(c,x,y,r,fill,stroke='#fff'){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=fill;c.fill();if(stroke){c.lineWidth=1.5;c.strokeStyle=stroke;c.stroke();}}
+function tri(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.moveTo(x,y);c.lineTo(x-r,y+1.6*r);c.lineTo(x+r,y+1.6*r);c.fill();}
+/* text with a white backing, kept inside [lo,hi] */
+function tagText(c,s,x,y,col,lo,hi,align='center'){c.font=sans(14,'600');c.textBaseline='middle';const w=c.measureText(s).width;let l=align==='left'?x:align==='right'?x-w:x-w/2;l=Math.max(lo,Math.min(hi-w,l));c.fillStyle='rgba(255,255,255,.88)';c.fillRect(l-3,y-10*big(),w+6,20*big());c.fillStyle=col;c.textAlign='left';c.fillText(s,l,y);}
+/* pointer dragging: hit(x,y) returns a handle or null; move(handle,x,y) */
+function draggable(b,hit,move){
+  const pos=e=>{const r=b.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};let h=null;
+  b.cv.addEventListener('pointerdown',e=>{h=hit(...pos(e));if(h!==null){b.cv.setPointerCapture(e.pointerId);b.cv.style.touchAction='none';b.cv.style.cursor='grabbing';move(h,...pos(e));e.preventDefault();}});
+  b.cv.addEventListener('pointermove',e=>{if(h!==null)move(h,...pos(e));else b.cv.style.cursor=hit(...pos(e))!==null?'grab':'default';});
+  for(const t of['pointerup','pointercancel'])b.cv.addEventListener(t,()=>{h=null;b.cv.style.touchAction='';});
+  b.cv.addEventListener('touchstart',e=>{const r=b.cv.getBoundingClientRect(),t=e.touches[0];if(hit(t.clientX-r.left,t.clientY-r.top)!==null)e.preventDefault();},{passive:false});}
+
+/* ---------- guided steps with a prediction before each demo ---------- */
+function guide(steps){
+  let i=0;const done=steps.map(()=>null),el=$('guide');
+  function render(){
+    const s=steps[i],a=done[i];
+    el.innerHTML=`<p class="series">Step ${i+1} of ${steps.length}</p><h2>${s.title}</h2><p>${s.text}</p><p class="tag">Think first</p><p>${s.ask}</p><div class="opts">${s.opts.map((o,j)=>`<button data-j="${j}" ${a!==null?'disabled':''} class="${a===null?'':j===s.ans?'ok':j===a?'no':''}">${o}</button>`).join('')}</div><div aria-live="polite">${a===null?'':`<div class="fb"><b>${a===s.ans?'Yes.':'Not quite.'}</b> ${s.why}</div>`}</div><div class="nav"><button id="gB" ${i?'':'disabled'}>Back</button><button id="gN" class="pri" ${i<steps.length-1?'':'disabled'}>Next</button></div>`;
+    el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{done[i]=+b.dataset.j;render();if(s.after)s.after();});
+    $('gB').onclick=()=>go(i-1);$('gN').onclick=()=>go(i+1);}
+  function go(k){i=k;render();steps[i].setup();}
+  render();return{go,start:()=>steps[0].setup()};}
+
+/* ---------- page furniture ---------- */
+function page(state,rcode){ // state() -> object for the link; rcode() -> R snippet
+  $('seedLab').textContent=seed;
+  $('present').onclick=()=>{const on=document.body.classList.toggle('present');$('present').setAttribute('aria-pressed',on);boards.forEach(b=>b.resize());};
+  $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+  document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='checkbox'&&e.target.type!=='range')return;if(e.key==='p'||e.key==='P')$('present').click();if(e.key==='f'||e.key==='F')$('full').click();});
+  const copy=(txt,b)=>{const t=b.textContent,ok=()=>{b.textContent='Copied';setTimeout(()=>b.textContent=t,1400);};
+    const old=()=>{const a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();document.execCommand('copy');a.remove();ok();};
+    navigator.clipboard?navigator.clipboard.writeText(txt).then(ok,old):old();};
+  $('link').onclick=()=>copy(location.href.split(/[?#]/)[0]+'?'+new URLSearchParams({...state(),seed}),$('link'));
+  $('rcopy').onclick=()=>copy($('rcode').textContent,$('rcopy'));
+  page.r=()=>{$('rcode').textContent=rcode();$('seedLab').textContent=seed;};page.r();
+  document.fonts&&document.fonts.ready.then(()=>boards.forEach(b=>b.draw()));}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- populations: draw(), density or pmf, and R code ---------- */
+const NB=49/29,GA=64/9,GS=1125,seq=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const POP={
+  steps:{name:'Daily steps (right-skewed)',x:'steps per day',mu:8000,sd:3000,xr:[0,21000],cut:9000,draw:()=>rgamma(GA,GS),pdf:x=>dgamma(x,GA,GS),
+    sumPdf:(n,m)=>n*dgamma(n*m,n*GA,GS),r:'rgamma(n, shape = 64/9, scale = 1125)'},
+  hours:{name:'Hours outside (normal)',x:'hours per day',mu:2.5,sd:1.2,xr:[-1.5,6.5],cut:3,draw:()=>rnorm(2.5,1.2),pdf:x=>dnorm(x,2.5,1.2),
+    sumPdf:(n,m)=>dnorm(m,2.5,1.2/Math.sqrt(n)),r:'rnorm(n, mean = 2.5, sd = 1.2)'},
+  texts:{name:'People texted (skewed counts)',x:'people texted per day',mu:7,sd:6,xr:[-1,34],cut:8,disc:seq(0,150),pmf:k=>dnbinom(k,NB,7),
+    draw:()=>rpois(rgamma(NB,7/NB)),sumPmf:(n,s)=>dnbinom(s,n*NB,7*n),r:'rnbinom(n, size = 49/29, mu = 7)'},
+  coffee:{name:'Buys coffee weekly (0 or 1)',x:'1 = buys coffee, 0 = does not',mu:.3,sd:Math.sqrt(.21),xr:[-.15,1.15],cut:.45,disc:[0,1],pmf:k=>k?.3:.7,only:'mean',
+    draw:()=>+(runif()<.3),sumPmf:(n,s)=>dbinom(s,n,.3),r:'rbinom(n, size = 1, prob = 0.3)'},
+  die:{name:'One fair die',x:'number showing',mu:3.5,sd:Math.sqrt(35/12),xr:[0,7],cut:4,disc:seq(1,6),pmf:()=>1/6,draw:()=>1+Math.floor(runif()*6),
+    sumPmf:(n,s)=>dieSum(n)[s]||0,r:'sample(1:6, n, replace = TRUE)'},
+  unif:{name:'Uniform on [0, 1]',x:'value',mu:.5,sd:Math.sqrt(1/12),xr:[-.1,1.1],cut:.6,draw:()=>runif(),pdf:x=>+(x>=0&&x<=1),r:'runif(n)'}};
+function rpois(L){let u=runif(),p=Math.exp(-L),k=0;while(u>p&&k<2000){u-=p;k++;p*=L/k;}return k;}
+const dieMemo={};function dieSum(n){if(dieMemo[n])return dieMemo[n];let a=[1];for(let i=0;i<n;i++){const b=new Float64Array(a.length+6);for(let s=0;s<a.length;s++)if(a[s])for(let k=1;k<=6;k++)b[s+k]+=a[s]/6;a=b;}return dieMemo[n]=a;}
+
+const STAT={
+  mean:{name:'Mean',sym:'x̄',Sym:'X̄',f:mean,r:'mean(x)'},
+  median:{name:'Median',sym:'x̃',Sym:'X̃',f:median,r:'median(x)'},
+  trim:{name:'10% trimmed mean',sym:'x̄ₜᵣ',Sym:'X̄ₜᵣ',f:a=>{const k=Math.floor(a.length*.1+1e-9),s=sorted(a);return mean(s.subarray(k,s.length-k));},r:'mean(x, trim = 0.1)'},
+  max:{name:'Maximum',sym:'max',Sym:'Max',f:a=>{let m=-Infinity;for(const v of a)if(v>m)m=v;return m;},r:'max(x)'},
+  s2:{name:'Sample variance S²',sym:'s²',Sym:'S²',f:a=>ss(a)/(a.length-1),r:'var(x)',own:true}};
+
+const S={pop:POP[Q.get('pop')]?Q.get('pop'):'steps',stat:STAT[Q.get('stat')]?Q.get('stat'):'mean',n:Math.round(qnum('n',5,2,100)),norm:false,exact:false,zoom:false,cut:null,x:null,v:[],flash:null};
+const P=()=>POP[S.pop],T=()=>STAT[S.stat];
+$('pop').innerHTML=Object.entries(POP).map(([k,p])=>`<option value="${k}">${p.name}</option>`).join('');
+
+/* Exact distribution of the statistic where one is available: {pts:[[value,prob]],step} or {pdf} */
+let exMemo={};
+function exact(){
+  const key=S.pop+S.stat+S.n;if(exMemo.key===key)return exMemo.e;const p=P(),n=S.n;let e=null;
+  if(S.stat==='mean'){
+    if(p.sumPmf){const lo=p.disc[0]*n,hi=Math.min(p.disc[p.disc.length-1]*n,Math.ceil(n*p.mu+12*Math.sqrt(n)*p.sd+20));e={step:1/n,pts:seq(lo,hi).map(s=>[s/n,p.sumPmf(n,s)])};}
+    else if(p.sumPdf)e={pdf:m=>p.sumPdf(n,m)};
+  }else if(S.stat==='max'){
+    if(p.disc){let F=0;e={step:1,pts:p.disc.map(k=>{const a=F;F=Math.min(1,F+p.pmf(k));return[k,F**n-a**n];})};}
+    else{const cdf=S.pop==='hours'?x=>pnorm(x,2.5,1.2):S.pop==='unif'?x=>Math.min(1,Math.max(0,x)):gridCdf(p);e={pdf:x=>n*p.pdf(x)*cdf(x)**(n-1)};}
+  }else if(S.stat==='s2'&&S.pop==='hours')e={pdf:v=>dgamma(v,(n-1)/2,2*1.44/(n-1))};
+  exMemo={key,e};return e;}
+function gridCdf(p){const N=6000,hi=p.mu+14*p.sd,h=hi/N,F=new Float64Array(N+1);for(let i=1;i<=N;i++)F[i]=F[i-1]+h/6*(p.pdf((i-1)*h)+4*p.pdf((i-.5)*h)+p.pdf(i*h));return x=>x<=0?0:x>=hi?1:(()=>{const u=x/h,i=Math.floor(u);return F[i]+(u-i)*(F[Math.min(N,i+1)]-F[i]);})();}
+function tailOf(e,c){if(e.pts)return sum(e.pts.map(([v,q])=>v>c+1e-9?q:0));const p=P(),lo=S.stat==='s2'||S.pop==='unif'?0:p.mu-14*p.sd,hi=S.stat==='s2'?40:S.pop==='unif'?1:p.mu+18*p.sd,a=Math.max(lo,c);if(a>=hi)return 0;let s=0;const N=8000,h=(hi-a)/N;for(let i=0;i<=N;i++)s+=e.pdf(a+i*h)*(i===0||i===N?1:i%2?4:2);return s*h/3;}
+
+/* horizontal range of the bottom graph */
+function range(){
+  const p=P();if(!T().own&&!S.zoom)return p.xr;
+  if(S.stat==='mean'&&S.zoom){const h=4.6*p.sd/Math.sqrt(S.n);let lo=p.mu-h,hi=p.mu+h*1.15;if(p.disc)lo=Math.max(lo,p.disc[0]-.6/S.n);return[lo,hi];}
+  if(S.v.length>20){const s=sorted(S.v),lo=s[0],hi=s[Math.floor(.9985*(s.length-1))],d=(hi-lo)||p.sd*.2;return[lo-.08*d,hi+.12*d];}
+  if(T().own)return[0,p.sd**2*(1+8/Math.sqrt(S.n))];return p.xr;}
+function lattice(){const p=P();if(!p.disc)return 0;const n=S.n;return S.stat==='mean'?1/n:S.stat==='median'?.5:S.stat==='max'?1:S.stat==='trim'?1/(n-2*Math.floor(n*.1+1e-9)):0;}
+function bins(r){let w=(r[1]-r[0])/(S.zoom||T().own?44:70);const L=lattice();if(L){w=Math.max(1,Math.ceil(w/L-1e-9))*L;}return{w};}
+
+const B=board('cv',w=>(w<560?560:610)*(big()>1?1.08:1),b=>{
+  const c=b.ctx,p=P(),g=big(),L=14,W=b.W-28,top=26*g,ax=46*g,H=(b.H-3*(top+ax)-6)/3.3;
+  const A1=new Pane(b,L,top,W,H,p.xr,[0,1]),A2=new Pane(b,L,top*2+ax+H,W,H*.5,p.xr,[0,1]),A3=new Pane(b,L,top*3+ax*2+H*1.5,W,H*1.8,range(),[0,1]);
+  B.panes=[A1,A2,A3];
+  /* population */
+  if(p.disc){const ks=p.disc.filter(k=>k<=p.xr[1]),m=Math.max(...ks.map(p.pmf));A1.yr=[0,m*1.12];const bw=Math.min(30,Math.max(3,(A1.X(1)-A1.X(0))*.7));c.fillStyle=C.bar;for(const k of ks)c.fillRect(A1.X(k)-bw/2,A1.Y(p.pmf(k)),bw,A1.y+A1.h-A1.Y(p.pmf(k)));}
+  else{let m=0;for(let i=0;i<=200;i++)m=Math.max(m,p.pdf(p.xr[0]+(p.xr[1]-p.xr[0])*i/200));A1.yr=[0,m*1.12];A1.area(p.pdf,C.soft);A1.curve(p.pdf,C.teal);}
+  A1.axis();tri(c,A1.X(p.mu),A1.y+A1.h+1,4*g,C.ink);A1.title('Population');
+  tagText(c,`μ = ${tick(p.mu)}, σ = ${tick(+p.sd.toFixed(3))}`,L+W,A1.y-13*g,C.ink,L,L+W,'right');
+  /* sample */
+  A2.axis(p.x);A2.title(S.x?`One sample of n = ${S.n}`:'One sample');
+  if(S.x){const slots={},r=S.n>50?3.2:4.4;for(const v of S.x){const k=Math.round(A2.X(v)/(r*1.7)),j=slots[k]=(slots[k]||0)+1,step=Math.min(2*r,(A2.h-r)/Math.max(1,maxStack(S.x,A2,r)));if(v>p.xr[1])continue;c.globalAlpha=.75;dot(c,A2.X(v),A2.y+A2.h-r-1-(j-1)*step,r,C.teal,null);c.globalAlpha=1;}
+    const v=S.v[S.v.length-1];if(!T().own){A2.vline(v,C.orange,2.5);}
+    tagText(c,`${T().sym} = ${fmt(v)}`,T().own?L+W:A2.X(v),A2.y-13*g,'#B8460C',T().own?L:L+190*g,L+W,T().own?'right':'center');}
+  else{c.fillStyle=C.muted;c.font=sans(15);c.textAlign='center';c.textBaseline='middle';c.fillText('Draw a sample to begin.',L+W/2,A2.y+A2.h/2);}
+  /* sampling distribution */
+  const r=A3.xr,{w}=bins(r),lat=lattice(),h=new Map();const N=S.v.length;
+  const off=lat?-lat/2:0;for(const v of S.v){const k=Math.floor((v-off)/w+1e-9);h.set(k,(h.get(k)||0)+1);}
+  let m=0;for(const v of h.values())m=Math.max(m,v/(N*w));
+  const e=S.exact?exact():null,mu=S.stat==='mean'?p.mu:N>1?mean(S.v):NaN,sd=S.stat==='mean'?p.sd/Math.sqrt(S.n):N>2?Math.sqrt(ss(S.v)/(N-1)):NaN;
+  if(e){if(e.pts)for(const[,q]of e.pts)m=Math.max(m,q/e.step);else for(let i=0;i<=300;i++)m=Math.max(m,e.pdf(r[0]+(r[1]-r[0])*i/300)||0);}
+  if(S.norm&&sd>0)m=Math.max(m,dnorm(mu,mu,sd));
+  if(N&&N<12)m=Math.max(m,3/(N*w)); A3.yr=[0,(m||1)*1.08];
+  const single=lat&&Math.abs(w-lat)<1e-9,px=(A3.X(w)-A3.X(0)),gap=single?Math.max(1,px*.18):px>5?1:0;
+  A3.clip(()=>{for(const[k,ct]of h){const x0=k*w+off,y=A3.Y(ct/(N*w)),past=S.cut!==null&&x0+w/2>S.cut;c.fillStyle=past?'#EDA57F':C.bar;c.fillRect(A3.X(x0)+gap/2,y,Math.max(1,px-gap),A3.y+A3.h-y);}});
+  if(S.norm&&sd>0)A3.curve(x=>dnorm(x,mu,sd),C.ink,2.2,[7,5]);
+  if(e){if(e.pts&&A3.X(e.step)-A3.X(0)<5){const c=A3.c;A3.clip(()=>{c.strokeStyle=C.rasp;c.lineWidth=2.5;c.beginPath();e.pts.forEach(([v,q],i)=>c[i?'lineTo':'moveTo'](A3.X(v),A3.Y(q/e.step)));c.stroke();});}else if(e.pts)A3.clip(()=>{for(const[v,q]of e.pts)if(v>=r[0]&&v<=r[1]&&q/e.step>m*.002)dot(c,A3.X(v),A3.Y(q/e.step),3.4,C.rasp);});else A3.curve(e.pdf,C.rasp,2.5);}
+  if(S.cut!==null&&S.cut>r[0]&&S.cut<r[1]){A3.vline(S.cut,C.orange,2);dot(c,A3.X(S.cut),A3.y+4,6*g,C.orange);}
+  A3.axis(`value of ${T().Sym}`);if(S.stat==='mean')tri(c,A3.X(p.mu),A3.y+A3.h+1,4*g,C.ink);
+  A3.title(`Sampling distribution of ${T().Sym}`);tagText(c,N===1?'1 sample':N.toLocaleString('en-US')+' samples',L+W,A3.y-13*g,C.muted,L,L+W,'right');
+  if(S.flash&&!T().own){const{t,v}=S.flash,x=A2.X(v)+(A3.X(v)-A2.X(v))*t,y=A2.y+A2.h*.5+(A3.y+A3.h-8-A2.y-A2.h*.5)*t*t;dot(c,x,y,7*g,C.orange);}
+});
+function maxStack(x,p,r){const s={};let m=0;for(const v of x){const k=Math.round(p.X(v)/(r*1.7));m=Math.max(m,s[k]=(s[k]||0)+1);}return m;}
+
+function one(){const p=P(),x=new Float64Array(S.n);for(let i=0;i<S.n;i++)x[i]=p.draw();S.x=x;S.v.push(T().f(x));}
+function draw(k){
+  if(S.v.length+k>60000){k=Math.max(0,60000-S.v.length);}
+  for(let i=0;i<k;i++)one();
+  if(k===1&&!calm){const t0=performance.now(),v=S.v[S.v.length-1];const f=t=>{const u=Math.min(1,(t-t0)/650);S.flash={t:u,v};B.draw();if(u<1)requestAnimationFrame(f);else{S.flash=null;B.draw();}};requestAnimationFrame(f);}
+  readout();B.draw();}
+function clear(){S.v=[];S.x=null;S.flash=null;reseed(seed);sync();}
+function readout(){
+  const p=P(),N=S.v.length,m=N?mean(S.v):NaN,sd=N>1?Math.sqrt(ss(S.v)/(N-1)):NaN,sk=N>2&&sd>0?sum(S.v.map(v=>((v-m)/sd)**3))/N:NaN,t=S.stat==='mean';
+  $('stats').innerHTML=[[`Mean of the ${T().Sym} values`,fmt(m)],...(t?[['Theory: E(X̄) = μ',fmt(p.mu)]]:[]),[`SD of the ${T().Sym} values`,fmt(sd)],...(t?[['Theory: σ/√n',fmt(p.sd/Math.sqrt(S.n))]]:[]),['Skewness',N>=100?fmt(sk,2):'–']].map(([k,v])=>`<div><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+  const e=exact(),c=S.cut;let s='';
+  if(c!==null){const parts=[];parts.push(N?`Simulation: <b>${fmt(S.v.filter(v=>v>c+1e-9).length/N,4)}</b>`:'Draw samples to estimate it.');
+    if(t)parts.push(`Normal ${S.pop==='hours'?'(exact)':'approximation'}: <b>${fmt(1-pnorm(c,p.mu,p.sd/Math.sqrt(S.n)),4)}</b>`);
+    if(e&&S.exact&&!(t&&S.pop==='hours'))parts.push(`Exact: <b>${fmt(tailOf(e,c),4)}</b>`);s=parts.join('<br>');}
+  if(S.stat==='trim'&&S.n<10)s='With n below 10, a 10% trim removes nothing, so this is just the mean (R does the same).<br>'+s;
+  $('tail').innerHTML=s;
+  $('key').innerHTML=`<span><i style="background:${C.bar};height:10px"></i>simulated</span>`+(S.norm?`<span><i style="background:repeating-linear-gradient(90deg,${C.ink} 0 6px,transparent 6px 9px)"></i>normal curve</span>`:'')+(S.exact&&e?`<span><i style="background:${C.rasp}"></i>exact distribution</span>`:'')+`<span>▲ population mean</span>`;
+  if(page.r)page.r();}
+function sync(){
+  const p=P();if(p.only)S.stat=p.only;
+  $('stat').innerHTML=Object.entries(STAT).filter(([k])=>!p.only||k===p.only).map(([k,s])=>`<option value="${k}">${p.only?'Mean (the sample proportion p̂)':s.name}</option>`).join('');
+  $('pop').value=S.pop;$('stat').value=S.stat;$('n').value=S.n;$('nLab').textContent=S.n;$('norm').checked=S.norm;$('zoom').checked=S.zoom;$('zoom').disabled=!!T().own;
+  const e=exact();$('exact').disabled=!e;$('exact').checked=S.exact&&!!e;$('exactLab').textContent=e?'Exact distribution':'Exact distribution (no simple formula here)';
+  $('cut').value=S.cut===null?'':S.cut;readout();B.draw();}
+const reset=()=>{S.cut=null;clear();};
+$('pop').onchange=e=>{S.pop=e.target.value;reset();};$('stat').onchange=e=>{S.stat=e.target.value;reset();};
+$('n').oninput=e=>{S.n=+e.target.value;clear();};
+$('d1').onclick=()=>draw(1);$('d100').onclick=()=>draw(100);$('d5000').onclick=()=>draw(5000);
+$('clear').onclick=()=>{reseed(1+Math.floor(Math.random()*9999));clear();};
+$('norm').onchange=e=>{S.norm=e.target.checked;readout();B.draw();};$('exact').onchange=e=>{S.exact=e.target.checked;readout();B.draw();};$('zoom').onchange=e=>{S.zoom=e.target.checked;B.draw();};
+$('cut').oninput=e=>{const v=parseFloat(e.target.value);S.cut=isFinite(v)?v:null;readout();B.draw();};
+draggable(B,(x,y)=>{const p=B.panes&&B.panes[2];return p&&S.cut!==null&&Math.abs(x-p.X(S.cut))<14&&y>p.y-14&&y<p.y+p.h?1:null;},(h,x)=>{const p=B.panes[2],r=p.xr;S.cut=+Math.min(r[1],Math.max(r[0],p.inv(x))).toPrecision(4);$('cut').value=S.cut;readout();B.draw();});
+
+const set=o=>{Object.assign(S,{norm:false,exact:false,zoom:false,cut:null},o);clear();};
+const G=guide([
+ {title:'A statistic is a random variable',text:'Daily steps are right-skewed with μ = 8,000 and σ = 3,000. Sample 5 students and compute the mean. <b>Then draw another sample.</b>',
+  ask:'When you draw a second sample of 5, its mean will be:',opts:['the same as the first','different, and usually closer to 8,000 than a single student is','different, and as spread out as single students are'],ans:1,
+  why:'Each sample gives a new x̄, and averaging pulls it toward μ. Press 1 a few times and watch each x̄ drop into the bottom graph.',setup:()=>set({pop:'steps',stat:'mean',n:5}),after:()=>draw(1)},
+ {title:'The shape for a small sample',text:'Now take thousands of samples of n = 5 from the same skewed population.',
+  ask:'The sampling distribution of X̄ will be:',opts:['as skewed as the population','skewed, but less than the population','exactly normal'],ans:1,
+  why:'Compare the bars with the dashed normal curve: a little skew is left at n = 5. The CLT is about large n, and only a normal population gives an exactly normal X̄.',setup:()=>set({pop:'steps',stat:'mean',n:5,norm:true}),after:()=>{if(!S.v.length)draw(5000);}},
+ {title:'What changes at n = 20?',text:'Same population, four times the sample size. The SD of X̄ at n = 5 is about 1,342 steps.',
+  ask:'At n = 20 the SD of X̄ will be about:',opts:['1,342, since σ has not changed','671, half as large','335, a quarter as large'],ans:1,
+  why:'The SD is σ/√n, so four times the data cuts it in half. The bars also sit closer to the normal curve.',setup:()=>set({pop:'steps',stat:'mean',n:20,norm:true}),after:()=>{if(!S.v.length)draw(5000);}},
+ {title:'Use it to find a probability',text:'The number of people texted has μ = 7 and σ = 6. For n = 40, estimate P(X̄ &gt; 8).',
+  ask:'The population is strongly skewed. Can the normal curve still help?',opts:['Yes, since n = 40 is fairly large','No, the population must be normal'],ans:0,
+  why:'The normal approximation gives 0.146, close to the simulated value. Turn on the exact distribution to check it.',setup:()=>set({pop:'texts',stat:'mean',n:40,norm:true,zoom:true,cut:8}),after:()=>{if(!S.v.length)draw(5000);}},
+ {title:'Does it work for every statistic?',text:'Switch the statistic to the <b>maximum</b> of 50 values from a uniform population on [0, 1].',
+  ask:'With n = 50, the sampling distribution of the maximum will be:',opts:['close to normal, by the CLT','strongly left-skewed, bunched up near 1'],ans:1,
+  why:'The CLT is about sums and means. The maximum can never pass 1, so its values pile up just below it. Try the median and S² too.',setup:()=>set({pop:'unif',stat:'max',n:50,norm:true,zoom:true}),after:()=>{if(!S.v.length)draw(5000);}}]);
+page(()=>({pop:S.pop,stat:S.stat,n:S.n}),()=>`n <- ${S.n}
+stats <- replicate(10000, {
+  x <- ${P().r}      # ${P().name.toLowerCase()}
+  ${T().r}
+})
+hist(stats, breaks = 40, freq = FALSE, col = "lightgray")
+mean(stats)
+sd(stats)`+(S.stat==='mean'?`
+${tick(+P().sd.toFixed(4)).replace(/,/g,'')} / sqrt(n)      # theory: sigma / sqrt(n)`:'')+(S.cut!==null?`
+mean(stats > ${S.cut})      # estimated P(statistic > ${S.cut})`:'')+(S.cut!==null&&S.stat==='mean'?`
+1 - pnorm(${S.cut}, mean = ${P().mu}, sd = ${+P().sd.toFixed(4)} / sqrt(n))`:''));
+if(Q.has('pop'))clear();else G.start();
+window.applet={S,POP,STAT,exact,tailOf,draw,set};
+
+</script>
+</body>
+</html>

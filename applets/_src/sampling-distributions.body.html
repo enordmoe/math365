@@ -1,0 +1,197 @@
+title: Sampling distributions
+section: 5.3–5.4
+lede: A statistic is a random variable: take a new sample and it changes. Draw samples from a known population, compute one statistic from each, and watch its sampling distribution build up.
+<!--SPLIT-->
+<div class="grid">
+<div>
+<div class="card">
+<canvas id="cv" class="drag" role="img" aria-label="Three graphs: the population, the current sample, and the sampling distribution of the chosen statistic."></canvas>
+<div class="key" id="key"></div>
+<div class="stats" id="stats"></div>
+</div>
+</div>
+<div>
+<section class="card step" id="guide" aria-label="Guided steps"></section>
+<section class="card" aria-label="Controls">
+<label class="lab" for="pop">Population</label>
+<select id="pop"></select>
+<label class="lab" for="stat">Statistic</label>
+<select id="stat"></select>
+<label class="lab" for="n">Sample size <b>n = <span id="nLab"></span></b></label>
+<input type="range" id="n" min="2" max="100" step="1">
+<span class="lab">Draw samples</span>
+<div class="row"><button class="pri" id="d1">1</button><button class="pri" id="d100">100</button><button class="pri" id="d5000">5,000</button><button id="clear">Clear</button></div>
+<label class="chk"><input type="checkbox" id="norm"> Normal curve with the same mean and SD</label>
+<label class="chk"><input type="checkbox" id="exact"> <span id="exactLab">Exact distribution</span></label>
+<label class="chk"><input type="checkbox" id="zoom"> Zoom in on the bottom graph</label>
+<label class="lab" for="cut">Find P(statistic &gt; c) for c =</label>
+<input type="number" id="cut" step="any">
+<p class="note" id="tail" aria-live="polite" style="margin:8px 0 0"></p>
+</section>
+<section class="card">
+<div class="row"><button id="present" aria-pressed="false">Present (P)</button><button id="full">Fullscreen (F)</button></div>
+<div class="row" style="margin-top:8px"><button id="link">Copy link to this setup</button></div>
+<p class="note" style="margin:8px 0 0">Random seed <span id="seedLab"></span>. Anyone who opens the copied link and presses the same buttons gets the same samples.</p>
+</section>
+</div>
+</div>
+<!--SPLIT-->
+<section class="card">
+<h2>Grapple with it</h2>
+<div class="grap">
+<div><p class="tag">Predict</p><p>The number of people texted per day has mean 7 and SD 6. Sketch the population, then sketch the sampling distribution of the mean for n = 40. Which one do you need for P(<span class="ov">X</span> &gt; 8)?</p></div>
+<div><p class="tag">Test</p><p>For daily steps, record the SD of the sample means at n = 5, 20 and 80. By what factor does it change each time? Which theorem predicts that, and does it need a normal population?</p></div>
+<div><p class="tag">Test</p><p>Find a population and an n above 30 where the normal curve still misses badly for the sample mean, or for another statistic. What went wrong?</p></div>
+<div><p class="tag">Explain</p><p>The middle graph and the bottom graph both show dots or bars along the same axis. Say precisely what one observation is in each. Which graph changes shape as n grows, and why doesn't the other become normal?</p></div>
+</div>
+</section>
+<!--SPLIT-->
+/* ---------- populations: draw(), density or pmf, and R code ---------- */
+const NB=49/29,GA=64/9,GS=1125,seq=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+const POP={
+  steps:{name:'Daily steps (right-skewed)',x:'steps per day',mu:8000,sd:3000,xr:[0,21000],cut:9000,draw:()=>rgamma(GA,GS),pdf:x=>dgamma(x,GA,GS),
+    sumPdf:(n,m)=>n*dgamma(n*m,n*GA,GS),r:'rgamma(n, shape = 64/9, scale = 1125)'},
+  hours:{name:'Hours outside (normal)',x:'hours per day',mu:2.5,sd:1.2,xr:[-1.5,6.5],cut:3,draw:()=>rnorm(2.5,1.2),pdf:x=>dnorm(x,2.5,1.2),
+    sumPdf:(n,m)=>dnorm(m,2.5,1.2/Math.sqrt(n)),r:'rnorm(n, mean = 2.5, sd = 1.2)'},
+  texts:{name:'People texted (skewed counts)',x:'people texted per day',mu:7,sd:6,xr:[-1,34],cut:8,disc:seq(0,150),pmf:k=>dnbinom(k,NB,7),
+    draw:()=>rpois(rgamma(NB,7/NB)),sumPmf:(n,s)=>dnbinom(s,n*NB,7*n),r:'rnbinom(n, size = 49/29, mu = 7)'},
+  coffee:{name:'Buys coffee weekly (0 or 1)',x:'1 = buys coffee, 0 = does not',mu:.3,sd:Math.sqrt(.21),xr:[-.15,1.15],cut:.45,disc:[0,1],pmf:k=>k?.3:.7,only:'mean',
+    draw:()=>+(runif()<.3),sumPmf:(n,s)=>dbinom(s,n,.3),r:'rbinom(n, size = 1, prob = 0.3)'},
+  die:{name:'One fair die',x:'number showing',mu:3.5,sd:Math.sqrt(35/12),xr:[0,7],cut:4,disc:seq(1,6),pmf:()=>1/6,draw:()=>1+Math.floor(runif()*6),
+    sumPmf:(n,s)=>dieSum(n)[s]||0,r:'sample(1:6, n, replace = TRUE)'},
+  unif:{name:'Uniform on [0, 1]',x:'value',mu:.5,sd:Math.sqrt(1/12),xr:[-.1,1.1],cut:.6,draw:()=>runif(),pdf:x=>+(x>=0&&x<=1),r:'runif(n)'}};
+function rpois(L){let u=runif(),p=Math.exp(-L),k=0;while(u>p&&k<2000){u-=p;k++;p*=L/k;}return k;}
+const dieMemo={};function dieSum(n){if(dieMemo[n])return dieMemo[n];let a=[1];for(let i=0;i<n;i++){const b=new Float64Array(a.length+6);for(let s=0;s<a.length;s++)if(a[s])for(let k=1;k<=6;k++)b[s+k]+=a[s]/6;a=b;}return dieMemo[n]=a;}
+
+const STAT={
+  mean:{name:'Mean',sym:'x̄',Sym:'X̄',f:mean,r:'mean(x)'},
+  median:{name:'Median',sym:'x̃',Sym:'X̃',f:median,r:'median(x)'},
+  trim:{name:'10% trimmed mean',sym:'x̄ₜᵣ',Sym:'X̄ₜᵣ',f:a=>{const k=Math.floor(a.length*.1+1e-9),s=sorted(a);return mean(s.subarray(k,s.length-k));},r:'mean(x, trim = 0.1)'},
+  max:{name:'Maximum',sym:'max',Sym:'Max',f:a=>{let m=-Infinity;for(const v of a)if(v>m)m=v;return m;},r:'max(x)'},
+  s2:{name:'Sample variance S²',sym:'s²',Sym:'S²',f:a=>ss(a)/(a.length-1),r:'var(x)',own:true}};
+
+const S={pop:POP[Q.get('pop')]?Q.get('pop'):'steps',stat:STAT[Q.get('stat')]?Q.get('stat'):'mean',n:Math.round(qnum('n',5,2,100)),norm:false,exact:false,zoom:false,cut:null,x:null,v:[],flash:null};
+const P=()=>POP[S.pop],T=()=>STAT[S.stat];
+$('pop').innerHTML=Object.entries(POP).map(([k,p])=>`<option value="${k}">${p.name}</option>`).join('');
+
+/* Exact distribution of the statistic where one is available: {pts:[[value,prob]],step} or {pdf} */
+let exMemo={};
+function exact(){
+  const key=S.pop+S.stat+S.n;if(exMemo.key===key)return exMemo.e;const p=P(),n=S.n;let e=null;
+  if(S.stat==='mean'){
+    if(p.sumPmf){const lo=p.disc[0]*n,hi=Math.min(p.disc[p.disc.length-1]*n,Math.ceil(n*p.mu+12*Math.sqrt(n)*p.sd+20));e={step:1/n,pts:seq(lo,hi).map(s=>[s/n,p.sumPmf(n,s)])};}
+    else if(p.sumPdf)e={pdf:m=>p.sumPdf(n,m)};
+  }else if(S.stat==='max'){
+    if(p.disc){let F=0;e={step:1,pts:p.disc.map(k=>{const a=F;F=Math.min(1,F+p.pmf(k));return[k,F**n-a**n];})};}
+    else{const cdf=S.pop==='hours'?x=>pnorm(x,2.5,1.2):S.pop==='unif'?x=>Math.min(1,Math.max(0,x)):gridCdf(p);e={pdf:x=>n*p.pdf(x)*cdf(x)**(n-1)};}
+  }else if(S.stat==='s2'&&S.pop==='hours')e={pdf:v=>dgamma(v,(n-1)/2,2*1.44/(n-1))};
+  exMemo={key,e};return e;}
+function gridCdf(p){const N=6000,hi=p.mu+14*p.sd,h=hi/N,F=new Float64Array(N+1);for(let i=1;i<=N;i++)F[i]=F[i-1]+h/6*(p.pdf((i-1)*h)+4*p.pdf((i-.5)*h)+p.pdf(i*h));return x=>x<=0?0:x>=hi?1:(()=>{const u=x/h,i=Math.floor(u);return F[i]+(u-i)*(F[Math.min(N,i+1)]-F[i]);})();}
+function tailOf(e,c){if(e.pts)return sum(e.pts.map(([v,q])=>v>c+1e-9?q:0));const p=P(),lo=S.stat==='s2'||S.pop==='unif'?0:p.mu-14*p.sd,hi=S.stat==='s2'?40:S.pop==='unif'?1:p.mu+18*p.sd,a=Math.max(lo,c);if(a>=hi)return 0;let s=0;const N=8000,h=(hi-a)/N;for(let i=0;i<=N;i++)s+=e.pdf(a+i*h)*(i===0||i===N?1:i%2?4:2);return s*h/3;}
+
+/* horizontal range of the bottom graph */
+function range(){
+  const p=P();if(!T().own&&!S.zoom)return p.xr;
+  if(S.stat==='mean'&&S.zoom){const h=4.6*p.sd/Math.sqrt(S.n);let lo=p.mu-h,hi=p.mu+h*1.15;if(p.disc)lo=Math.max(lo,p.disc[0]-.6/S.n);return[lo,hi];}
+  if(S.v.length>20){const s=sorted(S.v),lo=s[0],hi=s[Math.floor(.9985*(s.length-1))],d=(hi-lo)||p.sd*.2;return[lo-.08*d,hi+.12*d];}
+  if(T().own)return[0,p.sd**2*(1+8/Math.sqrt(S.n))];return p.xr;}
+function lattice(){const p=P();if(!p.disc)return 0;const n=S.n;return S.stat==='mean'?1/n:S.stat==='median'?.5:S.stat==='max'?1:S.stat==='trim'?1/(n-2*Math.floor(n*.1+1e-9)):0;}
+function bins(r){let w=(r[1]-r[0])/(S.zoom||T().own?44:70);const L=lattice();if(L){w=Math.max(1,Math.ceil(w/L-1e-9))*L;}return{w};}
+
+const B=board('cv',w=>(w<560?560:610)*(big()>1?1.08:1),b=>{
+  const c=b.ctx,p=P(),g=big(),L=14,W=b.W-28,top=26*g,ax=46*g,H=(b.H-3*(top+ax)-6)/3.3;
+  const A1=new Pane(b,L,top,W,H,p.xr,[0,1]),A2=new Pane(b,L,top*2+ax+H,W,H*.5,p.xr,[0,1]),A3=new Pane(b,L,top*3+ax*2+H*1.5,W,H*1.8,range(),[0,1]);
+  B.panes=[A1,A2,A3];
+  /* population */
+  if(p.disc){const ks=p.disc.filter(k=>k<=p.xr[1]),m=Math.max(...ks.map(p.pmf));A1.yr=[0,m*1.12];const bw=Math.min(30,Math.max(3,(A1.X(1)-A1.X(0))*.7));c.fillStyle=C.bar;for(const k of ks)c.fillRect(A1.X(k)-bw/2,A1.Y(p.pmf(k)),bw,A1.y+A1.h-A1.Y(p.pmf(k)));}
+  else{let m=0;for(let i=0;i<=200;i++)m=Math.max(m,p.pdf(p.xr[0]+(p.xr[1]-p.xr[0])*i/200));A1.yr=[0,m*1.12];A1.area(p.pdf,C.soft);A1.curve(p.pdf,C.teal);}
+  A1.axis();tri(c,A1.X(p.mu),A1.y+A1.h+1,4*g,C.ink);A1.title('Population');
+  tagText(c,`μ = ${tick(p.mu)}, σ = ${tick(+p.sd.toFixed(3))}`,L+W,A1.y-13*g,C.ink,L,L+W,'right');
+  /* sample */
+  A2.axis(p.x);A2.title(S.x?`One sample of n = ${S.n}`:'One sample');
+  if(S.x){const slots={},r=S.n>50?3.2:4.4;for(const v of S.x){const k=Math.round(A2.X(v)/(r*1.7)),j=slots[k]=(slots[k]||0)+1,step=Math.min(2*r,(A2.h-r)/Math.max(1,maxStack(S.x,A2,r)));if(v>p.xr[1])continue;c.globalAlpha=.75;dot(c,A2.X(v),A2.y+A2.h-r-1-(j-1)*step,r,C.teal,null);c.globalAlpha=1;}
+    const v=S.v[S.v.length-1];if(!T().own){A2.vline(v,C.orange,2.5);}
+    tagText(c,`${T().sym} = ${fmt(v)}`,T().own?L+W:A2.X(v),A2.y-13*g,'#B8460C',T().own?L:L+190*g,L+W,T().own?'right':'center');}
+  else{c.fillStyle=C.muted;c.font=sans(15);c.textAlign='center';c.textBaseline='middle';c.fillText('Draw a sample to begin.',L+W/2,A2.y+A2.h/2);}
+  /* sampling distribution */
+  const r=A3.xr,{w}=bins(r),lat=lattice(),h=new Map();const N=S.v.length;
+  const off=lat?-lat/2:0;for(const v of S.v){const k=Math.floor((v-off)/w+1e-9);h.set(k,(h.get(k)||0)+1);}
+  let m=0;for(const v of h.values())m=Math.max(m,v/(N*w));
+  const e=S.exact?exact():null,mu=S.stat==='mean'?p.mu:N>1?mean(S.v):NaN,sd=S.stat==='mean'?p.sd/Math.sqrt(S.n):N>2?Math.sqrt(ss(S.v)/(N-1)):NaN;
+  if(e){if(e.pts)for(const[,q]of e.pts)m=Math.max(m,q/e.step);else for(let i=0;i<=300;i++)m=Math.max(m,e.pdf(r[0]+(r[1]-r[0])*i/300)||0);}
+  if(S.norm&&sd>0)m=Math.max(m,dnorm(mu,mu,sd));
+  if(N&&N<12)m=Math.max(m,3/(N*w)); A3.yr=[0,(m||1)*1.08];
+  const single=lat&&Math.abs(w-lat)<1e-9,px=(A3.X(w)-A3.X(0)),gap=single?Math.max(1,px*.18):px>5?1:0;
+  A3.clip(()=>{for(const[k,ct]of h){const x0=k*w+off,y=A3.Y(ct/(N*w)),past=S.cut!==null&&x0+w/2>S.cut;c.fillStyle=past?'#EDA57F':C.bar;c.fillRect(A3.X(x0)+gap/2,y,Math.max(1,px-gap),A3.y+A3.h-y);}});
+  if(S.norm&&sd>0)A3.curve(x=>dnorm(x,mu,sd),C.ink,2.2,[7,5]);
+  if(e){if(e.pts&&A3.X(e.step)-A3.X(0)<5){const c=A3.c;A3.clip(()=>{c.strokeStyle=C.rasp;c.lineWidth=2.5;c.beginPath();e.pts.forEach(([v,q],i)=>c[i?'lineTo':'moveTo'](A3.X(v),A3.Y(q/e.step)));c.stroke();});}else if(e.pts)A3.clip(()=>{for(const[v,q]of e.pts)if(v>=r[0]&&v<=r[1]&&q/e.step>m*.002)dot(c,A3.X(v),A3.Y(q/e.step),3.4,C.rasp);});else A3.curve(e.pdf,C.rasp,2.5);}
+  if(S.cut!==null&&S.cut>r[0]&&S.cut<r[1]){A3.vline(S.cut,C.orange,2);dot(c,A3.X(S.cut),A3.y+4,6*g,C.orange);}
+  A3.axis(`value of ${T().Sym}`);if(S.stat==='mean')tri(c,A3.X(p.mu),A3.y+A3.h+1,4*g,C.ink);
+  A3.title(`Sampling distribution of ${T().Sym}`);tagText(c,N===1?'1 sample':N.toLocaleString('en-US')+' samples',L+W,A3.y-13*g,C.muted,L,L+W,'right');
+  if(S.flash&&!T().own){const{t,v}=S.flash,x=A2.X(v)+(A3.X(v)-A2.X(v))*t,y=A2.y+A2.h*.5+(A3.y+A3.h-8-A2.y-A2.h*.5)*t*t;dot(c,x,y,7*g,C.orange);}
+});
+function maxStack(x,p,r){const s={};let m=0;for(const v of x){const k=Math.round(p.X(v)/(r*1.7));m=Math.max(m,s[k]=(s[k]||0)+1);}return m;}
+
+function one(){const p=P(),x=new Float64Array(S.n);for(let i=0;i<S.n;i++)x[i]=p.draw();S.x=x;S.v.push(T().f(x));}
+function draw(k){
+  if(S.v.length+k>60000){k=Math.max(0,60000-S.v.length);}
+  for(let i=0;i<k;i++)one();
+  if(k===1&&!calm){const t0=performance.now(),v=S.v[S.v.length-1];const f=t=>{const u=Math.min(1,(t-t0)/650);S.flash={t:u,v};B.draw();if(u<1)requestAnimationFrame(f);else{S.flash=null;B.draw();}};requestAnimationFrame(f);}
+  readout();B.draw();}
+function clear(){S.v=[];S.x=null;S.flash=null;reseed(seed);sync();}
+function readout(){
+  const p=P(),N=S.v.length,m=N?mean(S.v):NaN,sd=N>1?Math.sqrt(ss(S.v)/(N-1)):NaN,sk=N>2&&sd>0?sum(S.v.map(v=>((v-m)/sd)**3))/N:NaN,t=S.stat==='mean';
+  $('stats').innerHTML=[[`Mean of the ${T().Sym} values`,fmt(m)],...(t?[['Theory: E(X̄) = μ',fmt(p.mu)]]:[]),[`SD of the ${T().Sym} values`,fmt(sd)],...(t?[['Theory: σ/√n',fmt(p.sd/Math.sqrt(S.n))]]:[]),['Skewness',N>=100?fmt(sk,2):'–']].map(([k,v])=>`<div><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
+  const e=exact(),c=S.cut;let s='';
+  if(c!==null){const parts=[];parts.push(N?`Simulation: <b>${fmt(S.v.filter(v=>v>c+1e-9).length/N,4)}</b>`:'Draw samples to estimate it.');
+    if(t)parts.push(`Normal ${S.pop==='hours'?'(exact)':'approximation'}: <b>${fmt(1-pnorm(c,p.mu,p.sd/Math.sqrt(S.n)),4)}</b>`);
+    if(e&&S.exact&&!(t&&S.pop==='hours'))parts.push(`Exact: <b>${fmt(tailOf(e,c),4)}</b>`);s=parts.join('<br>');}
+  if(S.stat==='trim'&&S.n<10)s='With n below 10, a 10% trim removes nothing, so this is just the mean (R does the same).<br>'+s;
+  $('tail').innerHTML=s;
+  $('key').innerHTML=`<span><i style="background:${C.bar};height:10px"></i>simulated</span>`+(S.norm?`<span><i style="background:repeating-linear-gradient(90deg,${C.ink} 0 6px,transparent 6px 9px)"></i>normal curve</span>`:'')+(S.exact&&e?`<span><i style="background:${C.rasp}"></i>exact distribution</span>`:'')+`<span>▲ population mean</span>`;
+  if(page.r)page.r();}
+function sync(){
+  const p=P();if(p.only)S.stat=p.only;
+  $('stat').innerHTML=Object.entries(STAT).filter(([k])=>!p.only||k===p.only).map(([k,s])=>`<option value="${k}">${p.only?'Mean (the sample proportion p̂)':s.name}</option>`).join('');
+  $('pop').value=S.pop;$('stat').value=S.stat;$('n').value=S.n;$('nLab').textContent=S.n;$('norm').checked=S.norm;$('zoom').checked=S.zoom;$('zoom').disabled=!!T().own;
+  const e=exact();$('exact').disabled=!e;$('exact').checked=S.exact&&!!e;$('exactLab').textContent=e?'Exact distribution':'Exact distribution (no simple formula here)';
+  $('cut').value=S.cut===null?'':S.cut;readout();B.draw();}
+const reset=()=>{S.cut=null;clear();};
+$('pop').onchange=e=>{S.pop=e.target.value;reset();};$('stat').onchange=e=>{S.stat=e.target.value;reset();};
+$('n').oninput=e=>{S.n=+e.target.value;clear();};
+$('d1').onclick=()=>draw(1);$('d100').onclick=()=>draw(100);$('d5000').onclick=()=>draw(5000);
+$('clear').onclick=()=>{reseed(1+Math.floor(Math.random()*9999));clear();};
+$('norm').onchange=e=>{S.norm=e.target.checked;readout();B.draw();};$('exact').onchange=e=>{S.exact=e.target.checked;readout();B.draw();};$('zoom').onchange=e=>{S.zoom=e.target.checked;B.draw();};
+$('cut').oninput=e=>{const v=parseFloat(e.target.value);S.cut=isFinite(v)?v:null;readout();B.draw();};
+draggable(B,(x,y)=>{const p=B.panes&&B.panes[2];return p&&S.cut!==null&&Math.abs(x-p.X(S.cut))<14&&y>p.y-14&&y<p.y+p.h?1:null;},(h,x)=>{const p=B.panes[2],r=p.xr;S.cut=+Math.min(r[1],Math.max(r[0],p.inv(x))).toPrecision(4);$('cut').value=S.cut;readout();B.draw();});
+
+const set=o=>{Object.assign(S,{norm:false,exact:false,zoom:false,cut:null},o);clear();};
+const G=guide([
+ {title:'A statistic is a random variable',text:'Daily steps are right-skewed with μ = 8,000 and σ = 3,000. Sample 5 students and compute the mean. <b>Then draw another sample.</b>',
+  ask:'When you draw a second sample of 5, its mean will be:',opts:['the same as the first','different, and usually closer to 8,000 than a single student is','different, and as spread out as single students are'],ans:1,
+  why:'Each sample gives a new x̄, and averaging pulls it toward μ. Press 1 a few times and watch each x̄ drop into the bottom graph.',setup:()=>set({pop:'steps',stat:'mean',n:5}),after:()=>draw(1)},
+ {title:'The shape for a small sample',text:'Now take thousands of samples of n = 5 from the same skewed population.',
+  ask:'The sampling distribution of X̄ will be:',opts:['as skewed as the population','skewed, but less than the population','exactly normal'],ans:1,
+  why:'Compare the bars with the dashed normal curve: a little skew is left at n = 5. The CLT is about large n, and only a normal population gives an exactly normal X̄.',setup:()=>set({pop:'steps',stat:'mean',n:5,norm:true}),after:()=>{if(!S.v.length)draw(5000);}},
+ {title:'What changes at n = 20?',text:'Same population, four times the sample size. The SD of X̄ at n = 5 is about 1,342 steps.',
+  ask:'At n = 20 the SD of X̄ will be about:',opts:['1,342, since σ has not changed','671, half as large','335, a quarter as large'],ans:1,
+  why:'The SD is σ/√n, so four times the data cuts it in half. The bars also sit closer to the normal curve.',setup:()=>set({pop:'steps',stat:'mean',n:20,norm:true}),after:()=>{if(!S.v.length)draw(5000);}},
+ {title:'Use it to find a probability',text:'The number of people texted has μ = 7 and σ = 6. For n = 40, estimate P(X̄ &gt; 8).',
+  ask:'The population is strongly skewed. Can the normal curve still help?',opts:['Yes, since n = 40 is fairly large','No, the population must be normal'],ans:0,
+  why:'The normal approximation gives 0.146, close to the simulated value. Turn on the exact distribution to check it.',setup:()=>set({pop:'texts',stat:'mean',n:40,norm:true,zoom:true,cut:8}),after:()=>{if(!S.v.length)draw(5000);}},
+ {title:'Does it work for every statistic?',text:'Switch the statistic to the <b>maximum</b> of 50 values from a uniform population on [0, 1].',
+  ask:'With n = 50, the sampling distribution of the maximum will be:',opts:['close to normal, by the CLT','strongly left-skewed, bunched up near 1'],ans:1,
+  why:'The CLT is about sums and means. The maximum can never pass 1, so its values pile up just below it. Try the median and S² too.',setup:()=>set({pop:'unif',stat:'max',n:50,norm:true,zoom:true}),after:()=>{if(!S.v.length)draw(5000);}}]);
+page(()=>({pop:S.pop,stat:S.stat,n:S.n}),()=>`n <- ${S.n}
+stats <- replicate(10000, {
+  x <- ${P().r}      # ${P().name.toLowerCase()}
+  ${T().r}
+})
+hist(stats, breaks = 40, freq = FALSE, col = "lightgray")
+mean(stats)
+sd(stats)`+(S.stat==='mean'?`
+${tick(+P().sd.toFixed(4)).replace(/,/g,'')} / sqrt(n)      # theory: sigma / sqrt(n)`:'')+(S.cut!==null?`
+mean(stats > ${S.cut})      # estimated P(statistic > ${S.cut})`:'')+(S.cut!==null&&S.stat==='mean'?`
+1 - pnorm(${S.cut}, mean = ${P().mu}, sd = ${+P().sd.toFixed(4)} / sqrt(n))`:''));
+if(Q.has('pop'))clear();else G.start();
+window.applet={S,POP,STAT,exact,tailOf,draw,set};
