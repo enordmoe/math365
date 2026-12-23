@@ -117,7 +117,7 @@ summary(lm_fit)
 
 Use `predict()` to obtain $\widehat{Y}$ and the corresponding confidence interval for the expected swirling time at 20 inches:
 ```r
-predict(lm_fit, newdata = data.frame(tswirl = 20), interval = "confidence")
+predict(lm_fit, newdata = data.frame(distance = 20), interval = "confidence")
 ```
 
 ---
@@ -173,7 +173,7 @@ The PI is wider than the CI because of **individual-level variability**
 
 Use `predict()` to obtain $\widehat{Y}$ and the corresponding **prediction interval** for a future individual swirling time at 20 inches:
 ```r
-predict(lm_fit, newdata = data.frame(tswirl = 20), interval = "prediction")
+predict(lm_fit, newdata = data.frame(distance = 20), interval = "prediction")
 ```
 
 ---

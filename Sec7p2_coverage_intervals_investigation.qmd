@@ -24,7 +24,7 @@ In this investigation, you'll compare two classic approaches:
       $$ 
       we obtain
       $$
-      \tilde{p} \pm z_{\alpha/2} \sqrt{ \frac{ \hat{p} \hat{q} / n + z^2 / (4n^2) }{ 1 + z^2 / n } }
+      \tilde{p} \pm z_{\alpha/2} \frac{ \sqrt{ \hat{p} \hat{q} / n + z^2 / (4n^2) } }{ 1 + z^2 / n }
       $$
 
 where $\hat{q} = 1 - \hat{p}$.
@@ -60,7 +60,7 @@ for (i in 1:B) {
   # Score interval (correct form)
   z2 <- z^2
   p_tilde <- (phat + z2 / (2 * n)) / (1 + z2 / n)
-  se_score <- sqrt((phat * qhat / n + z2 / (4 * n^2)) / (1 + z2 / n))
+  se_score <- sqrt(phat * qhat / n + z2 / (4 * n^2)) / (1 + z2 / n)
   ci_score <- c(p_tilde - z * se_score, p_tilde + z * se_score)
   score_covers[i] <- p_true >= ci_score[1] && p_true <= ci_score[2]
 }

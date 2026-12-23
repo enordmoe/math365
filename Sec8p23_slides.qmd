@@ -456,9 +456,9 @@ $$
 ::: fragment
 Solve for $n$: 
 $$
-\sqrt{n} = \frac{\sigma (z_\alpha - z_\beta)}{\mu_0 - \mu'}
+\sqrt{n} = \frac{\sigma (z_\alpha + z_\beta)}{\mu_0 - \mu'}
 \quad \Rightarrow \quad
-n = \left[ \frac{\sigma (z_\alpha - z_\beta)}{\mu_0 - \mu'} \right]^2
+n = \left[ \frac{\sigma (z_\alpha + z_\beta)}{\mu_0 - \mu'} \right]^2
 $$
 :::
 

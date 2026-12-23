@@ -289,7 +289,7 @@ s_{\widehat{Y}} = s \cdot \sqrt{\frac{1}{n} + \frac{(x^* - \bar{x})^2}{S_{xx}}}
 <span id="cb1-5"><a href=""></a><span class="fu">summary</span>(lm_fit)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p><br></p>
 <p>Use <code>predict()</code> to obtain <span class="math inline">\(\widehat{Y}\)</span> and the corresponding confidence interval for the expected swirling time at 20 inches:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href=""></a><span class="fu">predict</span>(lm_fit, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">tswirl =</span> <span class="dv">20</span>), <span class="at">interval =</span> <span class="st">"confidence"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href=""></a><span class="fu">predict</span>(lm_fit, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">distance =</span> <span class="dv">20</span>), <span class="at">interval =</span> <span class="st">"confidence"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="predicting-a-future-value-y" class="slide level2">
 <h2>Predicting a Future Value <span class="math inline">\(Y\)</span></h2>
@@ -345,7 +345,7 @@ e = Y - \hat{Y}
 <section id="example-funnel-lab-prediction-interval" class="slide level2">
 <h2>Example: Funnel Lab: Prediction Interval</h2>
 <p>Use <code>predict()</code> to obtain <span class="math inline">\(\widehat{Y}\)</span> and the corresponding <strong>prediction interval</strong> for a future individual swirling time at 20 inches:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a><span class="fu">predict</span>(lm_fit, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">tswirl =</span> <span class="dv">20</span>), <span class="at">interval =</span> <span class="st">"prediction"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a><span class="fu">predict</span>(lm_fit, <span class="at">newdata =</span> <span class="fu">data.frame</span>(<span class="at">distance =</span> <span class="dv">20</span>), <span class="at">interval =</span> <span class="st">"prediction"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </section>
 <section id="example-predicting-heart-weight" class="slide level2">
 <h2>Example: Predicting Heart Weight 🐱</h2>
