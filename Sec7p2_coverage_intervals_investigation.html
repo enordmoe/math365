@@ -145,7 +145,7 @@ window.Quarto = {
 <p>Defining <span class="math display">\[
   \tilde{p} = \frac{\hat{p} + z^2 / (2n)}{1 + z^2 / n}\quad ,
   \]</span> we obtain <span class="math display">\[
-  \tilde{p} \pm z_{\alpha/2} \sqrt{ \frac{ \hat{p} \hat{q} / n + z^2 / (4n^2) }{ 1 + z^2 / n } }
+  \tilde{p} \pm z_{\alpha/2} \frac{ \sqrt{ \hat{p} \hat{q} / n + z^2 / (4n^2) } }{ 1 + z^2 / n }
   \]</span></p></li>
 </ul>
 <p>where <span class="math inline">\(\hat{q} = 1 - \hat{p}\)</span>.</p>
@@ -178,7 +178,7 @@ window.Quarto = {
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Score interval (correct form)</span></span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  z2 <span class="ot">&lt;-</span> z<span class="sc">^</span><span class="dv">2</span></span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  p_tilde <span class="ot">&lt;-</span> (phat <span class="sc">+</span> z2 <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> n)) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> z2 <span class="sc">/</span> n)</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  se_score <span class="ot">&lt;-</span> <span class="fu">sqrt</span>((phat <span class="sc">*</span> qhat <span class="sc">/</span> n <span class="sc">+</span> z2 <span class="sc">/</span> (<span class="dv">4</span> <span class="sc">*</span> n<span class="sc">^</span><span class="dv">2</span>)) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> z2 <span class="sc">/</span> n))</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  se_score <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(phat <span class="sc">*</span> qhat <span class="sc">/</span> n <span class="sc">+</span> z2 <span class="sc">/</span> (<span class="dv">4</span> <span class="sc">*</span> n<span class="sc">^</span><span class="dv">2</span>)) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> z2 <span class="sc">/</span> n)</span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  ci_score <span class="ot">&lt;-</span> <span class="fu">c</span>(p_tilde <span class="sc">-</span> z <span class="sc">*</span> se_score, p_tilde <span class="sc">+</span> z <span class="sc">*</span> se_score)</span>
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  score_covers[i] <span class="ot">&lt;-</span> p_true <span class="sc">&gt;=</span> ci_score[<span class="dv">1</span>] <span class="sc">&amp;&amp;</span> p_true <span class="sc">&lt;=</span> ci_score[<span class="dv">2</span>]</span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>}</span>
@@ -193,7 +193,7 @@ window.Quarto = {
 </div>
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Score coverage:"</span>, <span class="fu">round</span>(score_cov, <span class="dv">3</span>), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Score coverage: 0.992 </code></pre>
+<pre><code>Score coverage: 0.964 </code></pre>
 </div>
 </div>
 <hr>
