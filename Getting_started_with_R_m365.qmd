@@ -131,7 +131,7 @@ If you get the answer 4, R and RStudio are both working.
 
 # 4. Installing the resampledata3 Package {#sec-package}
 
-A **package** is an add-on that gives R extra functions or data. The `resampledata3` package supplies data sets for some of our homework problems and class examples. It was created to accompany a different book, *Mathematical Statistics with Resampling and R* by Chihara and Hesterberg, which you do not need for this course. The steps are the same on Windows and Mac.
+A **package** is an add-on that gives R extra functions or data. The `resampledata3` package supplies data sets for some of our homework problems and class examples. The steps are the same on Windows and Mac.
 
 1.  Make sure you are connected to the internet, and open **RStudio**.
 
@@ -166,7 +166,7 @@ You only need to run `install.packages("resampledata3")` **once** on your comput
 # 5. If Something Goes Wrong
 
 | What you see | What to try |
-|:---|:---|
+|:-----------------------------------|:-----------------------------------|
 | `there is no package called 'resampledata3'` | The package is not installed yet. Repeat step 2 of [Section 4](#sec-package). |
 | `package 'resampledata3' is not available for this version of R` | Check the spelling. If it is correct, your R may be older than 4.2.0, so install the current version by following [Section 3.1](#sec-install-r). |
 | `object 'FlightDelays' not found` | Run `library(resampledata3)` first. |
