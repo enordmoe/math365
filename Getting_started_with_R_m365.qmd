@@ -166,7 +166,7 @@ You only need to run `install.packages("resampledata3")` **once** on your comput
 # 5. If Something Goes Wrong
 
 | What you see | What to try |
-|:-----------------------------------|:-----------------------------------|
+|:---|:---|
 | `there is no package called 'resampledata3'` | The package is not installed yet. Repeat step 2 of [Section 4](#sec-package). |
 | `package 'resampledata3' is not available for this version of R` | Check the spelling. If it is correct, your R may be older than 4.2.0, so install the current version by following [Section 3.1](#sec-install-r). |
 | `object 'FlightDelays' not found` | Run `library(resampledata3)` first. |
