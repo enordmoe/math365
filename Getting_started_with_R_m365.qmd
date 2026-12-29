@@ -38,7 +38,7 @@ knitr::include_graphics("figures/engine-dashboard.png")
 
 Source: <http://moderndive.com>
 
-The remainder of this tutorial will lead you through the steps to install R, the RStudio IDE, and `resampledata3`, the R package that contains the data sets for our textbook. These steps apply if you have either a Mac or Windows PC. If you have a Chromebook or Linux computer, please contact me for help getting setup with R.
+The remainder of this tutorial will lead you through the steps to install R, the RStudio IDE, and `resampledata3`, an R package with data sets we will use in some homework problems and class examples. These steps apply if you have either a Mac or Windows PC. If you have a Chromebook or Linux computer, please contact me for help getting setup with R.
 
 # 2. Already Have R from MATH 362?
 
@@ -131,7 +131,7 @@ If you get the answer 4, R and RStudio are both working.
 
 # 4. Installing the resampledata3 Package {#sec-package}
 
-A **package** is an add-on that gives R extra functions or data. The `resampledata3` package contains the data sets for the third edition of our textbook, *Mathematical Statistics with Resampling and R*. The steps are the same on Windows and Mac.
+A **package** is an add-on that gives R extra functions or data. The `resampledata3` package supplies data sets for some of our homework problems and class examples. It was created to accompany a different book, *Mathematical Statistics with Resampling and R* by Chihara and Hesterberg, which you do not need for this course. The steps are the same on Windows and Mac.
 
 1.  Make sure you are connected to the internet, and open **RStudio**.
 
