@@ -1,0 +1,179 @@
+---
+title: "Getting Started with R"
+format: 
+    html: 
+      toc: true
+      html-math-method: katex
+      number-depth: 3
+      theme: flatly
+      self-contained: true
+execute:
+  warning: false
+editor: visual
+---
+
+```{r}
+#| label: setup
+#| include: false
+#| warning: false
+knitr::opts_chunk$set(echo = TRUE)
+options(digits=6)
+library(mosaic)
+library(Lock5Data)
+```
+
+# 1. Welcome
+
+This tutorial takes you through the steps to get R and RStudio up and running on your Windows PC or Mac.
+
+![R logo](figures/R_logo.svg.png){alt="R logo" width="75"} is the statistical programming language.
+
+![RStudio logo](figures/stickers/RStudio.png){alt="RStudio logo" width="10%"} is the IDE (Integrated Development Environment).
+
+The figure below provides a visual representation of the relationship between R and RStudio. R is the engine that drives our calculations while RStudio is the interactive environment we use to interact with R.
+
+```{r fig.align="center", echo=FALSE}
+knitr::include_graphics("figures/engine-dashboard.png")
+```
+
+Source: <http://moderndive.com>
+
+The remainder of this tutorial will lead you through the steps to install R, the RStudio IDE, and `resampledata3`, the R package that contains the data sets for our textbook. These steps apply if you have either a Mac or Windows PC. If you have a Chromebook or Linux computer, please contact me for help getting setup with R.
+
+# 2. Already Have R from MATH 362?
+
+I assume most of you installed R and RStudio for MATH 362 (Probability). If so, you may only need to add the `resampledata3` package. To check:
+
+1.  Open **RStudio** (not R).
+
+2.  Find the **Console** pane, type the line below after the `>` prompt, and press Enter (Return on a Mac).
+
+    ```{r}
+    #| eval: false
+    R.version.string
+    ```
+
+3.  Compare the version number you see with this list:
+
+    - **4.2.0 or higher:** You are all set. Skip to [Section 4](#sec-package).
+    - **Lower than 4.2.0:** Install the current version of R by following [Section 3.1](#sec-install-r), then continue to Section 4. The `resampledata3` package needs R 4.2.0 or higher.
+
+If RStudio is missing or will not open, work through all of Section 3.
+
+::: callout-note
+You do not need to uninstall an old version of R before installing a new one. After you install a new version, you may need to reinstall packages you used before, such as any from MATH 362.
+:::
+
+# 3. Installing R and RStudio {#sec-install}
+
+Install R first and RStudio second. Both are free. Choose the tab for your computer in each step.
+
+## 3.1 Install R {#sec-install-r}
+
+::: {.panel-tabset group="os"}
+## Windows
+
+1.  Go to <https://cran.r-project.org> and click **Download R for Windows**.
+2.  Click **base**.
+3.  Click the large link at the top of the page, **Download R-4.x.x for Windows**. (The x's stand for the current version number. In December 2026 it was 4.6.2.)
+4.  When the download finishes, open the `.exe` file from your Downloads folder. If Windows asks whether to allow the app to make changes, click **Yes**.
+5.  Click **Next** on each screen to accept the default settings, then click **Finish**.
+
+## Mac
+
+1.  Find out which chip your Mac has. Open the Apple menu in the upper left corner of the screen and choose **About This Mac**.
+    - If you see **Chip: Apple M1** (or M2, M3, and so on), you have an **Apple silicon** Mac.
+    - If you see **Processor** with the word **Intel**, you have an **Intel** Mac.
+    - Note the macOS version while you are there.
+2.  Go to <https://cran.r-project.org> and click **Download R for macOS**.
+3.  Click the `.pkg` file that matches your chip. (The x's stand for the current version number. In December 2026 it was 4.6.2.)
+    - Apple silicon: the file ending in **arm64.pkg**, such as `R-4.x.x-arm64.pkg`. It needs macOS 14 (Sonoma) or higher.
+    - Intel: the file ending in **x86_64.pkg**, such as `R-4.x.x-x86_64.pkg`. It needs macOS 11 (Big Sur) or higher.
+4.  When the download finishes, open the `.pkg` file from your Downloads folder.
+5.  Click **Continue** on each screen to accept the default settings, agree to the license, and click **Install**. Enter your Mac password if asked.
+:::
+
+## 3.2 Install RStudio {#sec-install-rstudio}
+
+::: {.panel-tabset group="os"}
+## Windows
+
+1.  Go to <https://docs.posit.co/ide/user/download.html>.
+2.  Under **RStudio Desktop**, find **Windows 11** and click the **.exe** link. (You do not need RStudio Server or any of the commercial downloads.)
+3.  Open the downloaded file from your Downloads folder. If Windows asks whether to allow the app to make changes, click **Yes**.
+4.  Click **Next** on each screen to accept the default settings, then click **Install** and **Finish**.
+5.  Open **RStudio** from the Start menu. If it asks which version of R to use, keep the default choice and click **OK**.
+
+The current version of RStudio is built for Windows 11. If you have Windows 10, please contact me for help finding a version that will work.
+
+## Mac
+
+1.  Go to <https://docs.posit.co/ide/user/download.html>.
+2.  Under **RStudio Desktop**, find **macOS** and click the **.dmg** link. The same file works for Apple silicon and Intel Macs. (You do not need RStudio Server or any of the commercial downloads.)
+3.  Open the downloaded file from your Downloads folder. A small window will appear.
+4.  In that window, drag the **RStudio** icon onto the **Applications** folder.
+5.  Open **RStudio** from your Applications folder, not from the small window. If your Mac says the app was downloaded from the internet, click **Open**.
+
+The current version of RStudio needs macOS 15 (Sequoia) or higher. If your Mac has an older version, try updating it under **System Settings \> General \> Software Update**. If it cannot be updated, please contact me for help finding a version that will work.
+:::
+
+## 3.3 Check that R and RStudio are working together
+
+From now on, always open **RStudio**. It starts R for you, just as the dashboard of a car puts you in touch with the engine.
+
+In the **Console** pane you should see a message that begins with the R version number. Type the line below after the `>` prompt and press Enter (Return on a Mac).
+
+```{r}
+2 + 2
+```
+
+If you get the answer 4, R and RStudio are both working.
+
+# 4. Installing the resampledata3 Package {#sec-package}
+
+A **package** is an add-on that gives R extra functions or data. The `resampledata3` package contains the data sets for the third edition of our textbook, *Mathematical Statistics with Resampling and R*. The steps are the same on Windows and Mac.
+
+1.  Make sure you are connected to the internet, and open **RStudio**.
+
+2.  In the **Console**, type this line exactly as shown, including the quotation marks and the **3** at the end of the name, and press Enter.
+
+    ```{r}
+    #| eval: false
+    install.packages("resampledata3")
+    ```
+
+    If R asks whether you would like to use a personal library, answer **Yes**. If it asks you to choose a CRAN mirror, pick the first one on the list.
+
+3.  Wait for the `>` prompt to come back. Red text is normal during installation and does not necessarily mean that something went wrong.
+
+4.  Check the installation by loading the package and asking for the size of one of its data sets.
+
+    ```{r}
+    library(resampledata3)
+    dim(FlightDelays)
+    ```
+
+    If you see the same two numbers (the numbers of rows and columns in the data set), the package is ready to use.
+
+If you prefer menus to typing, you can replace step 2 with these steps: click the **Packages** tab in the lower right pane, click **Install**, type `resampledata3`, and click the **Install** button.
+
+::: callout-important
+## Install once, load every time
+
+You only need to run `install.packages("resampledata3")` **once** on your computer. You need to run `library(resampledata3)` **each time** you start a new R session or write a new document that uses the data. The `library(resampledata3)` step will be part of the Quarto document templates provided for homework sets.
+:::
+
+# 5. If Something Goes Wrong
+
+| What you see | What to try |
+|:-----------------------------------|:-----------------------------------|
+| `there is no package called 'resampledata3'` | The package is not installed yet. Repeat step 2 of [Section 4](#sec-package). |
+| `package 'resampledata3' is not available for this version of R` | Check the spelling. If it is correct, your R may be older than 4.2.0, so install the current version by following [Section 3.1](#sec-install-r). |
+| `object 'FlightDelays' not found` | Run `library(resampledata3)` first. |
+| `could not find function "install.package"` | The function name ends in **s**: `install.packages`. |
+| The Console shows `+` instead of `>` | R is waiting for the rest of a command, often a missing quotation mark or parenthesis. Press **Esc** and type the line again. |
+| RStudio says it cannot find R | Install R by following [Section 3.1](#sec-install-r), then close and reopen RStudio. |
+
+# 6. Next Steps
+
+Now that you have completed these installations, you are ready to go. If you have run into problems or have questions, please contact me by Teams or email.
