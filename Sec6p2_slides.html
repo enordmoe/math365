@@ -6,8 +6,8 @@
 <script src="Sec6p2_slides_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="Sec6p2_slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="Sec6p2_slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="Sec6p2_slides_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.25">
+<link href="Sec6p2_slides_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="MATH 365">
   <title>Section 6.2: Methods of Point Estimation</title>
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="Sec6p2_slides_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="Sec6p2_slides_files/libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -29,7 +32,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="Sec6p2_slides_files/libs/revealjs/dist/theme/quarto-1403a35a716101f0f742c54983e598c9.css">
+  <link rel="stylesheet" href="Sec6p2_slides_files/libs/revealjs/dist/theme/quarto-74e8d2681dc5c9fe4a3a8f65c6b5f37b.css">
   <link href="Sec6p2_slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="Sec6p2_slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="Sec6p2_slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -128,7 +131,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" data-background-color="#EA6820" class="quarto-title-block center">
+<section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Section 6.2: Methods of Point Estimation</h1>
   <p class="subtitle">Mathematical Statistics</p>
 
@@ -142,7 +145,7 @@ MATH 365
 
 </section>
 <section id="topics-for-today" class="slide level2">
-<h2><span class="emoji" data-emoji="dart">🎯</span> Topics for Today</h2>
+<h2>Topics for Today</h2>
 <ul>
 <li>Define and apply the <strong>Method of Moments</strong></li>
 <li>Understand and compute <strong>Maximum Likelihood Estimators (MLEs)</strong></li>
@@ -151,7 +154,7 @@ MATH 365
 </ul>
 </section>
 <section id="motivation-estimating-parameters" class="slide level2">
-<h2><span class="emoji" data-emoji="round_pushpin">📍</span> Motivation: Estimating Parameters</h2>
+<h2>Motivation: Estimating Parameters</h2>
 <blockquote>
 <p>A central task in statistics: Use data to estimate unknown parameters of a distribution.</p>
 </blockquote>
@@ -169,8 +172,8 @@ MATH 365
 </div>
 </section>
 <section id="method-of-moments-mom" class="slide level2 smaller">
-<h2><span class="emoji" data-emoji="test_tube">🧪</span> Method of Moments (MoM)</h2>
-<h3 id="definition"><span class="emoji" data-emoji="book">📖</span> Definition</h3>
+<h2>Method of Moments (MoM)</h2>
+<h3 id="definition">Definition</h3>
 <p>Let <span class="math inline">\(X_1,\dots,X_n \sim f(x;\theta_1,\dots,\theta_m)\)</span><br>
 The <em>k</em>-th sample moment is:</p>
 <p><span class="math display">\[
@@ -180,10 +183,10 @@ M_k = \frac{1}{n} \sum_{i=1}^n X_i^k
 <p><span class="math display">\[
 M_k = E(X^k),\quad\text{for } k = 1,\dots,m
 \]</span></p>
-<p><span class="emoji" data-emoji="arrow_right">➡️</span> Solve the resulting system for <span class="math inline">\(\theta_1,\dots,\theta_m\)</span></p>
+<p>→ Solve the resulting system for <span class="math inline">\(\theta_1,\dots,\theta_m\)</span></p>
 </section>
 <section id="example-mom-for-exponentiallambda" class="slide level2">
-<h2><span class="emoji" data-emoji="bulb">💡</span> Example: MoM for Exponential(<span class="math inline">\(\lambda\)</span>)</h2>
+<h2>Example: MoM for Exponential(<span class="math inline">\(\lambda\)</span>)</h2>
 <p>We have <span class="math inline">\(X_1,\dots,X_n \sim \text{Exponential}(\lambda)\)</span>, and we know:</p>
 <ul>
 <li>Population mean: <span class="math inline">\(E(X) = \frac{1}{\lambda}\)</span></li>
@@ -195,7 +198,7 @@ M_k = E(X^k),\quad\text{for } k = 1,\dots,m
 </div>
 </section>
 <section id="example-mom-for-uniform0theta" class="slide level2">
-<h2><span class="emoji" data-emoji="abacus">🧮</span> Example: MoM for Uniform(0,<span class="math inline">\(\theta\)</span>)</h2>
+<h2>Example: MoM for Uniform(0,<span class="math inline">\(\theta\)</span>)</h2>
 <ul>
 <li>Population mean: <span class="math inline">\(E(X) = \frac{\theta}{2}\)</span></li>
 </ul>
@@ -209,14 +212,14 @@ M_k = E(X^k),\quad\text{for } k = 1,\dots,m
 <p><strong>Tip</strong></p>
 </div>
 <div class="callout-content">
-<p><span class="emoji" data-emoji="white_check_mark">✅</span> Simple, but doesn’t always respect sample bounds.</p>
+<p>Simple, but doesn’t always respect sample bounds.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="maximum-likelihood-estimation-mle" class="slide level2">
-<h2><span class="emoji" data-emoji="chart_with_upwards_trend">📈</span> Maximum Likelihood Estimation (MLE)</h2>
-<h3 id="definition-1"><span class="emoji" data-emoji="book">📖</span> Definition</h3>
+<h2>Maximum Likelihood Estimation (MLE)</h2>
+<h3 id="definition-1">Definition</h3>
 <p>Given observed data <span class="math inline">\(x_1,\dots,x_n\)</span>, define the <strong>likelihood</strong> function:</p>
 <p><span class="math display">\[
 L(\theta_1,\dots,\theta_m) = f(x_1,\dots,x_n;\theta_1,\dots,\theta_m)
@@ -225,7 +228,7 @@ L(\theta_1,\dots,\theta_m) = f(x_1,\dots,x_n;\theta_1,\dots,\theta_m)
 </section>
 <section id="section" class="slide level2 smaller">
 <h2></h2>
-<h3 id="lets-visualize-likelihood-with-bernoulli">✏️ Let’s Visualize: Likelihood with Bernoulli</h3>
+<h3 id="lets-visualize-likelihood-with-bernoulli">Let’s Visualize: Likelihood with Bernoulli</h3>
 <ul>
 <li><p>Suppose <span class="math inline">\(X_1, \ldots, X_n \stackrel{iid}{\sim} \text{Bernoulli}(p)\)</span> with observed data <span class="math inline">\(x_1, \ldots, x_n\)</span> equal to 0 or 1.</p></li>
 <li><p>The <strong>likelihood function</strong> treats the data as fixed and <span class="math inline">\(p\)</span> as varying:</p></li>
@@ -247,7 +250,7 @@ L(p) = p^{\sum x_i}(1-p)^{n-\sum x_i}
 </div>
 </section>
 <section id="mle-a-four-step-template" class="slide level2 smaller">
-<h2><span class="emoji" data-emoji="clipboard">📋</span> MLE: A Four-Step Template</h2>
+<h2>MLE: A Four-Step Template</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 15%">
@@ -296,7 +299,7 @@ L(p) = p^{\sum x_i}(1-p)^{n-\sum x_i}
 </div>
 </section>
 <section id="try-it-mle-for-bernoulli" class="slide level2 smaller">
-<h2><span class="emoji" data-emoji="speech_balloon">💬</span> Try It! MLE for Bernoulli</h2>
+<h2>Try It! MLE for Bernoulli</h2>
 <p>Let <span class="math inline">\(X_1,\dots,X_n \sim \text{Bernoulli}(p)\)</span></p>
 <div class="fragment">
 <ul>
@@ -318,11 +321,11 @@ L(p) = p^{\sum X_i} (1 - p)^{n - \sum X_i}
 <blockquote>
 <p>Differentiate and solve for <span class="math inline">\(p\)</span> that maximizes <span class="math inline">\(\ell(p)\)</span>.</p>
 </blockquote>
-<p><span class="emoji" data-emoji="arrow_right">➡️</span> <span class="math inline">\(\hat{p} = \bar{X}\)</span></p>
+<p>→ <span class="math inline">\(\hat{p} = \bar{X}\)</span></p>
 </div>
 </section>
 <section id="why-use-log-likelihood" class="slide level2">
-<h2><span class="emoji" data-emoji="abacus">🧮</span> Why Use Log-Likelihood?</h2>
+<h2>Why Use Log-Likelihood?</h2>
 <blockquote>
 <p>Logarithms turn products into sums!</p>
 </blockquote>
@@ -331,13 +334,13 @@ L(p) = p^{\sum X_i} (1 - p)^{n - \sum X_i}
 \ell(\theta) = \ln L(\theta)
 \]</span></p>
 <div class="fragment">
-<p><span class="emoji" data-emoji="white_check_mark">✅</span> Same location of maximum<br>
-<span class="emoji" data-emoji="white_check_mark">✅</span> Easier to differentiate&nbsp;<br>
-<span class="emoji" data-emoji="white_check_mark">✅</span> Easier algebra and numeric stability</p>
+<p>Same location of maximum<br>
+Easier to differentiate&nbsp;<br>
+Easier algebra and numeric stability</p>
 </div>
 </section>
 <section id="mle-for-normalmu-theta-setup" class="slide level2 smaller">
-<h2><span class="emoji" data-emoji="abacus">🧮</span> MLE for Normal(<span class="math inline">\(\mu\)</span>, <span class="math inline">\(\theta\)</span>) — Setup</h2>
+<h2>MLE for Normal(<span class="math inline">\(\mu\)</span>, <span class="math inline">\(\theta\)</span>) — Setup</h2>
 <p>Let <span class="math inline">\(X_1, \dots, X_n \sim \text{Normal}(\mu, \theta)\)</span>, where <span class="math inline">\(\mu\)</span> is the mean and <span class="math inline">\(\theta\)</span> is the variance.</p>
 <ul>
 <li><p>The density is: <span class="math display">\[
@@ -349,7 +352,7 @@ f(x; \mu, \theta) = \frac{1}{\sqrt{2\pi\theta}} \exp\left(-\frac{(x - \mu)^2}{2\
 </ul>
 </section>
 <section id="mle-for-normalmu-theta-log-likelihood" class="slide level2">
-<h2><span class="emoji" data-emoji="abacus">🧮</span> MLE for Normal(<span class="math inline">\(\mu\)</span>, <span class="math inline">\(\theta\)</span>) — Log-likelihood</h2>
+<h2>MLE for Normal(<span class="math inline">\(\mu\)</span>, <span class="math inline">\(\theta\)</span>) — Log-likelihood</h2>
 <p><span class="math display">\[
 \ell(\mu, \theta) = -\frac{n}{2} \ln(2\pi) - \frac{n}{2} \ln(\theta) - \frac{1}{2\theta} \sum_{i=1}^n (x_i - \mu)^2
 \]</span></p>
@@ -358,7 +361,7 @@ f(x; \mu, \theta) = \frac{1}{\sqrt{2\pi\theta}} \exp\left(-\frac{(x - \mu)^2}{2\
 </div>
 </section>
 <section id="mle-for-mu-first-derivative" class="slide level2">
-<h2><span class="emoji" data-emoji="abacus">🧮</span> MLE for <span class="math inline">\(\mu\)</span> (first derivative)</h2>
+<h2>MLE for <span class="math inline">\(\mu\)</span> (first derivative)</h2>
 <p>Differentiate <span class="math inline">\(\ell\)</span> w.r.t. <span class="math inline">\(\mu\)</span>: <span class="math display">\[
 \frac{\partial \ell}{\partial \mu} = \frac{1}{\theta} \sum_{i=1}^n (x_i - \mu)
 \]</span></p>
@@ -369,7 +372,7 @@ f(x; \mu, \theta) = \frac{1}{\sqrt{2\pi\theta}} \exp\left(-\frac{(x - \mu)^2}{2\
 </div>
 </section>
 <section id="mle-for-theta-first-derivative" class="slide level2">
-<h2><span class="emoji" data-emoji="abacus">🧮</span> MLE for <span class="math inline">\(\theta\)</span> (first derivative)</h2>
+<h2>MLE for <span class="math inline">\(\theta\)</span> (first derivative)</h2>
 <p>Differentiate <span class="math inline">\(\ell\)</span> w.r.t. <span class="math inline">\(\theta\)</span>: <span class="math display">\[
 \frac{\partial \ell}{\partial \theta} = -\frac{n}{2\theta} + \frac{1}{2\theta^2} \sum_{i=1}^n (x_i - \mu)^2
 \]</span></p>
@@ -380,7 +383,7 @@ f(x; \mu, \theta) = \frac{1}{\sqrt{2\pi\theta}} \exp\left(-\frac{(x - \mu)^2}{2\
 </div>
 </section>
 <section id="mles-for-normalmu-sigma2" class="slide level2 smaller">
-<h2><span class="emoji" data-emoji="white_check_mark">✅</span> MLEs for Normal(<span class="math inline">\(\mu\)</span>, <span class="math inline">\(\sigma^2\)</span> )</h2>
+<h2>MLEs for Normal(<span class="math inline">\(\mu\)</span>, <span class="math inline">\(\sigma^2\)</span> )</h2>
 <ul>
 <li><p>MLE for mean: <span class="math display">\[
 \hat{\mu} = \bar{X}
@@ -404,7 +407,7 @@ f(x; \mu, \theta) = \frac{1}{\sqrt{2\pi\theta}} \exp\left(-\frac{(x - \mu)^2}{2\
 </div>
 </section>
 <section id="try-it-mle-for-uniform0theta" class="slide level2 smaller">
-<h2><span class="emoji" data-emoji="speech_balloon">💬</span> Try It! MLE for Uniform[0,<span class="math inline">\(\theta\)</span>]</h2>
+<h2>Try It! MLE for Uniform[0,<span class="math inline">\(\theta\)</span>]</h2>
 <p>Let <span class="math inline">\(X_1,\dots,X_n \sim \text{Uniform}[0,\theta]\)</span></p>
 <div class="fragment">
 <ul>
@@ -424,7 +427,7 @@ L(\theta) = \begin{cases} \theta^{-n} &amp; \text{if } \theta \ge \max x_i \\ 0 
 </div>
 <div class="fragment">
 <blockquote>
-<p><span class="emoji" data-emoji="warning">⚠️</span> Not equal to MoM!Respects bounds.</p>
+<p>Not equal to MoM!Respects bounds.</p>
 </blockquote>
 </div>
 <aside class="notes">
@@ -442,13 +445,13 @@ L(\theta) = \begin{cases} \theta^{-n} &amp; \text{if } \theta \ge \max x_i \\ 0 
       }</style></aside>
 </section>
 <section id="properties-of-mles" class="slide level2">
-<h2><span class="emoji" data-emoji="blue_book">📘</span> Properties of MLEs</h2>
+<h2>Properties of MLEs</h2>
 <h3 id="the-invariance-principle">The Invariance Principle</h3>
 <blockquote>
 <p>If <span class="math inline">\(\hat{\theta}\)</span> is the MLE of <span class="math inline">\(\theta\)</span>,<br>
 then <span class="math inline">\(h(\hat{\theta})\)</span> is the MLE of <span class="math inline">\(h(\theta)\)</span></p>
 </blockquote>
-<p><span class="emoji" data-emoji="brain">🧠</span> Examples:<br>
+<p>Examples:<br>
 </p>
 <ul>
 <li>If <span class="math inline">\(\hat{\lambda}\)</span> is the MLE for exponential rate, then <span class="math inline">\(\hat{\mu} = 1 / \hat{\lambda}\)</span> is MLE for mean</li>
@@ -456,8 +459,8 @@ then <span class="math inline">\(h(\hat{\theta})\)</span> is the MLE of <span cl
 </ul>
 </section>
 <section id="large-sample-behavior-of-mles" class="slide level2 smaller">
-<h2><span class="emoji" data-emoji="mag">🔍</span> Large Sample Behavior of MLEs</h2>
-<h3 id="proposition"><span class="emoji" data-emoji="book">📖</span> Proposition</h3>
+<h2>Large Sample Behavior of MLEs</h2>
+<h3 id="proposition">Proposition</h3>
 <p>Under general conditions, as <span class="math inline">\(n \to \infty\)</span>, the MLE:</p>
 <ul>
 <li>Is <strong>consistent</strong>:<br>
@@ -472,7 +475,7 @@ E(\hat\theta)\approx \theta
 </ul>
 </section>
 <section id="caution" class="slide level2">
-<h2><span class="emoji" data-emoji="warning">⚠️</span> Caution</h2>
+<h2>Caution</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -493,7 +496,7 @@ E(\hat\theta)\approx \theta
 </div>
 </section>
 <section id="quick-check-in" class="slide level2">
-<h2><span class="emoji" data-emoji="question">❓</span> Quick Check-in</h2>
+<h2>Quick Check-in</h2>
 <p>Which of the following are <strong>true</strong> about MLEs?</p>
 <ol type="1">
 <li class="fragment"><p>The MLE always equals the sample mean</p></li>
@@ -504,7 +507,7 @@ E(\hat\theta)\approx \theta
 </section>
 <section class="slide level2">
 
-<h3 class="smaller" id="summary-what-did-we-learn-about-estimation"><span class="emoji" data-emoji="white_check_mark">✅</span> Summary: What Did We Learn About Estimation?</h3>
+<h3 class="smaller" id="summary-what-did-we-learn-about-estimation">Summary: What Did We Learn About Estimation?</h3>
 <ul>
 <li><p><strong>MoM</strong> gives us a simple, intuitive way to estimate parameters by aligning the sample with theoretical moments—but it doesn’t always yield optimal estimates.</p></li>
 <li><p><strong>MLE</strong> takes a probabilistic approach: it finds the parameter values that make the observed data most “plausible.” This method uses the full shape of the distribution and becomes more powerful with larger samples.</p></li>
@@ -515,7 +518,7 @@ E(\hat\theta)\approx \theta
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-
+<p>MATH 365 · Mathematical Statistics</p>
 </div>
 </div></div>
 

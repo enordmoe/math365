@@ -6,8 +6,8 @@
 <script src="Sec1p34_slides_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="Sec1p34_slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="Sec1p34_slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="Sec1p34_slides_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.25">
+<link href="Sec1p34_slides_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="MATH 365">
   <title>Sections 1.3 and 1.4: Measures of Location and Variability</title>
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="Sec1p34_slides_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="Sec1p34_slides_files/libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -95,7 +98,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="Sec1p34_slides_files/libs/revealjs/dist/theme/quarto-1403a35a716101f0f742c54983e598c9.css">
+  <link rel="stylesheet" href="Sec1p34_slides_files/libs/revealjs/dist/theme/quarto-74e8d2681dc5c9fe4a3a8f65c6b5f37b.css">
   <link href="Sec1p34_slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="Sec1p34_slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="Sec1p34_slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -194,7 +197,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" data-background-color="#EA6820" class="quarto-title-block center">
+<section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Sections 1.3 and 1.4: Measures of Location and Variability</h1>
   <p class="subtitle">Mathematical Statistics</p>
 
@@ -373,7 +376,7 @@ S(c) = \sum_{i=1}^3 (x_i - c)^2 \quad \text{for } x_1 = 4,\ x_2 = 7,\ x_3 = 10
       }</style></aside>
 </section>
 <section>
-<section id="measures-of-center" class="title-slide slide level1 center" data-background-color="#FAD9C7">
+<section id="measures-of-center" class="title-slide slide level1 center">
 <h1>Measures of Center</h1>
 
 </section>
@@ -474,7 +477,7 @@ S(c) = \sum_{i=1}^3 (x_i - c)^2 \quad \text{for } x_1 = 4,\ x_2 = 7,\ x_3 = 10
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href=""></a><span class="fu">mean</span>(cereal_data<span class="sc">$</span>Sodium, <span class="at">trim =</span> <span class="fl">0.10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section></section>
 <section>
-<section id="measures-of-spread" class="title-slide slide level1 center" data-background-color="#FAD9C7">
+<section id="measures-of-spread" class="title-slide slide level1 center">
 <h1>Measures of Spread</h1>
 
 </section>
@@ -675,7 +678,7 @@ s = \sqrt{\frac{1}{n - 1} \sum_{i=1}^n (x_i - \bar{x})^2}
 </div>
 </section></section>
 <section>
-<section id="more-options-for-subgroup-analysis" class="title-slide slide level1 center" data-background-color="#FAD9C7">
+<section id="more-options-for-subgroup-analysis" class="title-slide slide level1 center">
 <h1>More Options for Subgroup Analysis</h1>
 
 </section>
@@ -725,9 +728,9 @@ s = \sqrt{\frac{1}{n - 1} \sum_{i=1}^n (x_i - \bar{x})^2}
 </div>
 <div class="fragment">
 <ul>
-<li><span class="emoji" data-emoji="white_check_mark">✅</span> <code>tapply()</code> → compact results, one stat at a time, useful in scripting</li>
-<li><span class="emoji" data-emoji="white_check_mark">✅</span> <code>by()</code> → readable summaries for each group</li>
-<li><span class="emoji" data-emoji="white_check_mark">✅</span> <code>aggregate()</code> → clean tabular format, good for displaying multiple summaries together</li>
+<li><code>tapply()</code> → compact results, one stat at a time, useful in scripting</li>
+<li><code>by()</code> → readable summaries for each group</li>
+<li><code>aggregate()</code> → clean tabular format, good for displaying multiple summaries together</li>
 </ul>
 </div>
 </section>
@@ -796,7 +799,7 @@ s = \sqrt{\frac{1}{n - 1} \sum_{i=1}^n (x_i - \bar{x})^2}
 </div>
 </section></section>
 <section>
-<section id="practice-exercises" class="title-slide slide level1 center" data-background-color="#E3F2FD">
+<section id="practice-exercises" class="title-slide slide level1 center">
 <h1>Practice Exercises</h1>
 <p>Analyze the built-in <strong>iris</strong> data set.</p>
 <ul>
@@ -805,7 +808,7 @@ s = \sqrt{\frac{1}{n - 1} \sum_{i=1}^n (x_i - \bar{x})^2}
 <li><p>Explore the relationship between petal width and species.</p></li>
 </ul>
 </section>
-<section id="summary-measures-of-location-and-spread" class="slide level2 smaller" data-background-color="#E8F5E9">
+<section id="summary-measures-of-location-and-spread" class="slide level2 smaller">
 <h2>Summary: Measures of Location and Spread</h2>
 <ul>
 <li>The <strong>mean</strong> minimizes squared deviations but is <strong>sensitive to outliers</strong></li>
@@ -826,7 +829,7 @@ s = \sqrt{\frac{1}{n - 1} \sum_{i=1}^n (x_i - \bar{x})^2}
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-
+<p>MATH 365 · Mathematical Statistics</p>
 </div>
 </div></div>
 

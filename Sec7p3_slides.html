@@ -6,8 +6,8 @@
 <script src="Sec7p3_slides_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="Sec7p3_slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="Sec7p3_slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="Sec7p3_slides_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.25">
+<link href="Sec7p3_slides_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="MATH 365">
   <title>7.3. Intervals Based on a Normal Population Distribution</title>
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="Sec7p3_slides_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="Sec7p3_slides_files/libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -95,7 +98,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="Sec7p3_slides_files/libs/revealjs/dist/theme/quarto-1403a35a716101f0f742c54983e598c9.css">
+  <link rel="stylesheet" href="Sec7p3_slides_files/libs/revealjs/dist/theme/quarto-74e8d2681dc5c9fe4a3a8f65c6b5f37b.css">
   <link href="Sec7p3_slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="Sec7p3_slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="Sec7p3_slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -194,7 +197,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" data-background-color="#EA6820" class="quarto-title-block center">
+<section id="title-slide" class="quarto-title-block center">
   <h1 class="title">7.3. Intervals Based on a Normal Population Distribution</h1>
   <p class="subtitle">Mathematical Statistics</p>
 
@@ -208,14 +211,14 @@ MATH 365
 
 </section>
 <section id="topics-for-today" class="slide level2 center">
-<h2>Topics for Today <span class="emoji" data-emoji="dart">🎯</span></h2>
+<h2>Topics for Today</h2>
 <ul>
 <li>Review: Large Sample Confidence Intervals</li>
 <li>The <span class="math inline">\(t\)</span> Distribution: Why and When</li>
 <li>Confidence Interval for <span class="math inline">\(\mu\)</span> with Small Samples</li>
 <li>Prediction Intervals</li>
 <li>Tolerance Intervals (brief intro)</li>
-<li>Applications: Reaction times, Fuel efficiency <span class="emoji" data-emoji="car">🚗</span>, and more!</li>
+<li>Applications: Reaction times, Fuel efficiency , and more!</li>
 </ul>
 </section>
 <section id="review-large-sample-intervals-section-7.2" class="slide level2 smaller center">
@@ -226,7 +229,7 @@ MATH 365
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Quick Discussion <span class="emoji" data-emoji="speech_balloon">💬</span></strong></p>
+<p><strong>Quick Discussion</strong></p>
 </div>
 <div class="callout-content">
 <ul>
@@ -243,7 +246,7 @@ MATH 365
 </section>
 <section>
 <section id="the-t-distribution" class="title-slide slide level1 center">
-<h1>The <span class="math inline">\(t\)</span> Distribution <span class="emoji" data-emoji="chart_with_upwards_trend">📈</span></h1>
+<h1>The <span class="math inline">\(t\)</span> Distribution</h1>
 
 </section>
 <section id="assumptions" class="slide level2 center">
@@ -255,7 +258,7 @@ MATH 365
 </ul>
 </section>
 <section id="theorem" class="slide level2 center">
-<h2>Theorem <span class="emoji" data-emoji="brain">🧠</span></h2>
+<h2>Theorem</h2>
 <p>The statistic</p>
 <p><span class="math display">\[
 T = \frac{\bar{X} - \mu}{S/\sqrt{n}}
@@ -270,7 +273,7 @@ T = \frac{\bar{X} - \mu}{S/\sqrt{n}}
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>How the <span class="math inline">\(t\)</span>-Statistic is Built <span class="emoji" data-emoji="mag">🔍</span></strong></p>
+<p><strong>How the <span class="math inline">\(t\)</span>-Statistic is Built</strong></p>
 </div>
 <div class="callout-content">
 <p>The <span class="math inline">\(t\)</span>-statistic is constructed as a <strong>ratio</strong> of two key random variables:</p>
@@ -314,7 +317,7 @@ T \sim \frac{Z}{\sqrt{W/(n-1)}}
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Reflection <span class="emoji" data-emoji="mag_right">🔎</span></strong></p>
+<p><strong>Reflection</strong></p>
 </div>
 <div class="callout-content">
 <p>Why does using <span class="math inline">\(S\)</span> (instead of <span class="math inline">\(\sigma\)</span>) introduce extra variability?</p>
@@ -325,7 +328,7 @@ T \sim \frac{Z}{\sqrt{W/(n-1)}}
 </section>
 <section class="slide level2 center">
 
-<h3 class="smaller" id="getting-familiar-with-the-t-distribution">Getting Familiar with the <span class="math inline">\(t\)</span>-Distribution <span class="emoji" data-emoji="dart">🎯</span></h3>
+<h3 class="smaller" id="getting-familiar-with-the-t-distribution">Getting Familiar with the <span class="math inline">\(t\)</span>-Distribution</h3>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -340,7 +343,7 @@ T \sim \frac{Z}{\sqrt{W/(n-1)}}
 <li>Find <span class="math inline">\(P(-1.812 &lt; T &lt; 1.812)\)</span> for <span class="math inline">\(T \sim t(15)\)</span></li>
 <li>Find the 97.5th percentile of a <span class="math inline">\(t(5)\)</span> distribution (i.e., <span class="math inline">\(t_{0.025,5}\)</span>)</li>
 </ul>
-<p><span class="emoji" data-emoji="memo">📝</span> <em>Use R to find probabilities and quantiles.</em></p>
+<p><em>Use R to find probabilities and quantiles.</em></p>
 </div>
 </div>
 </div>
@@ -373,23 +376,23 @@ T \sim \frac{Z}{\sqrt{W/(n-1)}}
 </section>
 <section class="slide level2 center">
 
-<h3 class="smaller" id="example-student-reaction-times">Example: Student Reaction Times <span class="emoji" data-emoji="zap">⚡</span></h3>
+<h3 class="smaller" id="example-student-reaction-times">Example: Student Reaction Times</h3>
 <p>Reaction times (ms) from students in an 8:15 AM class.</p>
 <p>Sample Mean: _______</p>
 <p>Sample Standard Deviation: _______</p>
 <p><span class="math inline">\(n =\)</span> ______</p>
-<p><span class="emoji" data-emoji="memo">📝</span> <em>Construct a 95% confidence interval for the average reaction time.</em></p>
+<p><em>Construct a 95% confidence interval for the average reaction time.</em></p>
 </section>
 <section class="slide level2 center">
 
-<h3 class="smaller" id="example-fuel-efficiency-of-2012-prius">Example: Fuel Efficiency of 2012 Prius <span class="emoji" data-emoji="car">🚗</span></h3>
+<h3 class="smaller" id="example-fuel-efficiency-of-2012-prius">Example: Fuel Efficiency of 2012 Prius</h3>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Example: Estimating Prius Fuel Efficiency <span class="emoji" data-emoji="car">🚗</span></strong></p>
+<p><strong>Example: Estimating Prius Fuel Efficiency</strong></p>
 </div>
 <div class="callout-content">
 <p>Reported MPG from a random sample of 14 drivers:</p>
@@ -414,7 +417,7 @@ T \sim \frac{Z}{\sqrt{W/(n-1)}}
 \bar{x} \pm t_{\alpha/2, n-1} \cdot s \sqrt{1 + \frac{1}{n}}
 \]</span></p>
 <div class="fragment">
-<p><span class="emoji" data-emoji="memo">📝</span> <em>Use Prius data to construct a 95% prediction interval.</em></p>
+<p><em>Use Prius data to construct a 95% prediction interval.</em></p>
 </div>
 <aside class="notes">
 <p>Derive <span class="math inline">\(\operatorname{Var}(\bar X-X_f)\)</span> to see where SE formula comes from.</p>
@@ -438,7 +441,7 @@ T \sim \frac{Z}{\sqrt{W/(n-1)}}
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>How a Prediction Interval Differs from a Confidence Interval <span class="emoji" data-emoji="information_source">ℹ️</span></strong></p>
+<p><strong>How a Prediction Interval Differs from a Confidence Interval</strong></p>
 </div>
 <div class="callout-content">
 <ul>
@@ -451,14 +454,14 @@ T \sim \frac{Z}{\sqrt{W/(n-1)}}
 </div>
 </section>
 <section id="investigation-robustness-of-t" class="slide level2 smaller center">
-<h2>Investigation: Robustness of <span class="math inline">\(t\)</span> <span class="emoji" data-emoji="bar_chart">📊</span></h2>
+<h2>Investigation: Robustness of <span class="math inline">\(t\)</span></h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>R Experiment <span class="emoji" data-emoji="test_tube">🧪</span></strong></p>
+<p><strong>R Experiment</strong></p>
 </div>
 <div class="callout-content">
 <p>Investigate <span class="math inline">\(t\)</span>-interval robustness under non-normal distributions!</p>
@@ -483,23 +486,23 @@ T \sim \frac{Z}{\sqrt{W/(n-1)}}
 <span id="cb2-15"><a href=""></a><span class="fu">simulate_t_coverage</span>(<span class="dv">10</span>, <span class="cf">function</span>(n) <span class="fu">rexp</span>(n) <span class="sc">-</span> <span class="dv">1</span>)</span>
 <span id="cb2-16"><a href=""></a><span class="fu">simulate_t_coverage</span>(<span class="dv">30</span>, <span class="cf">function</span>(n) <span class="fu">rexp</span>(n) <span class="sc">-</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><span class="emoji" data-emoji="memo">📝</span> <em>Note coverage behavior</em> for various distributions as <span class="math inline">\(n\)</span> increases. Try other distributions and other levels of confidence.</p>
+<p><em>Note coverage behavior</em> for various distributions as <span class="math inline">\(n\)</span> increases. Try other distributions and other levels of confidence.</p>
 </section>
 <section id="tolerance-intervals" class="slide level2 center">
-<h2>Tolerance Intervals <span class="emoji" data-emoji="books">📚</span></h2>
+<h2>Tolerance Intervals</h2>
 <p>A <strong>tolerance interval</strong> aims to capture at least a specified percentage <span class="math inline">\(P\%\)</span> of the population with a specified level of confidence.</p>
 <p>For a normal population, a two-sided tolerance interval has the form:</p>
 <p><span class="math display">\[
 \bar{x} \pm (\text{tolerance critical value}) \times s
 \]</span></p>
-<p><span class="emoji" data-emoji="white_check_mark">✅</span> Captures individual values, not just the mean.<br>
-<span class="emoji" data-emoji="white_check_mark">✅</span> Critical value larger than <span class="math inline">\(z\)</span> or <span class="math inline">\(t\)</span> values for CIs.<br>
-<span class="emoji" data-emoji="white_check_mark">✅</span> Depends on both <span class="math inline">\(P\)</span> (population coverage) and confidence level.</p>
+<p>Captures individual values, not just the mean.<br>
+Critical value larger than <span class="math inline">\(z\)</span> or <span class="math inline">\(t\)</span> values for CIs.<br>
+Depends on both <span class="math inline">\(P\)</span> (population coverage) and confidence level.</p>
 </section>
 <section class="slide level2 center">
 
-<h3 class="smaller" id="example-tolerance-interval-for-reaction-times">Example: Tolerance Interval for Reaction Times <span class="emoji" data-emoji="zap">⚡</span></h3>
-<p><span class="emoji" data-emoji="memo">📝</span> <em>We want to use our reaction time data to obtain a 95% confidence tolerance interval that captures at least 95% of student reaction times in a class of 30.</em></p>
+<h3 class="smaller" id="example-tolerance-interval-for-reaction-times">Example: Tolerance Interval for Reaction Times</h3>
+<p><em>We want to use our reaction time data to obtain a 95% confidence tolerance interval that captures at least 95% of student reaction times in a class of 30.</em></p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">requireNamespace</span>(<span class="st">"tolerance"</span>, <span class="at">quietly =</span> <span class="cn">TRUE</span>)) <span class="fu">install.packages</span>(<span class="st">"tolerance"</span>)</span>
 <span id="cb3-2"><a href=""></a><span class="fu">library</span>(tolerance)</span>
@@ -507,14 +510,14 @@ T \sim \frac{Z}{\sqrt{W/(n-1)}}
 <span id="cb3-4"><a href=""></a><span class="co"># get the required multiplier</span></span>
 <span id="cb3-5"><a href=""></a><span class="fu">K.factor</span>(<span class="at">n =</span> <span class="dv">9</span>, <span class="at">alpha =</span> .<span class="dv">05</span>, <span class="at">P =</span> <span class="fl">0.95</span>, <span class="at">side =</span> <span class="dv">2</span>, <span class="at">method =</span> <span class="st">"WBE"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p><span class="emoji" data-emoji="white_check_mark">✅</span> <code>n</code> = sample size</p>
-<p><span class="emoji" data-emoji="white_check_mark">✅</span> <code>alpha</code> <span class="math inline">\(\Rightarrow 1 -\)</span><code>alpha</code> confidence level</p>
-<p><span class="emoji" data-emoji="white_check_mark">✅</span> <code>P = 0.95</code> desired proportion to cover</p>
-<p><span class="emoji" data-emoji="white_check_mark">✅</span> <code>side = 2</code> gives a two-sided interval</p>
-<p><span class="emoji" data-emoji="white_check_mark">✅</span> <code>method = "WBE"</code> computational method used by Devore</p>
+<p><code>n</code> = sample size</p>
+<p><code>alpha</code> <span class="math inline">\(\Rightarrow 1 -\)</span><code>alpha</code> confidence level</p>
+<p><code>P = 0.95</code> desired proportion to cover</p>
+<p><code>side = 2</code> gives a two-sided interval</p>
+<p><code>method = "WBE"</code> computational method used by Devore</p>
 </section>
 <section id="summary-points" class="slide level2 smaller center">
-<h2>Summary Points <span class="emoji" data-emoji="white_check_mark">✅</span></h2>
+<h2>Summary Points</h2>
 <ul>
 <li><span class="math inline">\(t\)</span> adjusts for <span class="math inline">\(\sigma\)</span> uncertainty.</li>
 <li>Use <span class="math inline">\(t\)</span> for small normal samples.</li>
@@ -525,14 +528,14 @@ T \sim \frac{Z}{\sqrt{W/(n-1)}}
 </ul>
 </section>
 <section id="closing-thought" class="slide level2 center">
-<h2>Closing Thought <span class="emoji" data-emoji="thought_balloon">💭</span></h2>
-<p><span class="emoji" data-emoji="memo">📝</span> When is normality a poor assumption?</p>
+<h2>Closing Thought</h2>
+<p>When is normality a poor assumption?</p>
 
 </section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-
+<p>MATH 365 · Mathematical Statistics</p>
 </div>
 </div></div>
 

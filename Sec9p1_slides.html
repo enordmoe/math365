@@ -6,8 +6,8 @@
 <script src="Sec9p1_slides_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="Sec9p1_slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="Sec9p1_slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="Sec9p1_slides_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.25">
+<link href="Sec9p1_slides_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="MATH 365">
   <title>9.1 z Tests and Confidence Intervals for a Difference Between Two Population Means</title>
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="Sec9p1_slides_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="Sec9p1_slides_files/libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -95,7 +98,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="Sec9p1_slides_files/libs/revealjs/dist/theme/quarto-1403a35a716101f0f742c54983e598c9.css">
+  <link rel="stylesheet" href="Sec9p1_slides_files/libs/revealjs/dist/theme/quarto-74e8d2681dc5c9fe4a3a8f65c6b5f37b.css">
   <link href="Sec9p1_slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="Sec9p1_slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="Sec9p1_slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -194,7 +197,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" data-background-color="#EA6820" class="quarto-title-block center">
+<section id="title-slide" class="quarto-title-block center">
   <h1 class="title">9.1 <span class="math inline">\(z\)</span> Tests and Confidence Intervals for a Difference Between Two Population Means</h1>
   <p class="subtitle">Mathematical Statistics</p>
 
@@ -209,7 +212,7 @@ MATH 365
 </section>
 <section class="slide level2">
 
-<h3 id="topics-for-today">Topics for Today <span class="emoji" data-emoji="dart">🎯</span></h3>
+<h3 id="topics-for-today">Topics for Today</h3>
 <ul>
 <li>Sampling distribution of differences in means</li>
 <li><span class="math inline">\(z\)</span>-Test procedures for known population variances</li>
@@ -220,7 +223,7 @@ MATH 365
 </ul>
 </section>
 <section id="review-from-last-time" class="slide level2">
-<h2>Review from Last Time <span class="emoji" data-emoji="monocle_face">🧐</span></h2>
+<h2>Review from Last Time</h2>
 <p><strong>Recall:</strong></p>
 <ul>
 <li>How do we distinguish practical vs.&nbsp;statistical significance?</li>
@@ -236,7 +239,7 @@ MATH 365
 </div>
 <p><br></p>
 <div class="fragment">
-<p><span class="emoji" data-emoji="memo">📝</span> Plot the data and get summary statistics</p>
+<p>Plot the data and get summary statistics</p>
 </div>
 </section>
 <section id="sampling-distribution-of-barx---bary" class="slide level2">
@@ -252,7 +255,7 @@ MATH 365
 Z =
 \frac{\bar{X} - \bar{Y} - (\mu_1 - \mu_2)}{\sqrt{\frac{\sigma_1^2}{m} + \frac{\sigma_2^2}{n}}}
 \]</span></p>
-<p><span class="emoji" data-emoji="brain">🧠</span> <strong>Question:</strong> Why do we assume independence between samples?</p>
+<p><strong>Question:</strong> Why do we assume independence between samples?</p>
 </div>
 </section>
 <section class="slide level2">
@@ -278,13 +281,13 @@ z = \frac{\bar{x} - \bar{y} - \Delta_0}{\sqrt{\frac{\sigma_1^2}{m} + \frac{\sigm
 </ul>
 </div>
 <div class="fragment">
-<p><span class="emoji" data-emoji="hammer_and_wrench">🛠️</span> Use <code>pnorm()</code> to compute <span class="math inline">\(p\)</span>-values as before</p>
+<p>Use <code>pnorm()</code> to compute <span class="math inline">\(p\)</span>-values as before</p>
 </div>
 </section>
 <section class="slide level2">
 
 <h3 class="smaller" id="example-medical-academics-vs-practitioners">Example: Medical Academics vs Practitioners</h3>
-<p><span class="emoji" data-emoji="test_tube">🧪</span> A published study reports number of years from graduation to death of 215 male physicians (why only males?) :</p>
+<p>A published study reports number of years from graduation to death of 215 male physicians (why only males?) :</p>
 <ul>
 <li><p>Full-time practice MDs : <span class="math inline">\(\bar{x}_1 = 48.9\)</span>, <span class="math inline">\(n_1 = 125\)</span>, <span class="math inline">\(\sigma_1 = 14.6\)</span></p></li>
 <li><p>Academic MDs: <span class="math inline">\(\bar{x}_2 = 43.2\)</span>, <span class="math inline">\(n_2 = 90\)</span>, <span class="math inline">\(\sigma_2 = 14.4\)</span></p></li>
@@ -310,9 +313,9 @@ z = \frac{48.9 - 43.2}{\sqrt{\frac{14.6^2}{125} + \frac{14.4^2}{90}}}
 </div>
 </section>
 <section id="publish-and-perish" class="slide level2">
-<h2>Publish <strong>and</strong> Perish? <span class="emoji" data-emoji="exploding_head">🤯</span></h2>
+<h2>Publish <strong>and</strong> Perish?</h2>
 <div class="fragment">
-<p><span class="emoji" data-emoji="mag">🔍</span> <strong>Causality Considerations:</strong></p>
+<p><strong>Causality Considerations:</strong></p>
 <ul>
 <li><p>Observational data <span class="math inline">\(\neq\)</span> random assignment</p></li>
 <li><p>Possible confounding: career path, health history, stress levels</p></li>
@@ -320,7 +323,7 @@ z = \frac{48.9 - 43.2}{\sqrt{\frac{14.6^2}{125} + \frac{14.4^2}{90}}}
 </ul>
 </div>
 <div class="fragment">
-<p><span class="emoji" data-emoji="point_right">👉</span> Retrospective study: use caution in interpretation</p>
+<p>→ Retrospective study: use caution in interpretation</p>
 </div>
 </section>
 <section id="power-and-type-ii-error-beta" class="slide level2 smaller">
@@ -338,7 +341,7 @@ z = \frac{48.9 - 43.2}{\sqrt{\frac{14.6^2}{125} + \frac{14.4^2}{90}}}
 </div>
 </section>
 <section id="sample-size-for-desired-alpha-and-beta" class="slide level2">
-<h2><span class="emoji" data-emoji="bulb">💡</span> Sample Size for Desired <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span></h2>
+<h2>Sample Size for Desired <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span></h2>
 <p><strong>One-sided test with equal sample sizes:</strong></p>
 <p><span class="math display">\[
 m = n = \frac{(\sigma_1^2 + \sigma_2^2)(z_\alpha + z_\beta)^2}{(\Delta' - \Delta_0)^2}
@@ -361,7 +364,7 @@ m = n = \frac{(\sigma_1^2 + \sigma_2^2)(z_{\alpha/2} + z_\beta)^2}{(\Delta' - \D
 Z =
 \frac{\bar{X} - \bar{Y} - \Delta_0}{\sqrt{\frac{S_1^2}{m} + \frac{S_2^2}{n}}}
 \]</span></p>
-<p><span class="emoji" data-emoji="white_check_mark">✅</span> Use even when population distributions are not normal</p>
+<p>Use even when population distributions are not normal</p>
 </section>
 <section id="large-sample-confidence-intervals" class="slide level2 smaller">
 <h2>Large-Sample Confidence Intervals</h2>
@@ -370,7 +373,7 @@ Z =
 (\bar{X} - \bar{Y}) \pm z_{\alpha/2}
 \sqrt{\frac{S_1^2}{m} + \frac{S_2^2}{n}}
 \]</span></p>
-<p><span class="emoji" data-emoji="mag">🔍</span> Width of interval depends on:</p>
+<p>Width of interval depends on:</p>
 <ul>
 <li><p>Sample sizes</p></li>
 <li><p>Variability (<span class="math inline">\(S^2\)</span> values)</p></li>
@@ -378,7 +381,7 @@ Z =
 </ul>
 </section>
 <section id="flight-delays-ua-vs-aa" class="slide level2 smaller">
-<h2><span class="emoji" data-emoji="airplane">✈️</span> Flight Delays: UA vs AA</h2>
+<h2>Flight Delays: UA vs AA</h2>
 <p>The <code>FlightDelays</code> dataset from the <code>resampledata3</code> package contains flight delay info for American and United Airlines.</p>
 <p>Explore delay times for two airlines: UA (United) and AA (American) using this code chunk:</p>
 <div class="cell">
@@ -396,7 +399,7 @@ Z =
 </div>
 </section>
 <section id="flight-delays-carry-out-z-hypothesis-test-and-confidence-interval-procedures" class="slide level2">
-<h2><span class="emoji" data-emoji="airplane">✈️</span> Flight Delays Carry out <span class="math inline">\(Z\)</span> hypothesis test and confidence interval procedures</h2>
+<h2>Flight Delays Carry out <span class="math inline">\(Z\)</span> hypothesis test and confidence interval procedures</h2>
 </section>
 <section>
 <section id="investigating-properties-of-two-sample-normal-tests" class="title-slide slide level1 center">
@@ -448,7 +451,7 @@ Z =
 </div>
 </section>
 <section id="summary-section-9.1" class="slide level2">
-<h2>Summary: Section 9.1 <span class="emoji" data-emoji="white_check_mark">✅</span></h2>
+<h2>Summary: Section 9.1</h2>
 <ul>
 <li><span class="math inline">\(z\)</span> tests apply with known variances or large <span class="math inline">\(n\)</span></li>
 <li>Hypothesis tests and CIs require conditions: independence, normality (or large <span class="math inline">\(n\)</span>)</li>
@@ -456,13 +459,13 @@ Z =
 <li>Power and Type II error depend on <span class="math inline">\(\Delta\)</span> and <span class="math inline">\(\sigma\)</span></li>
 <li>Simulation in R confirms the theory!</li>
 </ul>
-<p><span class="emoji" data-emoji="star2">🌟</span> Next: inference for Normal data with unknown variances (back to the <span class="math inline">\(t\)</span>!)</p>
+<p>Next: inference for Normal data with unknown variances (back to the <span class="math inline">\(t\)</span>!)</p>
 
 </section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-
+<p>MATH 365 · Mathematical Statistics</p>
 </div>
 </div></div>
 

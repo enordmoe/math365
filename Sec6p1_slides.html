@@ -6,8 +6,8 @@
 <script src="Sec6p1_slides_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="Sec6p1_slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="Sec6p1_slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="Sec6p1_slides_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.25">
+<link href="Sec6p1_slides_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="MATH 365">
   <title>Section 6.1: Some General Concepts of Point Estimation</title>
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="Sec6p1_slides_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="Sec6p1_slides_files/libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -29,7 +32,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="Sec6p1_slides_files/libs/revealjs/dist/theme/quarto-1403a35a716101f0f742c54983e598c9.css">
+  <link rel="stylesheet" href="Sec6p1_slides_files/libs/revealjs/dist/theme/quarto-74e8d2681dc5c9fe4a3a8f65c6b5f37b.css">
   <link href="Sec6p1_slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="Sec6p1_slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="Sec6p1_slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -128,7 +131,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" data-background-color="#EA6820" class="quarto-title-block center">
+<section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Section 6.1: Some General Concepts of Point Estimation</h1>
   <p class="subtitle">Mathematical Statistics</p>
 
@@ -145,14 +148,14 @@ MATH 365
 <h2>Topics for Today</h2>
 <ul>
 <li>Point estimators and their properties</li>
-<li>Mean Squared Error (MSE) <span class="emoji" data-emoji="bulb">💡</span></li>
+<li>Mean Squared Error (MSE)</li>
 <li>Unbiasedness</li>
 <li>MVUEs</li>
 <li>Standard errors</li>
 </ul>
 </section>
 <section id="point-estimators" class="slide level2">
-<h2>Point Estimators <span class="emoji" data-emoji="round_pushpin">📍</span></h2>
+<h2>Point Estimators</h2>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -167,7 +170,7 @@ MATH 365
 </div>
 </div>
 </div>
-<p><span class="emoji" data-emoji="question">❓</span> <em>What’s the difference between a statistic and an estimator?</em></p>
+<p><em>What’s the difference between a statistic and an estimator?</em></p>
 </section>
 <section id="hitting-the-mark" class="slide level2">
 <h2>Hitting the Mark?</h2>
@@ -181,7 +184,7 @@ MATH 365
 <p>Source:<a href="https://manoa.hawaii.edu/exploringourfluidearth/physical/world-ocean/map-distortion/practices-science-precision-vs-accuracy#:~:text=Accuracy%20refers%20to%20how%20close,Precision%20is%20independent%20of%20accuracy">https://manoa.hawaii.edu/exploringourfluidearth/</a>.</p>
 </div></aside></section>
 <section id="bias-and-unbiased-estimators" class="slide level2">
-<h2>Bias and Unbiased Estimators <span class="emoji" data-emoji="dart">🎯</span></h2>
+<h2>Bias and Unbiased Estimators</h2>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -202,7 +205,7 @@ E(\hat{\theta}) = \theta
 </div>
 </section>
 <section id="hall-of-fame-of-unbiased-estimators" class="slide level2">
-<h2><span class="emoji" data-emoji="trophy">🏆</span> Hall of Fame of Unbiased Estimators</h2>
+<h2>Hall of Fame of Unbiased Estimators</h2>
 <ul>
 <li><p>The sample mean <span class="math inline">\(\bar{X}\)</span> is an unbiased estimator of <span class="math inline">\(\mu\)</span> from a normal distribution.</p></li>
 <li><p>The sample proportion <span class="math inline">\(\hat{p} = X/n\)</span> is an unbiased estimator of a binomial probability <span class="math inline">\(p\)</span>.</p></li>
@@ -253,7 +256,7 @@ E(\hat{\theta}) = \theta
 </section>
 <section id="section-1" class="slide level2 smaller">
 <h2></h2>
-<h3 id="sample-variance-a-setup-for-unbiasedness">Sample Variance: A Setup for Unbiasedness <span class="emoji" data-emoji="abacus">🧮</span></h3>
+<h3 id="sample-variance-a-setup-for-unbiasedness">Sample Variance: A Setup for Unbiasedness</h3>
 <p>We define the <strong>sample variance</strong> as: <span class="math display">\[
 S^2 = \frac{1}{n - 1} \sum_{i=1}^n (X_i - \bar{X})^2
 \]</span></p>
@@ -265,11 +268,11 @@ S^2 = \frac{1}{n - 1} \sum_{i=1}^n (X_i - \bar{X})^2
 <p>We’ll show that: <span class="math display">\[
 E(S^2) = \sigma^2
 \]</span> So <span class="math inline">\(S^2\)</span> is an <strong>unbiased estimator</strong> of population variance!</p>
-<p><span class="emoji" data-emoji="brain">🧠</span> Hint: this involves expanding <span class="math inline">\((X_i - \bar{X})^2\)</span> and working with expectations.</p>
+<p>Hint: this involves expanding <span class="math inline">\((X_i - \bar{X})^2\)</span> and working with expectations.</p>
 </div>
 </section>
 <section id="estimators-with-minimum-variance" class="slide level2">
-<h2>Estimators with Minimum Variance <span class="emoji" data-emoji="brain">🧠</span></h2>
+<h2>Estimators with Minimum Variance</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -290,11 +293,11 @@ An unbiased estimator with the <strong>lowest variance</strong> among all unbias
 <p>Let <span class="math inline">\(X_1, \dots, X_n \stackrel{\text{iid}}{\sim} N(\mu, \sigma^2)\)</span>.&nbsp;</p>
 <p>Then <span class="math inline">\(\hat{\theta} = \bar{X}\)</span> is the <strong>MVUE</strong> of <span class="math inline">\(\mu\)</span>.</p>
 <div class="fragment">
-<p><span class="emoji" data-emoji="eight_spoked_asterisk">✳️</span> <em>Minimum variance estimators do more with less!</em></p>
+<p><em>Minimum variance estimators do more with less!</em></p>
 </div>
 </section>
 <section id="standard-error" class="slide level2 smaller">
-<h2>Standard Error <span class="emoji" data-emoji="straight_ruler">📏</span></h2>
+<h2>Standard Error</h2>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -314,11 +317,11 @@ An unbiased estimator with the <strong>lowest variance</strong> among all unbias
 <div class="fragment">
 <p>Often, we replace unknown quantities with estimates → <strong>estimated standard error</strong>:</p>
 <p><span class="math display">\[\hat{\sigma}_{\hat{\theta}}\]</span></p>
-<p><span class="emoji" data-emoji="hammer_and_wrench">🛠️</span> Used to construct confidence intervals and assess estimator precision.</p>
+<p>Used to construct confidence intervals and assess estimator precision.</p>
 </div>
 </section>
 <section id="summary" class="slide level2">
-<h2>Summary <span class="emoji" data-emoji="star2">🌟</span></h2>
+<h2>Summary</h2>
 <ul>
 <li>A <strong>point estimator</strong> is a random variable computed from sample data.</li>
 <li>MSE = variance + bias<span class="math inline">\(^2\)</span></li>
@@ -331,7 +334,7 @@ An unbiased estimator with the <strong>lowest variance</strong> among all unbias
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-
+<p>MATH 365 · Mathematical Statistics</p>
 </div>
 </div></div>
 

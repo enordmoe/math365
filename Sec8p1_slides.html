@@ -6,8 +6,8 @@
 <script src="Sec8p1_slides_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="Sec8p1_slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="Sec8p1_slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="Sec8p1_slides_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.25">
+<link href="Sec8p1_slides_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="MATH 365">
   <title>8.1 Hypotheses and Test Procedures</title>
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="Sec8p1_slides_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="Sec8p1_slides_files/libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -95,7 +98,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="Sec8p1_slides_files/libs/revealjs/dist/theme/quarto-1403a35a716101f0f742c54983e598c9.css">
+  <link rel="stylesheet" href="Sec8p1_slides_files/libs/revealjs/dist/theme/quarto-74e8d2681dc5c9fe4a3a8f65c6b5f37b.css">
   <link href="Sec8p1_slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="Sec8p1_slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="Sec8p1_slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -194,7 +197,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" data-background-color="#EA6820" class="quarto-title-block center">
+<section id="title-slide" class="quarto-title-block center">
   <h1 class="title">8.1 Hypotheses and Test Procedures</h1>
   <p class="subtitle">Mathematical Statistics</p>
 
@@ -210,15 +213,15 @@ MATH 365
 <section id="section-overview" class="slide level2 center">
 <h2>Section Overview</h2>
 <ul>
-<li>Hypotheses <span class="emoji" data-emoji="brain">🧠</span></li>
+<li>Hypotheses</li>
 <li>P-values</li>
-<li>Test procedures <span class="emoji" data-emoji="balance_scale">⚖️</span></li>
+<li>Test procedures</li>
 <li>Type I and II errors <span class="emoji" data-emoji="exclamation">❗</span><span class="emoji" data-emoji="question">❓</span></li>
-<li>Real-world example: Penny Spins 🪙</li>
+<li>Real-world example: Penny Spins</li>
 </ul>
 </section>
 <section id="basic-terminology" class="slide level2 center">
-<h2>Basic Terminology <span class="emoji" data-emoji="mag">🔍</span></h2>
+<h2>Basic Terminology</h2>
 <blockquote>
 <p>A <strong>statistical hypothesis</strong> is a claim about a population parameter.</p>
 </blockquote>
@@ -238,7 +241,7 @@ MATH 365
 <li><span class="math inline">\(H_0: p = 0.5\)</span></li>
 <li><span class="math inline">\(H_a: p &lt; 0.5\)</span></li>
 </ul>
-<p><span class="emoji" data-emoji="abacus">🧮</span> If we observe 6 heads, how unusual is that?<br>
+<p>If we observe 6 heads, how unusual is that?<br>
 </p>
 <ul>
 <li>Compute <span class="math inline">\(p\)</span>-value using binomial probabilities.</li>
@@ -273,7 +276,7 @@ MATH 365
 </div>
 </section>
 <section id="visual-overview" class="slide level2 center">
-<h2>Visual Overview <span class="emoji" data-emoji="framed_picture">🖼️</span></h2>
+<h2>Visual Overview</h2>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -312,11 +315,11 @@ MATH 365
 <blockquote>
 <p>A large P-value means the outcome is <strong>plausible</strong> under <span class="math inline">\(H_0\)</span> — we do not reject.</p>
 </blockquote>
-<p><span class="emoji" data-emoji="test_tube">🧪</span> It is customary to call data <strong>significant</strong> when <span class="math inline">\(H_0\)</span> is rejected, and <strong>not significant</strong> otherwise.</p>
+<p>It is customary to call data <strong>significant</strong> when <span class="math inline">\(H_0\)</span> is rejected, and <strong>not significant</strong> otherwise.</p>
 </section>
 <section class="slide level2 center">
 
-<h3 id="formalized-hypothesis-testing-procedure">Formalized Hypothesis Testing Procedure <span class="emoji" data-emoji="hammer_and_wrench">🛠️</span></h3>
+<h3 id="formalized-hypothesis-testing-procedure">Formalized Hypothesis Testing Procedure</h3>
 <p>A hypothesis test procedure is specified by the following:</p>
 <ol type="1">
 <li>A <strong>test statistic</strong>, a function of the sample data on which the decision (reject <span class="math inline">\(H_0\)</span> or do not reject <span class="math inline">\(H_0\)</span>) is to be based;<br>
@@ -378,7 +381,7 @@ Probability = β</td>
 </div>
 </section>
 <section id="errors-in-hypothesis-testing" class="slide level2 smaller center">
-<h2>Errors in Hypothesis Testing <span class="emoji" data-emoji="warning">⚠️</span></h2>
+<h2>Errors in Hypothesis Testing</h2>
 <blockquote>
 <p>Two kinds of mistakes can happen:</p>
 </blockquote>
@@ -396,18 +399,18 @@ Probability = β</td>
 <li>Probability = <span class="math inline">\(1-\beta\)</span></li>
 </ul></li>
 </ul>
-<p><span class="emoji" data-emoji="star2">🌟</span> Trade-off: smaller <span class="math inline">\(\alpha\)</span> often means larger <span class="math inline">\(\beta\)</span>.</p>
+<p>Trade-off: smaller <span class="math inline">\(\alpha\)</span> often means larger <span class="math inline">\(\beta\)</span>.</p>
 </section>
 <section id="thought-question" class="slide level2 center">
-<h2>Thought Question <span class="emoji" data-emoji="thought_balloon">💭</span></h2>
+<h2>Thought Question</h2>
 <blockquote>
 <p>In the penny spinning example, what would a Type I error mean?<br>
 What would a Type II error mean?</p>
 </blockquote>
-<p><span class="emoji" data-emoji="speaking_head">🗣️</span> Discuss and share your interpretations!</p>
+<p>Discuss and share your interpretations!</p>
 </section>
 <section id="continuing-example-penny-spin-test" class="slide level2 center">
-<h2>Continuing Example: Penny Spin Test 🪙</h2>
+<h2>Continuing Example: Penny Spin Test</h2>
 <ul>
 <li><p>Suppose we set: - <span class="math inline">\(\alpha = 0.05\)</span> <span class="math inline">\(\Rightarrow\)</span> Rejection region: <span class="math inline">\(X \leq 6\)</span></p></li>
 <li><p>If <span class="math inline">\(X \leq 6\)</span>, we <strong>reject</strong> <span class="math inline">\(H_0\)</span>. Otherwise, we <strong>fail to reject</strong> <span class="math inline">\(H_0\)</span>.</p></li>
@@ -449,7 +452,7 @@ Suppose an experiment and sample size are fixed, and a test statistic is chosen.
 Then decreasing the size of the rejection region to obtain a smaller value of <span class="math inline">\(\alpha\)</span> results in a larger value of <span class="math inline">\(\beta\)</span> for any particular parameter value consistent with <span class="math inline">\(H_a\)</span>.</p>
 </blockquote>
 <div class="fragment">
-<h4 id="key-ideas"><span class="emoji" data-emoji="brain">🧠</span> Key Ideas:</h4>
+<h4 id="key-ideas">Key Ideas:</h4>
 <ul>
 <li class="fragment">Reducing <span class="math inline">\(\alpha\)</span> → Shrinks rejection region → Harder to reject <span class="math inline">\(H_0\)</span>.<br>
 </li>
@@ -460,7 +463,7 @@ Then decreasing the size of the rejection region to obtain a smaller value of <s
 </ul>
 </div>
 <div class="fragment">
-<h4 id="practical-meaning"><span class="emoji" data-emoji="chart_with_upwards_trend">📈</span> Practical Meaning:</h4>
+<h4 id="practical-meaning">Practical Meaning:</h4>
 <ul>
 <li>A test with <span class="math inline">\(\alpha = \frac{1}{20}\)</span> is more conservative than one with <span class="math inline">\(\alpha = \frac{1}{10}\)</span>.<br>
 </li>
@@ -471,7 +474,7 @@ Then decreasing the size of the rejection region to obtain a smaller value of <s
 </div>
 </section>
 <section id="decision-rule-based-on-p-value" class="slide level2 center">
-<h2>Decision Rule Based on P-value <span class="emoji" data-emoji="triangular_ruler">📐</span></h2>
+<h2>Decision Rule Based on P-value</h2>
 <blockquote>
 <p>Select a significance level <span class="math inline">\(\alpha\)</span> (the desired Type I error rate). Then:</p>
 </blockquote>
@@ -514,7 +517,7 @@ Then decreasing the size of the rejection region to obtain a smaller value of <s
 </div>
 </section>
 <section id="quick-check" class="slide level2 center">
-<h2>Quick Check <span class="emoji" data-emoji="white_check_mark">✅</span></h2>
+<h2>Quick Check</h2>
 <p><strong>Decide if each statement is True or False:</strong></p>
 <ul>
 <li>You can “accept” <span class="math inline">\(H_0\)</span>.<br>
@@ -568,7 +571,7 @@ Then decreasing the size of the rejection region to obtain a smaller value of <s
 <p><strong>Question:</strong> How might the ideas of sampling variability be relevant to a hypothesis test?</p>
 </section>
 <section id="summary" class="slide level2 center">
-<h2>Summary <span class="emoji" data-emoji="scroll">📜</span></h2>
+<h2>Summary</h2>
 <ul>
 <li>Hypothesis tests evaluate claims about parameters.</li>
 <li>Two competing hypotheses: <span class="math inline">\(H_0\)</span> and <span class="math inline">\(H_a\)</span>.<br>
@@ -589,7 +592,7 @@ Then decreasing the size of the rejection region to obtain a smaller value of <s
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-
+<p>MATH 365 · Mathematical Statistics</p>
 </div>
 </div></div>
 

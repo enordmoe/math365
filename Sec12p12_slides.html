@@ -6,8 +6,8 @@
 <script src="Sec12p12_slides_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="Sec12p12_slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="Sec12p12_slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="Sec12p12_slides_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.25">
+<link href="Sec12p12_slides_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="MATH 365">
   <title>12.1 and 12.2:   The Simple Linear Model and Parameter Estimation</title>
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="Sec12p12_slides_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="Sec12p12_slides_files/libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -95,7 +98,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="Sec12p12_slides_files/libs/revealjs/dist/theme/quarto-1403a35a716101f0f742c54983e598c9.css">
+  <link rel="stylesheet" href="Sec12p12_slides_files/libs/revealjs/dist/theme/quarto-74e8d2681dc5c9fe4a3a8f65c6b5f37b.css">
   <link href="Sec12p12_slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="Sec12p12_slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="Sec12p12_slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -194,7 +197,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" data-background-color="#EA6820" class="quarto-title-block center">
+<section id="title-slide" class="quarto-title-block center">
   <h1 class="title">12.1 and 12.2: <br> The Simple Linear Model and Parameter Estimation</h1>
   <p class="subtitle">Mathematical Statistics</p>
 
@@ -225,7 +228,7 @@ MATH 365
 <section id="modeling-the-effect-of-advertising-on-sales" class="slide level2">
 <h2>Modeling the Effect of Advertising on Sales</h2>
 <blockquote>
-<p><span class="emoji" data-emoji="bulb">💡</span> A classic question in business and economics:</p>
+<p>A classic question in business and economics:</p>
 </blockquote>
 <blockquote>
 <p><strong>“Did the advertising campaign increase sales?”</strong></p>
@@ -241,7 +244,7 @@ MATH 365
 </ul>
 <div class="fragment">
 <blockquote>
-<p><span class="emoji" data-emoji="question">❓</span> <strong>How do we isolate the effect of advertising from everything else?</strong></p>
+<p><strong>How do we isolate the effect of advertising from everything else?</strong></p>
 </blockquote>
 </div>
 <div class="fragment">
@@ -358,7 +361,7 @@ f(b_0, b_1)= \sum_{i=1}^n (y_i - b_0 - b_1 x_i)^2
 </section>
 <section id="example-swirling-time-vs-distance" class="slide level2">
 <h2>Example: Swirling Time vs Distance</h2>
-<p><span class="emoji" data-emoji="test_tube">🧪</span> From the student funnel lab: use <code>distance</code> to predict <code>tswirl</code>.</p>
+<p>From the student funnel lab: use <code>distance</code> to predict <code>tswirl</code>.</p>
 <p><strong>Variables:</strong><br>
 - <span class="math inline">\(x\)</span> = distance up the channel (cm)<br>
 - <span class="math inline">\(y\)</span> = swirling time (sec)</p>
@@ -420,8 +423,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </section>
 <section id="example-purrfect-prediction" class="slide level2">
-<h2>Example: Purrfect Prediction? <span class="emoji" data-emoji="feet">🐾</span></h2>
-<p><span class="emoji" data-emoji="cat">🐱</span> Predict <code>weight</code> of cats based on <code>height</code> using <code>MASS::cats</code></p>
+<h2>Example: Purrfect Prediction?</h2>
+<p>Predict <code>weight</code> of cats based on <code>height</code> using <code>MASS::cats</code></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href=""></a><span class="fu">library</span>(MASS)</span>
 <span id="cb6-2"><a href=""></a>lm_cats <span class="ot">&lt;-</span> <span class="fu">lm</span>(Bwt <span class="sc">~</span> Hwt, <span class="at">data =</span> cats)</span>
 <span id="cb6-3"><a href=""></a><span class="fu">summary</span>(lm_cats)</span>
@@ -472,13 +475,13 @@ R^2 = 1 - \frac{\text{SSE}}{\text{SST}}, \quad \text{SST} = \sum (y_i - \bar{y})
 <li><span class="math inline">\(R^2\)</span> quantifies model fit</li>
 <li>Use <code>lm()</code>, <code>summary()</code>, and <code>anova()</code> in R to implement</li>
 </ul>
-<p><span class="emoji" data-emoji="arrow_right">➡️</span> Next time: Inference for regression parameters and prediction intervals</p>
+<p>→ Next time: Inference for regression parameters and prediction intervals</p>
 
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-
+<p>MATH 365 · Mathematical Statistics</p>
 </div>
 </div></div>
 

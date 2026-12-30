@@ -6,8 +6,8 @@
 <script src="Sec7p2_slides_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="Sec7p2_slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="Sec7p2_slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="Sec7p2_slides_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.25">
+<link href="Sec7p2_slides_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="MATH 365">
   <title>Section 7.2: Large-Sample Confidence Intervals for a Population Mean and Proportion</title>
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="Sec7p2_slides_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="Sec7p2_slides_files/libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -95,7 +98,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="Sec7p2_slides_files/libs/revealjs/dist/theme/quarto-1403a35a716101f0f742c54983e598c9.css">
+  <link rel="stylesheet" href="Sec7p2_slides_files/libs/revealjs/dist/theme/quarto-74e8d2681dc5c9fe4a3a8f65c6b5f37b.css">
   <link href="Sec7p2_slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="Sec7p2_slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="Sec7p2_slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -194,7 +197,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" data-background-color="#EA6820" class="quarto-title-block center">
+<section id="title-slide" class="quarto-title-block center">
   <h1 class="title"><span style="font-size:.9em">Section 7.2: Large-Sample Confidence Intervals for a Population Mean and Proportion</span></h1>
   <p class="subtitle">Mathematical Statistics</p>
 
@@ -208,7 +211,7 @@ MATH 365
 
 </section>
 <section id="review-from-section-7.1" class="slide level2">
-<h2>Review from Section 7.1 <span class="emoji" data-emoji="brain">🧠</span></h2>
+<h2>Review from Section 7.1</h2>
 <ul>
 <li class="fragment">What makes a <strong>confidence interval</strong> different from a regular interval estimate?</li>
 <li class="fragment">What conditions did we assume in Section 7.1?</li>
@@ -216,7 +219,7 @@ MATH 365
 </ul>
 </section>
 <section id="reflecting-on-known-sigma" class="slide level2 smaller">
-<h2>Reflecting on Known <span class="math inline">\(\sigma\)</span> <span class="emoji" data-emoji="speech_balloon">💬</span></h2>
+<h2>Reflecting on Known <span class="math inline">\(\sigma\)</span></h2>
 <ul>
 <li class="fragment">What are the <strong>limitations</strong> of assuming a known population standard deviation?</li>
 <li class="fragment">How often do we actually <strong>know</strong> <span class="math inline">\(\sigma\)</span> in practice?</li>
@@ -238,7 +241,7 @@ MATH 365
 </div>
 </section>
 <section id="example-pizza-delivery-times" class="slide level2 smaller">
-<h2>Example: Pizza Delivery Times <span class="emoji" data-emoji="pizza">🍕</span></h2>
+<h2>Example: Pizza Delivery Times</h2>
 <blockquote>
 <p>A local pizza shop promises “30 minutes or less” delivery.<br>
 You randomly sample 60 deliveries over a month and find:</p>
@@ -254,11 +257,11 @@ You randomly sample 60 deliveries over a month and find:</p>
 <p>We want a 95% confidence interval for the <strong>true average delivery time</strong> <span class="math inline">\(\mu\)</span> when the population standard deviation <span class="math inline">\(\sigma\)</span> is unknown.</p>
 </div>
 <div class="fragment">
-<p><span class="emoji" data-emoji="question">❓</span> What is the likely shape of the distribution of pizza delivery times?</p>
+<p>What is the likely shape of the distribution of pizza delivery times?</p>
 </div>
 </section>
 <section id="proposition-for-large-sample-cis" class="slide level2 smaller">
-<h2>Proposition for Large-Sample CIs <span class="emoji" data-emoji="straight_ruler">📏</span></h2>
+<h2>Proposition for Large-Sample CIs</h2>
 <p>Let <span class="math inline">\(X_1, X_2, \dots, X_n\)</span> be a random sample from a population with mean <span class="math inline">\(\mu\)</span> and unknown <span class="math inline">\(\sigma.\)</span></p>
 <p>If <span class="math inline">\(n\)</span> is large, the standardized statistic <span class="math display">\[
 Z = \frac{\overline{X} - \mu}{S / \sqrt{n}}
@@ -270,7 +273,7 @@ Z = \frac{\overline{X} - \mu}{S / \sqrt{n}}
 </div>
 </section>
 <section id="when-is-large-large-enough" class="slide level2">
-<h2>When Is “Large” Large Enough? <span class="emoji" data-emoji="thinking">🤔</span></h2>
+<h2>When Is “Large” Large Enough?</h2>
 <ul>
 <li class="fragment">Rule of thumb: <span class="math inline">\(n &gt; 40\)</span> is often sufficient</li>
 <li class="fragment">Why do you think <strong>larger</strong> <span class="math inline">\(n\)</span> helps in justifying normality?</li>
@@ -293,7 +296,7 @@ Z = \frac{\overline{X} - \mu}{S / \sqrt{n}}
 </div>
 </section>
 <section id="a-general-large-sample-confidence-interval" class="slide level2 smaller">
-<h2>A General Large-Sample Confidence Interval <span class="emoji" data-emoji="bulb">💡</span></h2>
+<h2>A General Large-Sample Confidence Interval</h2>
 <p>Suppose <span class="math inline">\(\hat{\theta}\)</span> is an estimator for <span class="math inline">\(\theta\)</span> and</p>
 <ul>
 <li><p>It’s approximately normally distributed</p></li>
@@ -324,7 +327,7 @@ Z = \frac{\overline{X} - \mu}{S / \sqrt{n}}
 </div>
 </section>
 <section id="example-7.8-ignition-of-substrate" class="slide level2">
-<h2>Example 7.8: Ignition of Substrate <span class="emoji" data-emoji="fire">🔥</span></h2>
+<h2>Example 7.8: Ignition of Substrate</h2>
 <blockquote>
 <p>Researchers conducted 48 trials to test whether a specific type of substrate would ignite when exposed to a lighted cigarette, observing 16 ignitions. From <em>J. of Testing and Eval.</em>, 1997</p>
 </blockquote>
@@ -335,7 +338,7 @@ Z = \frac{\overline{X} - \mu}{S / \sqrt{n}}
 <p>We want a 95% confidence interval for the true proportion <span class="math inline">\(p\)</span> of ignitions.</p>
 </section>
 <section id="confidence-interval-for-a-proportion" class="slide level2 smaller">
-<h2>Confidence Interval for a Proportion <span class="emoji" data-emoji="bar_chart">📊</span></h2>
+<h2>Confidence Interval for a Proportion</h2>
 <p>Let <span class="math inline">\(p\)</span> be the true proportion of “successes” in a population.<br>
 Given a sample of <span class="math inline">\(n\)</span> individuals with <span class="math inline">\(X\)</span> successes, define: <span class="math display">\[
 \hat{p} = \frac{X}{n}
@@ -348,7 +351,7 @@ P\left(-z_{\alpha/2} &lt; \frac{\hat{p} - p}{\sqrt{\hat{p}(1 - \hat{p})/n}} &lt;
 \]</span></p>
 </section>
 <section id="wald-interval" class="slide level2">
-<h2>Wald Interval <span class="emoji" data-emoji="abacus">🧮</span></h2>
+<h2>Wald Interval</h2>
 <p>Using the formula: <span class="math display">\[
 \hat{p} \pm z_{\alpha/2} \cdot \sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}
 \]</span></p>
@@ -368,7 +371,7 @@ P\left(-z_{\alpha/2} &lt; \frac{\hat{p} - p}{\sqrt{\hat{p}(1 - \hat{p})/n}} &lt;
       }</style></aside>
 </section>
 <section id="the-score-ci-for-a-proportion" class="slide level2 smaller">
-<h2>The Score CI for a Proportion <span class="emoji" data-emoji="abacus">🧮</span></h2>
+<h2>The Score CI for a Proportion</h2>
 <p>The pivotal quantity approach to creating a confidence interval using</p>
 <p><span class="math display">\[
 Z=\frac{\hat p-p}{\sqrt{\frac{p(1-p)}{n}}}
@@ -411,7 +414,7 @@ Z=\frac{\hat p-p}{\sqrt{\frac{p(1-p)}{n}}}
 <div class="callout-content">
 <p>For 95% confidence, the <strong>score interval</strong> simplifies closely to the <strong>plus-four interval</strong>,<br>
 which adds 2 successes and 2 failures before computing <span class="math inline">\(\hat{p}\)</span>.</p>
-<p>✅ This makes it easy to approximate the score CI by using:<br>
+<p>This makes it easy to approximate the score CI by using:<br>
 <span class="math display">\[
 \tilde{p} = \frac{x + 2}{n + 4}
 \]</span><br>
@@ -490,18 +493,18 @@ n = \left(\frac{1.96}{.05}\right)^2 (.333)(.667) \approx \boxed{342}
       }</style></aside>
 </section>
 <section id="summary" class="slide level2">
-<h2>Summary <span class="emoji" data-emoji="pushpin">📌</span></h2>
-<p><span class="emoji" data-emoji="white_check_mark">✅</span> CIs for a mean: <span class="math inline">\(\bar{x} \pm z_{\alpha/2} \cdot s/\sqrt{n}\)</span> (if <span class="math inline">\(n\)</span> large)<br>
-<span class="emoji" data-emoji="white_check_mark">✅</span> CIs for a proportion: <span class="math inline">\(\hat{p} \pm z_{\alpha/2} \cdot \sqrt{\hat{p}(1 - \hat{p})/n}\)</span><br>
-<span class="emoji" data-emoji="white_check_mark">✅</span> Score CI adjusts for small/moderate <span class="math inline">\(n\)</span> or extreme <span class="math inline">\(\hat{p}\)</span><br>
-<span class="emoji" data-emoji="white_check_mark">✅</span> Sample size formulas help us plan for precision<br>
-<span class="emoji" data-emoji="white_check_mark">✅</span> Central Limit Theorem justifies use of the normal distribution</p>
+<h2>Summary</h2>
+<p>CIs for a mean: <span class="math inline">\(\bar{x} \pm z_{\alpha/2} \cdot s/\sqrt{n}\)</span> (if <span class="math inline">\(n\)</span> large)<br>
+CIs for a proportion: <span class="math inline">\(\hat{p} \pm z_{\alpha/2} \cdot \sqrt{\hat{p}(1 - \hat{p})/n}\)</span><br>
+Score CI adjusts for small/moderate <span class="math inline">\(n\)</span> or extreme <span class="math inline">\(\hat{p}\)</span><br>
+Sample size formulas help us plan for precision<br>
+Central Limit Theorem justifies use of the normal distribution</p>
 
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-
+<p>MATH 365 · Mathematical Statistics</p>
 </div>
 </div></div>
 

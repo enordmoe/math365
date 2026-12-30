@@ -6,8 +6,8 @@
 <script src="Sec5p4_slides_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="Sec5p4_slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="Sec5p4_slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="Sec5p4_slides_files/libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.25">
+<link href="Sec5p4_slides_files/libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="MATH 365">
   <title>Section 5.4: The Distribution of the Sample Mean</title>
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="Sec5p4_slides_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="Sec5p4_slides_files/libs/revealjs/dist/reveal.css">
   <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -95,7 +98,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="Sec5p4_slides_files/libs/revealjs/dist/theme/quarto-1403a35a716101f0f742c54983e598c9.css">
+  <link rel="stylesheet" href="Sec5p4_slides_files/libs/revealjs/dist/theme/quarto-74e8d2681dc5c9fe4a3a8f65c6b5f37b.css">
   <link href="Sec5p4_slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="Sec5p4_slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="Sec5p4_slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -194,7 +197,7 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" data-background-color="#EA6820" class="quarto-title-block center">
+<section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Section 5.4: The Distribution of the Sample Mean</h1>
   <p class="subtitle">Mathematical Statistics</p>
 
@@ -208,7 +211,7 @@ MATH 365
 
 </section>
 <section id="warm-up-what-would-you-expect" class="slide level2">
-<h2><span class="emoji" data-emoji="thinking">🤔</span> Warm-Up: What Would You Expect?</h2>
+<h2>Warm-Up: What Would You Expect?</h2>
 <p>A college tracks students’ daily step counts for a fitness study. The distribution of steps is <strong>right-skewed</strong> with <span class="math inline">\(\mu = 8{,}000\)</span> steps and <span class="math inline">\(\sigma = 3{,}000\)</span>.</p>
 <ul>
 <li class="fragment"><strong>You sample <span class="math inline">\(n = 5\)</span> students.</strong> Sketch the shape you’d expect for <span class="math inline">\(\overline{X}\)</span>.</li>
@@ -235,12 +238,12 @@ MATH 365
 <img data-src="https://i.makeagif.com/media/11-18-2015/suo0rL.gif" width="400" class="r-stretch"></section>
 <section class="slide level2">
 
-<h3 id="from-sampling-distributions-to-the-sample-mean"><span class="emoji" data-emoji="arrows_counterclockwise">🔄</span> From <em>Sampling Distributions</em> to the <em>Sample Mean</em></h3>
+<h3 id="from-sampling-distributions-to-the-sample-mean">From <em>Sampling Distributions</em> to the <em>Sample Mean</em></h3>
 <p>We’ve seen that statistics vary across samples and have their own <strong>sampling distributions</strong>.</p>
 <p>Today, we focus on one statistic in particular: the <strong>sample mean</strong> <span class="math inline">\(\overline{X}\)</span>.</p>
 </section>
 <section id="questions" class="slide level2">
-<h2><span class="emoji" data-emoji="speech_balloon">💬</span> Questions</h2>
+<h2>Questions</h2>
 <ul>
 <li class="fragment">Why is <span class="math inline">\(\overline{X}\)</span> such an important statistic in practice?</li>
 <li class="fragment">What do we expect the distribution of <span class="math inline">\(\overline{X}\)</span> to look like?</li>
@@ -248,9 +251,9 @@ MATH 365
 </ul>
 </section>
 <section id="the-distribution-of-the-sample-mean" class="slide level2 smaller">
-<h2><span class="emoji" data-emoji="bar_chart">📊</span> The Distribution of the Sample Mean</h2>
+<h2>The Distribution of the Sample Mean</h2>
 <div title="Proposition: Distribution of $\overline{X}$ and $T_0$">
-<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
@@ -277,10 +280,10 @@ MATH 365
 </div>
 </section>
 <section id="special-case-normal-population" class="slide level2">
-<h2><span class="emoji" data-emoji="abacus">🧮</span> Special Case: Normal Population</h2>
+<h2>Special Case: Normal Population</h2>
 <p>Since a linear combination of independent normal random variables is also random, it follows that:</p>
 <div title="Proposition: Exact Distribution when $X_i \sim N(\mu, \sigma)$">
-<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
@@ -307,7 +310,7 @@ MATH 365
 </ul>
 </section>
 <section id="example-hours-spent-outside" class="slide level2 smaller">
-<h2><span class="emoji" data-emoji="tulip">🌷</span> Example: Hours Spent Outside</h2>
+<h2>Example: Hours Spent Outside</h2>
 <p>Now that it’s spring, suppose the number of hours K students spend outside per day is normally distributed with:</p>
 <ul>
 <li><span class="math inline">\(\mu = 2.5\)</span> hours, <span class="math inline">\(\sigma = 1.2\)</span> hours</li>
@@ -356,12 +359,12 @@ MATH 365
       }</style></aside>
 </section>
 <section>
-<section id="investigation-who-are-you-texting" class="title-slide slide level1 center" data-background-color="#E3F2FD">
+<section id="investigation-who-are-you-texting" class="title-slide slide level1 center">
 <h1>Investigation: Who are you texting?</h1>
 
 </section>
 <section id="who-are-you-texting" class="slide level2 smaller">
-<h2><span class="emoji" data-emoji="speech_balloon">💬</span> Who Are You Texting?</h2>
+<h2>Who Are You Texting?</h2>
 <blockquote>
 <p>A researcher is interested in the number of <strong>different people</strong> students text on a typical day. A previous study found that the <strong>mean</strong> was about <strong>7</strong> and the <strong>standard deviation</strong> was about <strong>6</strong>.</p>
 <p>Consider a class of 30 students. Each student reports how many different people they texted yesterday.</p>
@@ -386,9 +389,9 @@ MATH 365
 </section>
 <section class="slide level2">
 
-<h3 class="smaller" id="approximation-central-limit-theorem"><span class="emoji" data-emoji="globe_with_meridians">🌐</span> Approximation: Central Limit Theorem</h3>
+<h3 class="smaller" id="approximation-central-limit-theorem">Approximation: Central Limit Theorem</h3>
 <div title="Theorem: Central Limit Theorem (CLT)">
-<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
@@ -413,7 +416,7 @@ MATH 365
 </div>
 </section>
 <section id="example-people-texted-per-day" class="slide level2">
-<h2><span class="emoji" data-emoji="iphone">📱</span> Example: People Texted Per Day</h2>
+<h2>Example: People Texted Per Day</h2>
 <p>Let <span class="math inline">\(X\)</span> = number of different people a student texts in a day. Assume:</p>
 <ul>
 <li><p><span class="math inline">\(\mu = 7\)</span>, <span class="math inline">\(\sigma = 6\)</span></p></li>
@@ -440,7 +443,7 @@ MATH 365
       }</style></aside>
 </section>
 <section id="notes-on-using-the-clt" class="slide level2">
-<h2><span class="emoji" data-emoji="warning">⚠️</span> Notes on Using the CLT</h2>
+<h2>Notes on Using the CLT</h2>
 <ul>
 <li class="fragment">Works well even when population is not normal</li>
 <li class="fragment">Accuracy improves with <span class="math inline">\(n\)</span></li>
@@ -449,7 +452,7 @@ MATH 365
 </ul>
 </section>
 <section id="summary-sample-mean-distributions" class="slide level2">
-<h2><span class="emoji" data-emoji="memo">📝</span> Summary: Sample Mean Distributions</h2>
+<h2>Summary: Sample Mean Distributions</h2>
 <ul>
 <li><span class="math inline">\(\overline{X}\)</span> is unbiased for <span class="math inline">\(\mu\)</span>; SD shrinks as <span class="math inline">\(n\)</span> increases<br>
 </li>
@@ -458,14 +461,14 @@ MATH 365
 <li>If population is arbitrary, <span class="math inline">\(\overline{X}\)</span> is <strong>approximately normal</strong> for large <span class="math inline">\(n\)</span></li>
 </ul>
 <div class="fragment">
-<p><span class="emoji" data-emoji="point_right">👉</span> CLT is an amazing result — it helps us use normal-based methods even when data aren’t normal!</p>
+<p>→ CLT is an amazing result — it helps us use normal-based methods even when data aren’t normal!</p>
 </div>
 
 </section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
-
+<p>MATH 365 · Mathematical Statistics</p>
 </div>
 </div></div>
 
