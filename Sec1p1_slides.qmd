@@ -16,6 +16,16 @@ format:
     transition: fade
     preview-links: auto
     notes: true
+    include-in-header:
+      text: |
+        <style>
+        /* typeable answer boxes: click and type during class; text is not saved */
+        .reveal .ws.ed, .reveal .ws-l.ed { text-align: left; font-size: 0.9em; color: #1a3a8a;
+          border: 1px dashed #B9BDC6; border-radius: 3px; padding: 0.2em 0.5em; margin: 0.3em 0; outline: none; }
+        .reveal .ws.ed   { min-height: 2.5em; }
+        .reveal .ws-l.ed { min-height: 5em; }
+        .reveal .ws.ed:focus, .reveal .ws-l.ed:focus { border: 1px solid #1F2A44; }
+        </style>
 from: markdown+emoji
 execute:
   echo: true
@@ -64,6 +74,11 @@ editor:
 
 ::: {.callout .callout-note title="Alzheimer's Disease"}
 Does long-term treatment with **gantenerumab** delay the onset of Alzheimer’s symptoms in people who are genetically at high risk but not yet showing signs of the disease?
+
+What is the population of interest?
+:::
+
+::: {.ws-l .ed contenteditable="true"}
 :::
 
 ## More Research Questions
@@ -72,10 +87,18 @@ Does long-term treatment with **gantenerumab** delay the onset of Alzheimer’s 
 You work for a startup that manufactures **smart toothbrushes** with pressure sensors.Sensors should register a force between **2.0 and 2.5 Newtons** during calibration testing. How do you know if your **production process is working properly**?
 :::
 
+::: {.ws-l .ed contenteditable="true"}
+:::
+
 ## More Research Questions
 
 ::: {.callout .callout-note title="Anorexia"}
 A team of psychologists is conducting a study of adolescents diagnosed with **anorexia nervosa**. They wish to know whether **Family-Based Therapy (FT)** or **Cognitive Behavioral Therapy (CBT)** is more effective.
+
+What is the population of interest?
+:::
+
+::: {.ws-l .ed contenteditable="true"}
 :::
 
 
@@ -228,6 +251,11 @@ B. Studying whether a new fertilizer increases crop yield for future harvests
 C. Calculating the proportion of Amazon packages delivered incorrectly last month  
 D. Estimating the median income of households in Kalamazoo County using Census data
 
+Explain your choice.
+
+:::
+
+::: {.ws .ed contenteditable="true"}
 :::
 
 
