@@ -168,7 +168,7 @@ Welch’s method (separate variances) is more **robust** even if sample sizes di
 
 ---
 
-## Two-Sample Type II Error Probabilities for the **sleepdata**
+## Two-Sample Type II Error Probabilities for the **sleepdata** {.small-code}
 
 Suppose sample size $n$ is fixed: find $\beta$ and power!
 

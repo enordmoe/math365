@@ -289,7 +289,7 @@ $$
 
 ---
 
-## Example 7.8: Sample Size via Wald Interval 
+## Example 7.8: Sample Size via Wald Interval {.smaller}
 
 To ensure a 95% confidence interval for $p$ has width $ME = 0.05$,  
 we can use the Wald interval sample size formula:
