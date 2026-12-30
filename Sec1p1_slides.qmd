@@ -187,11 +187,11 @@ Part 1 of the Day 1 handout, about 4 minutes. The answers are in the key. Let th
 <table class="fillin">
 <tr><th class="lab">Question</th><th>Who or what is it about?</th><th>Could we list them today?</th></tr>
 <tr><td class="lab" colspan="3"><strong>Furnaces.</strong> A company inspects 50 furnaces, picked at random from all those it built last year.</td></tr>
-<tr><td class="lab">What fraction of last year's furnaces are faulty?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
-<tr><td class="lab">What fraction of next year's will be faulty?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+<tr><td class="lab">What fraction of <strong>last year's</strong> furnaces are faulty?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+<tr><td class="lab">What fraction of <strong>next year's</strong> will be faulty?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
 <tr><td class="lab" colspan="3"><strong>Petition.</strong> A clerk checks 200 signatures, picked at random from one ballot petition.</td></tr>
-<tr><td class="lab">What fraction of this petition's signatures are valid?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
-<tr><td class="lab">What fraction of next year's will be valid?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+<tr><td class="lab">What fraction of <strong>this</strong> petition's signatures are valid?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+<tr><td class="lab">What fraction of <strong>next year's</strong> will be valid?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
 </table>
 ```
 
