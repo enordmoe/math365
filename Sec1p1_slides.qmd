@@ -47,6 +47,52 @@ editor:
     wrap: 72
 ---
 
+## What Grade Would You Give 2026?
+
+Write a grade from **0 to 100** on your slip of paper.
+
+No name and no explanation needed.
+
+::: {.notes}
+About 6 minutes for this slide and the next one.
+
+1. Have this slide up as students walk in. Collect the slips after attendance.
+2. Go to the next slide. Draw 4 slips and read them out. Ask for a best guess at the class average and how far off it could be. Get them to commit to a number.
+3. A student adds up all the slips while you talk. Reveal the class average.
+:::
+
+## From Four Grades to Many {.smaller}
+
+We drew **four slips** at random.
+
+a. From just these four, what's your best guess for the **class average**? How far off could you be?
+
+::: {.ws .ed .one contenteditable="true"}
+:::
+
+b. **Stat of the day:** In a December poll, 2,000 Americans graded 2026. What was their average?
+
+::: {.ws .ed .one contenteditable="true"}
+:::
+
+c. Could our class's grades tell us about **all K students**? About **all Americans**?
+
+::: {.ws .ed .one contenteditable="true"}
+:::
+
+::: {.notes}
+* Reveal the class average after (a).
+* Stat of the day: the average was 79%, a C+. Reveal it after students guess.
+* Then ask, "Who's missing from the poll?" It was an online poll of people with internet access and a streaming subscription. They weren't a random sample.
+* Source: [Talker Research](https://talkerresearch.com/was-2026-a-good-year-americans-grade-it-a-c/), December 11 to 17, 2026.
+
+You can come back to the slips all day:
+
+* **Descriptive:** the average of all the slips describes our class.
+* **Inferential:** guessing the class average from 4 slips.
+* **Probability:** if we knew every grade in the class, how likely is it that 4 random slips would average above 90?
+:::
+
 ## Topics for Today
 
 ::: {.incremental}
@@ -61,7 +107,6 @@ editor:
 ## Research Questions
 
 ::: {.incremental}
-1. What grade would Americans give the year 2026?
 1. Are fast talkers more likely to get hired for a sales job?
 1. Can a dog's DNA predict how bold it will be?
 1. Do "You might also like" suggestions bring online shoppers back?
@@ -75,7 +120,6 @@ editor:
 
 From the Stats in the Wild log:
 
-* 2026 grade (Dec 26): online poll of 2,000 people, average 79%, a C+. The pollster surveyed people with a streaming subscription and internet access, so ask who is missing.
 * Fast talkers (Dec 30): 254 adults heard the same computer voice at a fast or slow speed, assigned at random.
 * Dog DNA (Dec 25): 1,089 retrievers from one service-dog program.
 * Suggestions (Dec 28): one online store randomly assigned customers to see them or not.
