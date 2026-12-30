@@ -1,0 +1,114 @@
+/* DEMO Option I: Tinted blocks: math365.scss (with PR 5 fixes) plus the rules at the end. */
+/* Math 365 slide theme ("Option G: notes", adopted Winter 2027).
+   White page, serif type, plain bold labels, thin light boxes only around key results.
+   The previous theme is kept in archive/spr26_style/custom.scss. */
+
+/*-- scss:defaults --*/
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+$navy:   #1F2A44;
+$ink:    #222226;
+$rule:   #D4D6DB;
+
+$body-bg: #FFFFFF;
+$body-color: $ink;
+$link-color: #2B4C8C;
+$font-family-sans-serif: "Source Serif 4", Georgia, serif;
+$font-family-monospace: "Fira Code", Menlo, monospace;
+$presentation-font-size-root: 38px;
+$presentation-heading-font: "Source Serif 4", Georgia, serif;
+$presentation-heading-color: $navy;
+$presentation-heading-font-weight: 600;
+$presentation-h2-font-size: 1.45em;
+$code-block-bg: #F6F6F7;
+$code-block-border-color: #E4E5E8;
+
+/*-- scss:rules --*/
+/* Quarto drops the quotes around "Source Serif 4", which makes browsers ignore it; restate it quoted. */
+:root {
+  --r-main-font: "Source Serif 4", Georgia, serif;
+  --r-heading-font: "Source Serif 4", Georgia, serif;
+}
+.reveal h2 { padding-bottom: 0.2em; border-bottom: 1px solid $rule; margin-bottom: 0.5em; }
+.reveal h3 { color: $navy; font-weight: 600; }
+.reveal strong { font-weight: 600; }
+.reveal .slides section > h2:empty { display: none; }
+
+/* Title slide: plain, left aligned */
+#title-slide { text-align: left; }
+#title-slide .title { color: $navy; font-size: 2.1em; line-height: 1.15; }
+#title-slide .subtitle { color: #555; font-style: italic; font-size: 1.05em; }
+#title-slide .quarto-title-authors { justify-content: flex-start; text-align: left; }
+#title-slide .quarto-title-author-name { color: #555; }
+
+/* Section (level-1) slides */
+.reveal section.title-slide h1 { color: $navy; font-weight: 600; font-size: 1.8em; }
+
+/* All callouts (Definition, Tip, Note, ...): bold label, upright text, no box or icon */
+.reveal div.callout,
+.reveal div.callout.callout-style-default,
+.reveal div.callout.callout-style-simple {
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  border-radius: 0; padding: 0; margin: 0.6em 0;
+}
+.reveal div.callout .callout-icon-container { display: none; }
+.reveal div.callout div.callout-title { background: transparent !important; padding: 0; }
+.reveal div.callout div.callout-title p,
+.reveal div.callout.callout-style-default div.callout-title p {
+  color: $ink; font-weight: 600; font-size: 1em; margin: 0 0 0.2em 0;
+}
+.reveal div.callout div.callout-title p strong { color: inherit; font-weight: inherit; }
+.reveal div.callout .callout-content { padding: 0; }
+
+/* Key results (Theorem, Proposition: use .callout-important): thin light box */
+.reveal div.callout.callout-important,
+.reveal div.callout.callout-important.callout-style-default {
+  border: 1px solid #B9BDC6 !important; border-radius: 3px;
+  padding: 0.5em 0.8em; margin: 0.6em 0 0.9em;
+}
+.reveal .slides section div.callout.callout-important { font-size: 0.85em; }
+
+/* Discussion question block: ::: {.callout-question} */
+.callout-question { margin: 0.6em 0; }
+.callout-question::before { content: "Question"; font-weight: 600; display: block; margin-bottom: 0.2em; }
+
+/* Keep plots inside tabs above the footer */
+.reveal .panel-tabset img { max-height: 400px; width: auto; }
+
+/* Long code listings: ## Title {.small-code} shows the whole block without scrolling */
+.reveal .slides section.small-code pre { font-size: 0.42em; }
+.reveal .slides section.small-code pre code { max-height: none; }
+
+/* Kept from the previous custom.scss */
+.callout.callout-example { background: transparent; border: none; }
+.callout ul { margin-top: 0.5em; margin-bottom: 0.5em; }
+.tiny { font-size: 60% !important; line-height: 1.2; }
+.MathJax .mtext { font-family: inherit !important; }
+
+.reveal blockquote {
+  background: none; box-shadow: none; border-left: 2px solid $rule; width: 90%;
+  padding-left: 0.8em; font-style: italic; color: $ink;
+}
+.reveal .slide-number { background: transparent; color: #999; font-family: "Source Serif 4", serif; }
+.reveal .footer { color: #999; }
+.reveal .progress { color: #9AA0AA; height: 2px; }
+
+/* ===== Option I: Tinted blocks -- color by role, sans-serif headings ===== */
+:root { --r-heading-font: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; }
+.reveal h1, .reveal h2, .reveal h3 { font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; font-weight: 600; }
+.reveal h2 { border-bottom: none; letter-spacing: -0.01em; }
+.reveal ul li::marker { color: #D2601A; }
+@mixin block($fill, $edge, $label) {
+  background: $fill !important; border-left: 4px solid $edge !important; border-radius: 3px;
+  padding: 0.45em 0.8em !important;
+  div.callout-title p { color: $label; font-family: "Source Sans 3", sans-serif; letter-spacing: 0.01em; }
+}
+.reveal div.callout.callout-note.callout-style-default      { @include block(#EEF3FA, #3B6EA8, #24507F); }
+.reveal div.callout.callout-important.callout-style-default { @include block(#FFF5E8, #D2601A, #8A3A0C); border-top: none !important; border-right: none !important; border-bottom: none !important; margin: 0.6em 0 0.9em; }
+.reveal div.callout.callout-tip.callout-style-default       { @include block(#EEF6F0, #3E8E5E, #2A6643); }
+.reveal div.callout.callout-warning.callout-style-default, .reveal div.callout.callout-caution.callout-style-default { @include block(#FCEDEC, #B8463C, #8C2A22); }
+.callout-question { background: #F4F0FA; border-left: 4px solid #6B4FA0; padding: 0.45em 0.8em; border-radius: 3px; }
+.callout-question::before { color: #4E3580; font-family: "Source Sans 3", sans-serif; }
+#title-slide .title { font-family: "Source Sans 3", sans-serif; font-weight: 700; letter-spacing: -0.015em; }
+#title-slide .subtitle { color: #D2601A; font-style: normal; font-family: "Source Sans 3", sans-serif; }
+.reveal .progress { color: #D2601A; height: 3px; }
