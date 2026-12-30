@@ -1,9 +1,12 @@
-/* Math 365 slide theme ("Option G: notes", adopted Winter 2027).
-   White page, serif type, plain bold labels, thin light boxes only around key results.
-   The previous theme is kept in archive/spr26_style/custom.scss. */
+/* Math 365 slide theme ("Option I: tinted blocks", adopted Winter 2027).
+   Built on Option G (white page, serif body, light boxes on key results) with
+   sans-serif headings and callouts tinted by role: Definition (callout-note) blue,
+   Theorem/Proposition (callout-important) cream with an orange edge, tips green,
+   warnings red, discussion questions (.callout-question) lilac. Prints fine.
+   The Spring 2026 theme is kept in archive/spr26_style/custom.scss. */
 
 /*-- scss:defaults --*/
-@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Fira+Code:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap');
 
 $navy:   #1F2A44;
 $ink:    #222226;
@@ -91,3 +94,23 @@ $code-block-border-color: #E4E5E8;
 .reveal .slide-number { background: transparent; color: #999; font-family: "Source Serif 4", serif; }
 .reveal .footer { color: #999; }
 .reveal .progress { color: #9AA0AA; height: 2px; }
+
+/* ----- Warmer layer (Option I): sans-serif headings and role-tinted callouts ----- */
+:root { --r-heading-font: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; }
+.reveal h1, .reveal h2, .reveal h3 { font-family: "Source Sans 3", "Helvetica Neue", Arial, sans-serif; font-weight: 600; }
+.reveal h2 { border-bottom: none; letter-spacing: -0.01em; }
+.reveal ul li::marker { color: #D2601A; }
+@mixin block($fill, $edge, $label) {
+  background: $fill !important; border-left: 4px solid $edge !important; border-radius: 3px;
+  padding: 0.25em 0.75em !important; margin: 0.35em 0;
+  div.callout-title p { color: $label; font-family: "Source Sans 3", sans-serif; letter-spacing: 0.01em; }
+}
+.reveal div.callout.callout-note.callout-style-default      { @include block(#EEF3FA, #3B6EA8, #24507F); }
+.reveal div.callout.callout-important.callout-style-default { @include block(#FFF5E8, #D2601A, #8A3A0C); border-top: none !important; border-right: none !important; border-bottom: none !important; margin: 0.6em 0 0.9em; }
+.reveal div.callout.callout-tip.callout-style-default       { @include block(#EEF6F0, #3E8E5E, #2A6643); }
+.reveal div.callout.callout-warning.callout-style-default, .reveal div.callout.callout-caution.callout-style-default { @include block(#FCEDEC, #B8463C, #8C2A22); }
+.callout-question { background: #F4F0FA; border-left: 4px solid #6B4FA0; padding: 0.45em 0.8em; border-radius: 3px; }
+.callout-question::before { color: #4E3580; font-family: "Source Sans 3", sans-serif; }
+#title-slide .title { font-family: "Source Sans 3", sans-serif; font-weight: 700; letter-spacing: -0.015em; }
+#title-slide .subtitle { color: #D2601A; font-style: normal; font-family: "Source Sans 3", sans-serif; }
+.reveal .progress { color: #D2601A; height: 3px; }
