@@ -89,8 +89,8 @@ From the Stats in the Wild log:
 
 ## More Research Questions
 
-::: {.callout .callout-note title="College Mental Health"}
-Researchers screened students at **26 U.S. colleges**. They randomly assigned **6,205** who had, or were at high risk for, anxiety, depression or an eating disorder to a **therapy app with a coach** or a **referral for campus care**. Does the app work better?
+::: {.callout .callout-note title="New Year's Resolutions"}
+Researchers in Sweden randomly assigned people making **New Year's resolutions** to one of **three kinds of goal advice** or to **no advice**, then checked in monthly for a year. Does advice help people keep their resolutions?
 
 What is the population of interest?
 :::
@@ -99,12 +99,34 @@ What is the population of interest?
 :::
 
 ::: aside
-Newman et al. (2026), [*Nature Human Behaviour*](https://doi.org/10.1038/s41562-026-02454-z)
+Oscarsson et al. (2026), [*PLOS ONE*](https://doi.org/10.1371/journal.pone.0356164)
 :::
 
 ::: {.notes}
-* After six months, 56.2% of the app group met the criteria for at least one disorder, compared with 61.1% of the referral group.
-* The population could be these colleges' students at the time, or all such students, including future ones. The question "does it work?" points to the second.
+* At 12 months, 59.4% of those who answered said they were mostly keeping their resolution. None of the three kinds of advice did significantly better than no advice.
+* Only 453 of the 554 answered at 12 months. Ask who is missing.
+* Participants volunteered, so the sampled population may differ from the target population.
+:::
+
+## More Research Questions
+
+::: {.callout .callout-note title="Cats and Their Owners"}
+Researchers in Japan followed **19 cat owners and their 29 cats** at home for a month. They measured **oxytocin**, a hormone linked to bonding, and used **Bluetooth collars** to track how close each cat stayed. Are people and their cats in sync?
+
+What is the population of interest?
+:::
+
+::: {.ws-l .ed contenteditable="true"}
+:::
+
+::: aside
+Takagi et al. (2026), [*iScience*](https://doi.org/10.1016/j.isci.2026.117934)
+:::
+
+::: {.notes}
+* Owners with higher oxytocin tended to have cats with higher oxytocin. Owners whose cats stayed closer reported more energy.
+* Nobody assigned cats to owners, so this is an observational study. The link could run either way or come from something they share, such as the same home.
+* The owners volunteered through social media and flyers, and 16 of the 19 were women. Ask whether they represent all cat owners.
 :::
 
 ## More Research Questions
@@ -126,27 +148,6 @@ Jha et al. (2026), [arXiv:2605.19149](https://arxiv.org/abs/2605.19149)
 * 1,297 of the 2,000 runs (65%) included something the researchers rated as unsafe.
 * Every one of those runs had an error planted on purpose, so 65% isn't the rate in everyday use.
 * There is no list of runs to sample from. The interest is in a process, as in quality control.
-:::
-
-## More Research Questions
-
-::: {.callout .callout-note title="New Year's Resolutions"}
-Researchers in Sweden randomly assigned people making **New Year's resolutions** to one of **three kinds of goal advice** or to **no advice**, then checked in monthly for a year. Does advice help people keep their resolutions?
-
-What is the population of interest?
-:::
-
-::: {.ws-l .ed contenteditable="true"}
-:::
-
-::: aside
-Oscarsson et al. (2026), [*PLOS ONE*](https://doi.org/10.1371/journal.pone.0356164)
-:::
-
-::: {.notes}
-* At 12 months, 59.4% of those who answered said they were mostly keeping their resolution. None of the three kinds of advice did significantly better than no advice.
-* Only 453 of the 554 answered at 12 months. Ask who is missing.
-* Participants volunteered, so the sampled population may differ from the target population.
 :::
 
 
