@@ -23,7 +23,12 @@ $code-block-bg: #F6F6F7;
 $code-block-border-color: #E4E5E8;
 
 /*-- scss:rules --*/
-.reveal h2 { padding-bottom: 0.2em; border-bottom: 1px solid $rule; margin-bottom: 0.9em; }
+/* Quarto drops the quotes around "Source Serif 4", which makes browsers ignore it; restate it quoted. */
+:root {
+  --r-main-font: "Source Serif 4", Georgia, serif;
+  --r-heading-font: "Source Serif 4", Georgia, serif;
+}
+.reveal h2 { padding-bottom: 0.2em; border-bottom: 1px solid $rule; margin-bottom: 0.5em; }
 .reveal h3 { color: $navy; font-weight: 600; }
 .reveal strong { font-weight: 600; }
 .reveal .slides section > h2:empty { display: none; }
@@ -65,6 +70,13 @@ $code-block-border-color: #E4E5E8;
 /* Discussion question block: ::: {.callout-question} */
 .callout-question { margin: 0.6em 0; }
 .callout-question::before { content: "Question"; font-weight: 600; display: block; margin-bottom: 0.2em; }
+
+/* Keep plots inside tabs above the footer */
+.reveal .panel-tabset img { max-height: 400px; width: auto; }
+
+/* Long code listings: ## Title {.small-code} shows the whole block without scrolling */
+.reveal .slides section.small-code pre { font-size: 0.42em; }
+.reveal .slides section.small-code pre code { max-height: none; }
 
 /* Kept from the previous custom.scss */
 .callout.callout-example { background: transparent; border: none; }
