@@ -284,8 +284,6 @@ Ask students: Have you ever encountered biased sampling in a study or article?
 
 # Appendix: Probability Review
 
-For reference. The Skills Check covers most of this material.
-
 ## Random Variables & Probability Models
 
 - A **random variable** assigns a number to each outcome in a sample space.
