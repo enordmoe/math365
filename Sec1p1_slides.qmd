@@ -49,21 +49,24 @@ editor:
 
 ## What Grade Would You Give 2026?
 
-Write a grade from **0 to 100** on your slip of paper.
+On a piece of paper, write the grade you'd give 2026, from **0 to 100**.
 
-No name and no explanation needed.
+Go with your gut, and don't compare with your neighbor.
+
+Once it's written, don't change it.
 
 ::: {.notes}
 About 6 minutes for this slide and the next one.
 
-1. Have this slide up as students walk in. Collect the slips after attendance.
-2. Go to the next slide. Draw 4 slips and read them out. Ask for a best guess at the class average and how far off it could be. Get them to commit to a number.
-3. A student adds up all the slips while you talk. Reveal the class average.
+1. Have this slide up as students walk in. They keep their papers; nothing is collected.
+2. Say, "I'll call on you for your number in a minute. Just the number, no explanation needed."
+3. Go to the next slide. Call on 4 students chosen at random from the class list. Ask everyone for a best guess at the class average and how far off it could be. Get them to commit to a number.
+4. Call on everyone else, average all the numbers together, and compare with the guesses.
 :::
 
 ## From Four Grades to Many {.smaller}
 
-We drew **four slips** at random.
+We called on **four people** at random.
 
 a. From just these four, what's your best guess for the **class average**? How far off could you be?
 
@@ -81,16 +84,16 @@ c. Could our class's grades tell us about **all K students**? About **all Americ
 :::
 
 ::: {.notes}
-* Reveal the class average after (a).
+* After (a), call on everyone else and average all the numbers.
 * Stat of the day: the average was 79%, a C+. Reveal it after students guess.
 * Then ask, "Who's missing from the poll?" It was an online poll of people with internet access and a streaming subscription. They weren't a random sample.
 * Source: [Talker Research](https://talkerresearch.com/was-2026-a-good-year-americans-grade-it-a-c/), December 11 to 17, 2026.
 
-You can come back to the slips all day:
+You can come back to these grades all day:
 
-* **Descriptive:** the average of all the slips describes our class.
-* **Inferential:** guessing the class average from 4 slips.
-* **Probability:** if we knew every grade in the class, how likely is it that 4 random slips would average above 90?
+* **Descriptive:** the average of all our grades describes our class.
+* **Inferential:** guessing the class average from 4 grades.
+* **Probability:** if we knew every grade in the class, how likely is it that 4 random grades would average above 90?
 :::
 
 ## Topics for Today
