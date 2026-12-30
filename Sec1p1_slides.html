@@ -133,6 +133,15 @@
   .reveal .ws.ed   { min-height: 2.5em; }
   .reveal .ws-l.ed { min-height: 5em; }
   .reveal .ws.ed:focus, .reveal .ws-l.ed:focus { border: 1px solid #1F2A44; }
+  .reveal table.fillin { border-collapse: collapse; width: 100%; margin: 0; font-size: 0.85em; }
+  .reveal table.fillin th, .reveal table.fillin td { border: 1px solid #B9BDC6 !important;
+    text-align: left; vertical-align: middle; padding: 0.3em 0.5em; }
+  .reveal table.fillin .lab { width: 44%; }
+  .reveal table.fillin td[contenteditable] { height: 2.6em; color: #1a3a8a; outline: none; }
+  .reveal table.fillin td[contenteditable]:focus { box-shadow: inset 0 0 0 1px #1F2A44; }
+  .reveal .blank { display: inline-block; min-width: 9em; min-height: 1.2em; padding: 0 0.3em; vertical-align: bottom;
+    border-bottom: 1px solid #222226; color: #1a3a8a; outline: none; }
+  .reveal .blank:focus { border-bottom: 2px solid #1F2A44; }
   </style>
 </head>
 <body class="quarto-light">
@@ -156,16 +165,17 @@ MATH 365
 <h2>Topics for Today</h2>
 <ul>
 <li class="fragment">Foundational ideas and terminology</li>
-<li class="fragment">Probability review</li>
+<li class="fragment">In-class activity: what can a sample tell us?</li>
+<li class="fragment">For reference: a probability review in the appendix</li>
 </ul>
 </section>
 <section id="research-questions" class="slide level2">
 <h2>Research Questions</h2>
 <ol type="1">
-<li class="fragment">What is the average height of K basketball players?</li>
-<li class="fragment">What proportion of 2024 K graduates studied abroad?</li>
-<li class="fragment">What proportion of Michigan drivers hold their cell phones while driving?</li>
-<li class="fragment">What proportion of Amazon deliveries go to wrong address?</li>
+<li class="fragment">What grade would Americans give the year 2026?</li>
+<li class="fragment">Are fast talkers more likely to get hired for a sales job?</li>
+<li class="fragment">Can a dog’s DNA predict how bold it will be?</li>
+<li class="fragment">Do “You might also like” suggestions bring online shoppers back?</li>
 </ol>
 <aside class="notes">
 <ul>
@@ -173,6 +183,13 @@ MATH 365
 <li>Is this feasible?</li>
 <li>Is this a statistical question? Is it an inferential question</li>
 <li>Is this a real or conceptual population? (Devore)</li>
+</ul>
+<p>From the Stats in the Wild log:</p>
+<ul>
+<li>2026 grade (Dec 26): online poll of 2,000 people, average 79%, a C+. The pollster surveyed people with a streaming subscription and internet access, so ask who is missing.</li>
+<li>Fast talkers (Dec 30): 254 adults heard the same computer voice at a fast or slow speed, assigned at random.</li>
+<li>Dog DNA (Dec 25): 1,089 retrievers from one service-dog program.</li>
+<li>Suggestions (Dec 28): one online store randomly assigned customers to see them or not.</li>
 </ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -208,14 +225,14 @@ MATH 365
 </section>
 <section id="more-research-questions" class="slide level2">
 <h2>More Research Questions</h2>
-<div title="Alzheimer's Disease">
+<div title="College Mental Health">
 <div class="callout callout-none no-icon callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
-<p><strong>Alzheimer’s Disease</strong></p>
+<p><strong>College Mental Health</strong></p>
 </div>
 <div class="callout-content">
-<p>Does long-term treatment with <strong>gantenerumab</strong> delay the onset of Alzheimer’s symptoms in people who are genetically at high risk but not yet showing signs of the disease?</p>
+<p>Researchers screened students at <strong>26 U.S. colleges</strong>. They randomly assigned <strong>6,205</strong> who had, or were at high risk for, anxiety, depression or an eating disorder to a <strong>therapy app with a coach</strong> or a <strong>referral for campus care</strong>. Does the app work better?</p>
 <p>What is the population of interest?</p>
 </div>
 </div>
@@ -224,35 +241,36 @@ MATH 365
 <div class="ws-l ed" contenteditable="true">
 
 </div>
-</section>
+
+<aside class="notes">
+<ul>
+<li>After six months, 56.2% of the app group met the criteria for at least one disorder, compared with 61.1% of the referral group.</li>
+<li>The population could be these colleges’ students at the time, or all such students, including future ones. The question “does it work?” points to the second.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+<aside><div>
+<p>Newman et al.&nbsp;(2026), <a href="https://doi.org/10.1038/s41562-026-02454-z"><em>Nature Human Behaviour</em></a></p>
+</div></aside></section>
 <section id="more-research-questions-1" class="slide level2">
 <h2>More Research Questions</h2>
-<div title="Quality Control">
+<div title="AI Agents">
 <div class="callout callout-none no-icon callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
-<p><strong>Quality Control</strong></p>
+<p><strong>AI Agents</strong></p>
 </div>
 <div class="callout-content">
-<p>You work for a startup that manufactures <strong>smart toothbrushes</strong> with pressure sensors. Sensors should register a force between <strong>2.0 and 2.5 Newtons</strong> during calibration testing. How do you know if your <strong>production process is working properly</strong>?</p>
-</div>
-</div>
-</div>
-</div>
-<div class="ws-l ed" contenteditable="true">
-
-</div>
-</section>
-<section id="more-research-questions-2" class="slide level2">
-<h2>More Research Questions</h2>
-<div title="Anorexia">
-<div class="callout callout-none no-icon callout-titled callout-style-simple">
-<div class="callout-body">
-<div class="callout-title">
-<p><strong>Anorexia</strong></p>
-</div>
-<div class="callout-content">
-<p>A team of psychologists is conducting a study of adolescents diagnosed with <strong>anorexia nervosa</strong>. They wish to know whether <strong>Family-Based Therapy (FT)</strong> or <strong>Cognitive Behavioral Therapy (CBT)</strong> is more effective.</p>
+<p>Researchers gave <strong>AI agents</strong> ordinary computer tasks and then made something go wrong, such as a <strong>broken link</strong> or a <strong>missing file</strong>. They did this <strong>2,000 times</strong>. How often will an AI agent do something <strong>unsafe</strong> when a task goes wrong?</p>
 <p>What is the population of interest?</p>
 </div>
 </div>
@@ -261,7 +279,66 @@ MATH 365
 <div class="ws-l ed" contenteditable="true">
 
 </div>
-</section>
+
+<aside class="notes">
+<ul>
+<li>1,297 of the 2,000 runs (65%) included something the researchers rated as unsafe.</li>
+<li>Every one of those runs had an error planted on purpose, so 65% isn’t the rate in everyday use.</li>
+<li>There is no list of runs to sample from. The interest is in a process, as in quality control.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+<aside><div>
+<p>Jha et al.&nbsp;(2026), <a href="https://arxiv.org/abs/2605.19149">arXiv:2605.19149</a></p>
+</div></aside></section>
+<section id="more-research-questions-2" class="slide level2">
+<h2>More Research Questions</h2>
+<div title="New Year's Resolutions">
+<div class="callout callout-none no-icon callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>New Year’s Resolutions</strong></p>
+</div>
+<div class="callout-content">
+<p>Researchers in Sweden randomly assigned people making <strong>New Year’s resolutions</strong> to one of <strong>three kinds of goal advice</strong> or to <strong>no advice</strong>, then checked in monthly for a year. Does advice help people keep their resolutions?</p>
+<p>What is the population of interest?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="ws-l ed" contenteditable="true">
+
+</div>
+
+<aside class="notes">
+<ul>
+<li>At 12 months, 59.4% of those who answered said they were mostly keeping their resolution. None of the three kinds of advice did significantly better than no advice.</li>
+<li>Only 453 of the 554 answered at 12 months. Ask who is missing.</li>
+<li>Participants volunteered, so the sampled population may differ from the target population.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+<aside><div>
+<p>Oscarsson et al.&nbsp;(2026), <a href="https://doi.org/10.1371/journal.pone.0356164"><em>PLOS ONE</em></a></p>
+</div></aside></section>
 <section id="some-common-terminology" class="slide level2 smaller">
 <h2>Some Common Terminology</h2>
 <ul>
@@ -278,6 +355,137 @@ MATH 365
 </ul></li>
 </ul>
 </div>
+</section>
+<section id="activity-what-can-a-sample-tell-us" class="slide level2 smaller">
+<h2>Activity: What Can a Sample Tell Us?</h2>
+<p>Work with a partner, using the handout. Some of these could go either way, so your reasons matter more than your answers.</p>
+<p>We pick 40 current K students at random from the registrar’s list and ask how much each one slept last night.</p>
+<ol type="a">
+<li>What could the 40 answers tell us about how <strong>all current K students</strong> slept last night?</li>
+</ol>
+<div class="ws ed" contenteditable="true">
+
+</div>
+<ol start="2" type="a">
+<li>What could they tell us about <strong>K students five years from now</strong>? What makes this question harder?</li>
+</ol>
+<div class="ws ed" contenteditable="true">
+
+</div>
+<aside class="notes">
+<p>Part 1 of the Day 1 handout, about 4 minutes. The answers are in the key. Let them argue about (b). Hold back the words “enumerative” and “analytic” until everyone has done “Name It Together.”</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="same-data-two-questions" class="slide level2 smaller">
+<h2>Same Data, Two Questions</h2>
+<table class="fillin caption-top">
+<tbody>
+<tr class="odd">
+<th class="lab" data-quarto-table-cell-role="th">Question</th>
+<th data-quarto-table-cell-role="th">Who or what is it about?</th>
+<th data-quarto-table-cell-role="th">Could we list them today?</th>
+</tr>
+<tr class="even">
+<td colspan="3" class="lab"><strong>Furnaces.</strong> A company inspects 50 furnaces, picked at random from all those it built last year.</td>
+</tr>
+<tr class="odd">
+<td class="lab">What fraction of last year's furnaces are faulty?</td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+</tr>
+<tr class="even">
+<td class="lab">What fraction of next year's will be faulty?</td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+</tr>
+<tr class="odd">
+<td colspan="3" class="lab"><strong>Petition.</strong> A clerk checks 200 signatures, picked at random from one ballot petition.</td>
+</tr>
+<tr class="even">
+<td class="lab">What fraction of this petition's signatures are valid?</td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+</tr>
+<tr class="odd">
+<td class="lab">What fraction of next year's will be valid?</td>
+<td contenteditable="true"></td>
+<td contenteditable="true"></td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>Part 2, about 5 minutes: pairs first, then compare answers.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="name-it-together" class="slide level2 smaller">
+<h2>Name It Together</h2>
+<p>Choose a question where you answered “no.” What would have to stay the same for the sample to help us?</p>
+<div class="ws ed" contenteditable="true">
+
+</div>
+<ul>
+<li>If we could list them all, it’s an <span class="blank" contenteditable="true"></span> study.</li>
+<li>If we couldn’t, it’s an <span class="blank" contenteditable="true"></span> study.</li>
+</ul>
+<p>When we pick at random from a list, probability tells us how far off our sample is likely to be. When there’s no list, we have to imagine a process that produces the data and assume it keeps working the same way. That imagined process is called a <span class="blank" contenteditable="true"></span>.</p>
+<aside class="notes">
+<p>End of Part 2 and Part 3, about 3 minutes, whole class. Blanks in order: enumerative, analytic, probability model.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="your-turn" class="slide level2 smaller">
+<h2>Your Turn</h2>
+<p>The dining hall picks 60 of yesterday’s lunch customers at random from its card-swipe records and asks how long each one waited in line. Write two questions these data might help answer.</p>
+<p>One where we <strong>could</strong> list everyone:</p>
+<div class="ws ed" contenteditable="true">
+
+</div>
+<p>One where we <strong>couldn’t</strong>:</p>
+<div class="ws ed" contenteditable="true">
+
+</div>
+<aside class="notes">
+<p>Part 4, about 3 minutes. Hear from two or three pairs.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="some-less-common-terminology" class="slide level2">
 <h2>Some Less Common Terminology</h2>
@@ -341,15 +549,10 @@ MATH 365
           display:block!important;
       }</style></aside>
 </section>
-<section id="group-exercise-exploring-kidney-cancer-data" class="title-slide slide level1 center">
-<h1>Group Exercise: Exploring Kidney Cancer Data</h1>
-
-</section>
-
 <section>
-<section id="probability-review" class="title-slide slide level1 center">
-<h1>Probability Review</h1>
-
+<section id="appendix-probability-review" class="title-slide slide level1 center">
+<h1>Appendix: Probability Review</h1>
+<p>For reference. The Skills Check covers most of this material.</p>
 </section>
 <section id="random-variables-probability-models" class="slide level2">
 <h2>Random Variables &amp; Probability Models</h2>
@@ -416,29 +619,6 @@ V(aX + bY) = a^2 \, V(X) + b^2 \, V(Y) + 2ab \, \text{Cov}(X, Y)
 \text{Cov}(aX + bY, Z) = a \, \text{Cov}(X, Z) + b \, \text{Cov}(Y, Z)
 \]</span></p></li>
 </ul>
-</section>
-<section id="check-your-understanding" class="slide level2">
-<h2>Check Your Understanding</h2>
-<div title="Think-Pair-Share">
-<div class="callout callout-none no-icon callout-titled callout-style-simple">
-<div class="callout-body">
-<div class="callout-title">
-<p><strong>Think-Pair-Share</strong></p>
-</div>
-<div class="callout-content">
-<p>Which of the following best describes an <em>analytic study</em>?</p>
-<p>A. Estimating the average tuition cost for all U.S. colleges in 2023<br>
-B. Studying whether a new fertilizer increases crop yield for future harvests<br>
-C. Calculating the proportion of Amazon packages delivered incorrectly last month<br>
-D. Estimating the median income of households in Kalamazoo County using Census data</p>
-<p>Explain your choice.</p>
-</div>
-</div>
-</div>
-</div>
-<div class="ws ed" contenteditable="true">
-
-</div>
 
 </section></section>
     </div>
