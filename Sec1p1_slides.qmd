@@ -56,8 +56,8 @@ On a piece of paper, write the grade you'd give 2026 on a **0 to 100** scale.
 ::: {.notes}
 About 9 minutes for this slide and the next one.
 
-1. Have this slide up as students walk in. Everyone records a grade on their own paper and keeps it.
-2. Bring the class list, already in random order. Read down it, and have each student say their number as you call their name.
+1. Everyone records a grade on paper as they come in.
+2. Read down the class list, already in random order. Students say their number when they hear their name.
 3. Pause after the first 4 and go to the next slide.
 :::
 
@@ -81,18 +81,16 @@ c. Can we safely generalize from the class grades to **all K students**? To **al
 :::
 
 ::: {.notes}
-* **Pause after the first 4.** Work out their average together. Because the list is in random order, the first 4 names are a random sample of the class.
-* For (a), ask what that average tells us about the whole class. Get a best guess and how far off it could be before you go on.
-* **Then read the rest of the list.** Average all the grades and compare with the guesses.
-* Stat of the day: the average was 79%, a C+. Reveal it after students guess.
-* Then ask, "Who's missing from the poll?" It was an online poll of people with internet access and a streaming subscription. They weren't a random sample.
-* For (c), the 4 were a random sample of the class, but the class isn't a random sample of K students or of Americans.
-* Source: [Talker Research](https://talkerresearch.com/was-2026-a-good-year-americans-grade-it-a-c/), December 11 to 17, 2026.
+* **After the first 4:** we find their average together. The list is in random order, so these 4 are a random sample of our class.
+* **(a)** What can we infer about the whole class? We settle on a best guess and how far off we could be.
+* **Read the rest of the list.** We average all the grades and see how close we came.
+* **(b)** The poll average was 79%, a C+. Who's missing? It was an online poll of people with internet access and a streaming subscription, not a random sample. ([Talker Research](https://talkerresearch.com/was-2026-a-good-year-americans-grade-it-a-c/), December 11 to 17, 2026)
+* **(c)** Our 4 were a random sample of the class, but our class isn't a random sample of K students or of Americans.
 
-Leave the average of the first 4 and the class average on the board. You can come back to them all day:
+We can come back to these grades all day:
 
 * **Descriptive:** the average of all our grades describes our class.
-* **Inferential:** guessing the class average from the first 4 grades.
+* **Inferential:** we guessed the class average from the first 4.
 * **Probability:** if we knew every grade in the class, how likely is it that 4 random grades would average above 90?
 :::
 
