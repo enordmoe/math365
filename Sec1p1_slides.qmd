@@ -108,12 +108,17 @@ We can come back to these grades all day:
 ## Research Questions
 
 ::: {.callout-note title="New Year's Resolutions"}
-Researchers in Sweden randomly assigned people making **New Year's resolutions** to one of **three kinds of goal advice** or to **no advice**, then checked in monthly for a year. Does advice help people keep their resolutions?
-
-What is the population of interest? How was the sample chosen?
+Researchers in Sweden gave some people **advice on keeping their New Year's resolutions** and gave others **no advice**. They checked in with everyone for a year. Does advice help?
 :::
 
-::: {.ws-l .ed contenteditable="true"}
+::: {style="font-size: 0.8em"}
+```{=html}
+<table class="fillin">
+<tr><td class="lab">a. How do you think the researchers found their participants?</td><td contenteditable="true"></td></tr>
+<tr><td class="lab">b. Who or what do we want to learn about?</td><td contenteditable="true"></td></tr>
+<tr><td class="lab">c. Could we list them all today?</td><td contenteditable="true"></td></tr>
+</table>
+```
 :::
 
 ::: aside
@@ -121,20 +126,28 @@ Oscarsson et al. (2026), [*PLOS ONE*](https://doi.org/10.1371/journal.pone.03561
 :::
 
 ::: {.notes}
-* At 12 months, 59.4% of those who answered said they were mostly keeping their resolution. None of the three kinds of advice did significantly better than no advice.
-* Only 453 of the 554 answered at 12 months. Ask who is missing.
-* Participants volunteered, so the sampled population may differ from the target population. The advice was assigned at random, but the people weren't sampled at random.
+* Students reason from the description. They don't need to know the study.
+* **(a)** Nobody has a list of everyone making a resolution, so they probably asked for volunteers. They did.
+* **(b, c)** Anyone who makes a resolution, now or in the future. We couldn't list them.
+* **Compare with our 2026 grades:** we wanted to learn about our class, and everyone was on the class list.
+* Keep each of these three slides to a minute or two. Hold the words "enumerative" and "analytic" for later. Part 3 of the activity asks the same question about listing.
+* If they ask: no kind of advice clearly beat getting no advice.
 :::
 
 ## Research Questions
 
 ::: {.callout-note title="Cats and Their Owners"}
-Researchers in Japan followed **19 cat owners and their 29 cats** at home for a month. They measured **oxytocin**, a hormone linked to bonding, and used **Bluetooth collars** to track how close each cat stayed. Are people and their cats in sync?
-
-What is the population of interest? How was the sample chosen?
+Researchers in Japan followed **19 cat owners and their 29 cats** for a month. They measured a hormone linked to bonding in both the people and the cats. Are people and their cats in sync?
 :::
 
-::: {.ws-l .ed contenteditable="true"}
+::: {style="font-size: 0.8em"}
+```{=html}
+<table class="fillin">
+<tr><td class="lab">a. How do you think the researchers found their participants?</td><td contenteditable="true"></td></tr>
+<tr><td class="lab">b. Who or what do we want to learn about?</td><td contenteditable="true"></td></tr>
+<tr><td class="lab">c. Could we list them all today?</td><td contenteditable="true"></td></tr>
+</table>
+```
 :::
 
 ::: aside
@@ -142,20 +155,25 @@ Takagi et al. (2026), [*iScience*](https://doi.org/10.1016/j.isci.2026.117934)
 :::
 
 ::: {.notes}
-* Owners with higher oxytocin tended to have cats with higher oxytocin. Owners whose cats stayed closer reported more energy.
-* Nobody assigned cats to owners, so this is an observational study. The link could run either way or come from something they share, such as the same home.
-* The owners volunteered through social media and flyers, and 16 of the 19 were women. Ask whether they represent all cat owners.
+* **(a)** They asked for volunteers through social media and flyers.
+* **(b, c)** Cats and their owners in general, including future ones. We couldn't list them.
+* If they ask: owners with higher levels tended to have cats with higher levels.
 :::
 
 ## Research Questions
 
 ::: {.callout-note title="AI Agents"}
-Researchers gave **AI agents** ordinary computer tasks and then made something go wrong, such as a **broken link** or a **missing file**. They did this **2,000 times**. How often will an AI agent do something **unsafe** when a task goes wrong?
-
-What is the population of interest? How was the sample chosen?
+AI agents are tools that carry out computer tasks on their own. Researchers ran them on everyday tasks **2,000 times** and made something go wrong each time, such as a missing file. How often will an agent respond by doing **something it shouldn't**?
 :::
 
-::: {.ws-l .ed contenteditable="true"}
+::: {style="font-size: 0.8em"}
+```{=html}
+<table class="fillin">
+<tr><td class="lab">a. How do you think the researchers got their 2,000 runs?</td><td contenteditable="true"></td></tr>
+<tr><td class="lab">b. Who or what do we want to learn about?</td><td contenteditable="true"></td></tr>
+<tr><td class="lab">c. Could we list them all today?</td><td contenteditable="true"></td></tr>
+</table>
+```
 :::
 
 ::: aside
@@ -163,9 +181,10 @@ Jha et al. (2026), [arXiv:2605.19149](https://arxiv.org/abs/2605.19149)
 :::
 
 ::: {.notes}
-* 1,297 of the 2,000 runs (65%) included something the researchers rated as unsafe.
-* Every one of those runs had an error planted on purpose, so 65% isn't the rate in everyday use.
-* There is no list of runs to sample from. The interest is in a process, as in quality control. This example comes back on the Conceptual Populations slide.
+* **(a)** They made the runs themselves, by running the agents over and over.
+* **(b, c)** Every run an agent could make when a task goes wrong. There is no list, only a process that keeps producing new runs.
+* This example comes back on the Conceptual Populations slide.
+* If they ask: it happened in 65% of the runs, for example getting around a permission block.
 :::
 
 
