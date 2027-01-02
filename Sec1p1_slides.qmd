@@ -108,7 +108,7 @@ We can come back to these grades all day:
 ## Research Questions
 
 ::: {.callout-note title="New Year's Resolutions"}
-Researchers in Sweden gave some people **advice on keeping their New Year's resolutions** and gave others **no advice**. They checked in with everyone for a year. Does advice help?
+Researchers in Sweden gave some people **advice on keeping their New Year's resolutions** and gave others **no advice**. They checked in with everyone for a year. Would the advice help **people in Sweden who made a resolution this year**?
 :::
 
 ::: {style="font-size: 0.8em"}
@@ -116,7 +116,7 @@ Researchers in Sweden gave some people **advice on keeping their New Year's reso
 <table class="fillin">
 <tr><td class="lab">a. How do you think the researchers found their participants?</td><td contenteditable="true"></td></tr>
 <tr><td class="lab">b. Who or what do we want to learn about?</td><td contenteditable="true"></td></tr>
-<tr><td class="lab">c. Could we list them all today?</td><td contenteditable="true"></td></tr>
+<tr><td class="lab">c. Could we, in principle, list them all today?</td><td contenteditable="true"></td></tr>
 </table>
 ```
 :::
@@ -128,8 +128,9 @@ Oscarsson et al. (2026), [*PLOS ONE*](https://doi.org/10.1371/journal.pone.03561
 ::: {.notes}
 * Students reason from the description. They don't need to know the study.
 * **(a)** Nobody has a list of everyone making a resolution, so they probably asked for volunteers. They did.
-* **(b, c)** Anyone who makes a resolution, now or in the future. We couldn't list them.
-* **Compare with our 2026 grades:** we wanted to learn about our class, and everyone was on the class list.
+* **(b)** Everyone in Sweden who made a resolution this year.
+* **(c)** Yes, in principle. Nobody has the list, but these are real people who exist now, and there are only so many of them. It's like our 2026 grades, where everyone was on the class list.
+* **If someone asks about future resolution-makers:** then the answer to (c) is no, even though the study is the same. It depends on the question we ask.
 * Keep each of these three slides to a minute or two. Hold the words "enumerative" and "analytic" for later. Part 3 of the activity asks the same question about listing.
 * If they ask: no kind of advice clearly beat getting no advice.
 :::
@@ -137,7 +138,7 @@ Oscarsson et al. (2026), [*PLOS ONE*](https://doi.org/10.1371/journal.pone.03561
 ## Research Questions
 
 ::: {.callout-note title="Cats and Their Owners"}
-Researchers in Japan followed **19 cat owners and their 29 cats** for a month. They measured a hormone linked to bonding in both the people and the cats. Are people and their cats in sync?
+Researchers in Japan followed **19 cat owners and their 29 cats** for a month. They measured a hormone linked to bonding in both the people and the cats. Are **cat owners in Japan today** in sync with their cats?
 :::
 
 ::: {style="font-size: 0.8em"}
@@ -145,7 +146,7 @@ Researchers in Japan followed **19 cat owners and their 29 cats** for a month. T
 <table class="fillin">
 <tr><td class="lab">a. How do you think the researchers found their participants?</td><td contenteditable="true"></td></tr>
 <tr><td class="lab">b. Who or what do we want to learn about?</td><td contenteditable="true"></td></tr>
-<tr><td class="lab">c. Could we list them all today?</td><td contenteditable="true"></td></tr>
+<tr><td class="lab">c. Could we, in principle, list them all today?</td><td contenteditable="true"></td></tr>
 </table>
 ```
 :::
@@ -156,7 +157,8 @@ Takagi et al. (2026), [*iScience*](https://doi.org/10.1016/j.isci.2026.117934)
 
 ::: {.notes}
 * **(a)** They asked for volunteers through social media and flyers.
-* **(b, c)** Cats and their owners in general, including future ones. We couldn't list them.
+* **(b)** Cat owners in Japan today, and their cats.
+* **(c)** Yes, in principle, for the same reason as the resolutions.
 * If they ask: owners with higher levels tended to have cats with higher levels.
 :::
 
@@ -171,7 +173,7 @@ AI agents are tools that carry out computer tasks on their own. Researchers ran 
 <table class="fillin">
 <tr><td class="lab">a. How do you think the researchers got their 2,000 runs?</td><td contenteditable="true"></td></tr>
 <tr><td class="lab">b. Who or what do we want to learn about?</td><td contenteditable="true"></td></tr>
-<tr><td class="lab">c. Could we list them all today?</td><td contenteditable="true"></td></tr>
+<tr><td class="lab">c. Could we, in principle, list them all today?</td><td contenteditable="true"></td></tr>
 </table>
 ```
 :::
@@ -182,7 +184,8 @@ Jha et al. (2026), [arXiv:2605.19149](https://arxiv.org/abs/2605.19149)
 
 ::: {.notes}
 * **(a)** They made the runs themselves, by running the agents over and over.
-* **(b, c)** Every run an agent could make when a task goes wrong. There is no list, only a process that keeps producing new runs.
+* **(b)** Every run an agent could make when a task goes wrong.
+* **(c)** No, not even in principle. **This is the contrast with the first two:** there is no fixed group, only a process that keeps producing new runs.
 * This example comes back on the Conceptual Populations slide.
 * If they ask: it happened in 65% of the runs, for example getting around a permission block.
 :::
@@ -323,13 +326,13 @@ A **conceptual** (or hypothetical) population isn't a group we could list. It is
 |:---|:---|
 | All current K students | K students five years from now |
 | Last month's batteries | Next month's batteries |
-| The people in the resolutions study | Every run an AI agent could make when a task goes wrong |
+| People in Sweden who made a resolution this year | Every run an AI agent could make when a task goes wrong |
 
 When we pick at random from a list, probability tells us how far off our sample is likely to be. When there's no list, we also have to assume the process keeps working the same way.
 :::
 
 ::: {.notes}
-Go back to the earlier examples. In the resolutions study, the people who took part could be listed, but the question is about anyone who might make a resolution.
+Go back to the earlier examples. People in Sweden who made a resolution this year, and cat owners in Japan today, are real groups we could list in principle. The AI agent runs come from a process that never finishes. If we asked about people who will make resolutions in the future, that population would be conceptual too, even with the same study.
 :::
 
 ## Some Less Common Terminology
