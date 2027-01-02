@@ -109,28 +109,6 @@ You can come back to these grades all day:
 
 ## Research Questions
 
-::: {.incremental}
-1. Are fast talkers more likely to get hired for a sales job?
-1. Can a dog's DNA predict how bold it will be?
-1. Do "You might also like" suggestions bring online shoppers back?
-:::
-
-::: {.notes}
-* Population of interest?
-* Is this feasible?
-* Is this a statistical question? Is it an inferential question
-* Is this a real or conceptual population? (Devore)
-
-From the Stats in the Wild log:
-
-* Fast talkers (Dec 30): 254 adults heard the same computer voice at a fast or slow speed, assigned at random.
-* Dog DNA (Dec 25): 1,089 retrievers from one service-dog program.
-* Suggestions (Dec 28): one online store randomly assigned customers to see them or not.
-:::
-
-
-## More Research Questions
-
 ::: {.callout-note title="New Year's Resolutions"}
 Researchers in Sweden randomly assigned people making **New Year's resolutions** to one of **three kinds of goal advice** or to **no advice**, then checked in monthly for a year. Does advice help people keep their resolutions?
 
@@ -150,7 +128,7 @@ Oscarsson et al. (2026), [*PLOS ONE*](https://doi.org/10.1371/journal.pone.03561
 * Participants volunteered, so the sampled population may differ from the target population. The advice was assigned at random, but the people weren't sampled at random.
 :::
 
-## More Research Questions
+## Research Questions
 
 ::: {.callout-note title="Cats and Their Owners"}
 Researchers in Japan followed **19 cat owners and their 29 cats** at home for a month. They measured **oxytocin**, a hormone linked to bonding, and used **Bluetooth collars** to track how close each cat stayed. Are people and their cats in sync?
@@ -171,7 +149,7 @@ Takagi et al. (2026), [*iScience*](https://doi.org/10.1016/j.isci.2026.117934)
 * The owners volunteered through social media and flyers, and 16 of the 19 were women. Ask whether they represent all cat owners.
 :::
 
-## More Research Questions
+## Research Questions
 
 ::: {.callout-note title="AI Agents"}
 Researchers gave **AI agents** ordinary computer tasks and then made something go wrong, such as a **broken link** or a **missing file**. They did this **2,000 times**. How often will an AI agent do something **unsafe** when a task goes wrong?
