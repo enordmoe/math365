@@ -108,7 +108,7 @@ We can come back to these grades all day:
 ## Research Questions
 
 ::: {.callout-note title="New Year's Resolutions"}
-Researchers in Sweden gave some people **advice on keeping their New Year's resolutions** and gave others **no advice**. They checked in with everyone for a year. Would the advice help **people in Sweden who made a resolution this year**?
+Researchers in Sweden gave some people **advice on keeping their New Year's resolutions** and gave others **no advice**. They checked in with everyone for a year. Does the advice help **people who make resolutions**?
 :::
 
 ::: {style="font-size: 0.8em"}
@@ -128,9 +128,9 @@ Oscarsson et al. (2026), [*PLOS ONE*](https://doi.org/10.1371/journal.pone.03561
 ::: {.notes}
 * Students reason from the description. They don't need to know the study.
 * **(a)** Nobody has a list of everyone making a resolution, so they probably asked for volunteers. They did.
-* **(b)** Everyone in Sweden who made a resolution this year.
-* **(c)** Yes, in principle. Nobody has the list, but these are real people who exist now, and there are only so many of them. It's like our 2026 grades, where everyone was on the class list.
-* **If someone asks about future resolution-makers:** then the answer to (c) is no, even though the study is the same. It depends on the question we ask.
+* **(b)** What the advice would do for anyone who makes a resolution.
+* **(c)** No. The people are real, but the results we want to know about exist only if people get the advice. This is an experiment, so the treatment creates the population.
+* **Compare with our 2026 grades:** our class is a real group, and everyone was on the class list.
 * Keep each of these three slides to a minute or two. Hold the words "enumerative" and "analytic" for later. Part 3 of the activity asks the same question about listing.
 * If they ask: no kind of advice clearly beat getting no advice.
 :::
@@ -158,7 +158,7 @@ Takagi et al. (2026), [*iScience*](https://doi.org/10.1016/j.isci.2026.117934)
 ::: {.notes}
 * **(a)** They asked for volunteers through social media and flyers.
 * **(b)** Cat owners in Japan today, and their cats.
-* **(c)** Yes, in principle, for the same reason as the resolutions.
+* **(c)** Yes, in principle. Nobody has the list, but these are real people who exist now, like our class. No treatment was given.
 * If they ask: owners with higher levels tended to have cats with higher levels.
 :::
 
@@ -185,7 +185,8 @@ Jha et al. (2026), [arXiv:2605.19149](https://arxiv.org/abs/2605.19149)
 ::: {.notes}
 * **(a)** They made the runs themselves, by running the agents over and over.
 * **(b)** Every run an agent could make when a task goes wrong.
-* **(c)** No, not even in principle. **This is the contrast with the first two:** there is no fixed group, only a process that keeps producing new runs.
+* **(c)** No. There is no fixed group, only a process that keeps producing new runs.
+* **So far:** our class and the cat owners are real groups. The resolutions and the AI agents are not.
 * This example comes back on the Conceptual Populations slide.
 * If they ask: it happened in 65% of the runs, for example getting around a permission block.
 :::
@@ -318,7 +319,7 @@ About 6 minutes. Let them argue about K students five years from now. Hold back 
 ## Conceptual Populations
 
 ::: {.callout-note title="Definition"}
-A **conceptual** (or hypothetical) population isn't a group we could list. It is all the values we might get if a process were repeated under similar conditions.
+A **conceptual** (or hypothetical) population isn't a group we could list. It is all the values we might get by repeating a treatment or process under similar conditions.
 :::
 
 ::: {style="font-size: 0.75em"}
@@ -326,13 +327,18 @@ A **conceptual** (or hypothetical) population isn't a group we could list. It is
 |:---|:---|
 | All current K students | K students five years from now |
 | Last month's batteries | Next month's batteries |
-| People in Sweden who made a resolution this year | Every run an AI agent could make when a task goes wrong |
+| Cat owners in Japan today | Anyone given resolution advice |
+| Our class and its 2026 grades | Every run an AI agent could make |
 
 When we pick at random from a list, probability tells us how far off our sample is likely to be. When there's no list, we also have to assume the process keeps working the same way.
 :::
 
 ::: {.notes}
-Go back to the earlier examples. People in Sweden who made a resolution this year, and cat owners in Japan today, are real groups we could list in principle. The AI agent runs come from a process that never finishes. If we asked about people who will make resolutions in the future, that population would be conceptual too, even with the same study.
+* Go back to the earlier examples. A population can be conceptual because of:
+    * **a treatment:** how people would do with the resolution advice
+    * **a repeating process:** AI agent runs, or orders in the coffee app
+    * **the future:** K students five years from now, or next month's batteries
+* The next slide gives names for the two kinds of **study**. Concrete and conceptual describe the population; enumerative and analytic describe the study. In today's examples they always match: concrete goes with enumerative, and conceptual goes with analytic.
 :::
 
 ## Some Less Common Terminology
