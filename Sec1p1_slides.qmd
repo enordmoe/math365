@@ -49,11 +49,9 @@ editor:
 
 ## What Grade Would You Give 2026?
 
-On a piece of paper, write the grade you'd give 2026, from **0 to 100**.
+On a piece of paper, write the grade you'd give 2026 on a **0 to 100** scale.
 
-Go with your gut, and don't compare with your neighbor.
 
-Once it's written, don't change it.
 
 ::: {.notes}
 About 6 minutes for this slide and the next one.
@@ -66,9 +64,9 @@ About 6 minutes for this slide and the next one.
 
 ## From Four Grades to Many {.smaller}
 
-We called on **four people** at random.
+Results for a random sample of **four Math Stats students**:
 
-a. From just these four, what's your best guess for the **class average**? How far off could you be?
+a. From just these four, what's the best guess for the **class average**? How far off could we be?
 
 ::: {.ws .ed .one contenteditable="true"}
 :::
@@ -78,7 +76,7 @@ b. **Stat of the day:** In a December poll, 2,000 Americans graded 2026. What wa
 ::: {.ws .ed .one contenteditable="true"}
 :::
 
-c. Could our class's grades tell us about **all K students**? About **all Americans**?
+c. Can we safely generalize from the class grades to **all K students**? To **all Americans**?
 
 ::: {.ws .ed .one contenteditable="true"}
 :::
