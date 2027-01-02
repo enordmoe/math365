@@ -23,14 +23,17 @@ format:
         .reveal .ws.ed, .reveal .ws-l.ed { text-align: left; font-size: 0.9em; color: #1a3a8a;
           border: 1px dashed #B9BDC6; border-radius: 3px; padding: 0.2em 0.5em; margin: 0.3em 0; outline: none; }
         .reveal .ws.ed   { min-height: 2.5em; }
+        .reveal .ws.ed.one { min-height: 1.7em; }
         .reveal .ws-l.ed { min-height: 5em; }
         .reveal .ws.ed:focus, .reveal .ws-l.ed:focus { border: 1px solid #1F2A44; }
         .reveal table.fillin { border-collapse: collapse; width: 100%; margin: 0; font-size: 0.85em; }
         .reveal table.fillin th, .reveal table.fillin td { border: 1px solid #B9BDC6 !important;
           text-align: left; vertical-align: middle; padding: 0.3em 0.5em; }
         .reveal table.fillin .lab { width: 44%; }
+        .reveal table.fillin.wide .lab { width: 56%; }
         .reveal table.fillin td[contenteditable] { height: 2.6em; color: #1a3a8a; outline: none; }
         .reveal table.fillin td[contenteditable]:focus { box-shadow: inset 0 0 0 1px #1F2A44; }
+        .reveal table.fillin.tall td[contenteditable] { height: 4.4em; vertical-align: top; }
         .reveal .blank { display: inline-block; min-width: 9em; min-height: 1.2em; padding: 0 0.3em; vertical-align: bottom;
           border-bottom: 1px solid #222226; color: #1a3a8a; outline: none; }
         .reveal .blank:focus { border-bottom: 2px solid #1F2A44; }
@@ -44,10 +47,61 @@ editor:
     wrap: 72
 ---
 
+## What Grade Would You Give 2026?
+
+On a piece of paper, write the grade you'd give 2026, from **0 to 100**.
+
+Go with your gut, and don't compare with your neighbor.
+
+Once it's written, don't change it.
+
+::: {.notes}
+About 6 minutes for this slide and the next one.
+
+1. Have this slide up as students walk in. They keep their papers; nothing is collected.
+2. Say, "I'll call on you for your number in a minute. Just the number, no explanation needed."
+3. Go to the next slide. Call on 4 students chosen at random from the class list. Ask everyone for a best guess at the class average and how far off it could be. Get them to commit to a number.
+4. Call on everyone else, average all the numbers together, and compare with the guesses.
+:::
+
+## From Four Grades to Many {.smaller}
+
+We called on **four people** at random.
+
+a. From just these four, what's your best guess for the **class average**? How far off could you be?
+
+::: {.ws .ed .one contenteditable="true"}
+:::
+
+b. **Stat of the day:** In a December poll, 2,000 Americans graded 2026. What was their average?
+
+::: {.ws .ed .one contenteditable="true"}
+:::
+
+c. Could our class's grades tell us about **all K students**? About **all Americans**?
+
+::: {.ws .ed .one contenteditable="true"}
+:::
+
+::: {.notes}
+* After (a), call on everyone else and average all the numbers.
+* Stat of the day: the average was 79%, a C+. Reveal it after students guess.
+* Then ask, "Who's missing from the poll?" It was an online poll of people with internet access and a streaming subscription. They weren't a random sample.
+* Source: [Talker Research](https://talkerresearch.com/was-2026-a-good-year-americans-grade-it-a-c/), December 11 to 17, 2026.
+
+You can come back to these grades all day:
+
+* **Descriptive:** the average of all our grades describes our class.
+* **Inferential:** guessing the class average from 4 grades.
+* **Probability:** if we knew every grade in the class, how likely is it that 4 random grades would average above 90?
+:::
+
 ## Topics for Today
 
 ::: {.incremental}
-- Foundational ideas and terminology
+- Populations and samples
+- Descriptive and inferential statistics
+- Probability questions and statistics questions
 - In-class activity: what can a sample tell us?
 - For reference: a probability review in the appendix
 :::
@@ -55,44 +109,10 @@ editor:
 
 ## Research Questions
 
-::: {.incremental}
-1. What grade would Americans give the year 2026?
-1. Are fast talkers more likely to get hired for a sales job?
-1. Can a dog's DNA predict how bold it will be?
-1. Do "You might also like" suggestions bring online shoppers back?
-:::
-
-::: {.notes}
-* Population of interest?
-* Is this feasible?
-* Is this a statistical question? Is it an inferential question
-* Is this a real or conceptual population? (Devore)
-
-From the Stats in the Wild log:
-
-* 2026 grade (Dec 26): online poll of 2,000 people, average 79%, a C+. The pollster surveyed people with a streaming subscription and internet access, so ask who is missing.
-* Fast talkers (Dec 30): 254 adults heard the same computer voice at a fast or slow speed, assigned at random.
-* Dog DNA (Dec 25): 1,089 retrievers from one service-dog program.
-* Suggestions (Dec 28): one online store randomly assigned customers to see them or not.
-:::
-
-
-## Statistics and Probability: A Diagram
-
-
-::: {.notes}
-* Diagram of population and sample
-* Introduce ideas of a population and a sample
-* Emphasize descriptive and inferential statistics
-:::
-
-
-## More Research Questions
-
-::: {.callout .callout-note title="New Year's Resolutions"}
+::: {.callout-note title="New Year's Resolutions"}
 Researchers in Sweden randomly assigned people making **New Year's resolutions** to one of **three kinds of goal advice** or to **no advice**, then checked in monthly for a year. Does advice help people keep their resolutions?
 
-What is the population of interest?
+What is the population of interest? How was the sample chosen?
 :::
 
 ::: {.ws-l .ed contenteditable="true"}
@@ -105,15 +125,15 @@ Oscarsson et al. (2026), [*PLOS ONE*](https://doi.org/10.1371/journal.pone.03561
 ::: {.notes}
 * At 12 months, 59.4% of those who answered said they were mostly keeping their resolution. None of the three kinds of advice did significantly better than no advice.
 * Only 453 of the 554 answered at 12 months. Ask who is missing.
-* Participants volunteered, so the sampled population may differ from the target population.
+* Participants volunteered, so the sampled population may differ from the target population. The advice was assigned at random, but the people weren't sampled at random.
 :::
 
-## More Research Questions
+## Research Questions
 
-::: {.callout .callout-note title="Cats and Their Owners"}
+::: {.callout-note title="Cats and Their Owners"}
 Researchers in Japan followed **19 cat owners and their 29 cats** at home for a month. They measured **oxytocin**, a hormone linked to bonding, and used **Bluetooth collars** to track how close each cat stayed. Are people and their cats in sync?
 
-What is the population of interest?
+What is the population of interest? How was the sample chosen?
 :::
 
 ::: {.ws-l .ed contenteditable="true"}
@@ -129,12 +149,12 @@ Takagi et al. (2026), [*iScience*](https://doi.org/10.1016/j.isci.2026.117934)
 * The owners volunteered through social media and flyers, and 16 of the 19 were women. Ask whether they represent all cat owners.
 :::
 
-## More Research Questions
+## Research Questions
 
-::: {.callout .callout-note title="AI Agents"}
+::: {.callout-note title="AI Agents"}
 Researchers gave **AI agents** ordinary computer tasks and then made something go wrong, such as a **broken link** or a **missing file**. They did this **2,000 times**. How often will an AI agent do something **unsafe** when a task goes wrong?
 
-What is the population of interest?
+What is the population of interest? How was the sample chosen?
 :::
 
 ::: {.ws-l .ed contenteditable="true"}
@@ -147,7 +167,7 @@ Jha et al. (2026), [arXiv:2605.19149](https://arxiv.org/abs/2605.19149)
 ::: {.notes}
 * 1,297 of the 2,000 runs (65%) included something the researchers rated as unsafe.
 * Every one of those runs had an error planted on purpose, so 65% isn't the rate in everyday use.
-* There is no list of runs to sample from. The interest is in a process, as in quality control.
+* There is no list of runs to sample from. The interest is in a process, as in quality control. This example comes back on the Conceptual Populations slide.
 :::
 
 
@@ -156,82 +176,143 @@ Jha et al. (2026), [arXiv:2605.19149](https://arxiv.org/abs/2605.19149)
 - A **sample** is the subset of the population under study.
 - A **variable** is any characteristic of an individual whose value may change from individual to individual.
 
-::: {.fragment}
-- **Statistics** is the art of the collection, description, organization, and analysis of data.
-  - **Descriptive statistics** uses graphical and numerical methods to summarize and describe important features of data.
-  - **Inferential statistics** uses "inverse" probability to draw conclusions about a population from a sample.
-:::
-
-## Activity: What Can a Sample Tell Us? {.smaller}
+## Activity, Part 1: Start with K Students {.smaller}
 
 Work with a partner, using the handout. Some of these could go either way, so your reasons matter more than your answers.
 
-We pick 40 current K students at random from the registrar's list and ask how much each one slept last night.
+We pick 40 current K students at random from the registrar's list and ask how much each one slept last night. Suppose 26 of the 40 slept less than seven hours.
 
-a. What could the 40 answers tell us about how **all current K students** slept last night?
+a. Who is in the **sample**? What is the **population**?
 
-::: {.ws .ed contenteditable="true"}
+::: {.ws .ed .one contenteditable="true"}
 :::
 
-b. What could they tell us about **K students five years from now**? What makes this question harder?
+b. Write a statement we can make for sure, because it's **only about the 40**.
 
-::: {.ws .ed contenteditable="true"}
+::: {.ws .ed .one contenteditable="true"}
+:::
+
+c. What could the 40 tell us about **all current K students**? How sure can we be?
+
+::: {.ws .ed .one contenteditable="true"}
 :::
 
 ::: {.notes}
-Part 1 of the Day 1 handout, about 4 minutes. The answers are in the key. Let them argue about (b). Hold back the words "enumerative" and "analytic" until everyone has done "Name It Together."
+About 5 minutes. The answers are in the key. The last line of Part 1 on the handout has two blanks: descriptive, then inferential. Fill them in with the next slide.
 :::
 
-## Same Data, Two Questions {.smaller}
+## Two Branches of Statistics
+
+**Statistics** is the art of the collection, description, organization, and analysis of data.
+
+::: {.callout-note title="Descriptive statistics"}
+Uses graphical and numerical methods to summarize and describe important features of data.
+
+*Of the 453 people who answered after a year, 59% said they were mostly keeping their resolution.*
+:::
+
+::: {.callout-note title="Inferential statistics"}
+Uses "inverse" probability to draw conclusions about a population from a sample.
+
+*Would goal advice help other people keep their resolutions?*
+:::
+
+::: {.notes}
+* Part (b) of the activity was descriptive. Part (c) was inferential.
+* The first example is a fact about the people who answered. The second is about people who weren't in the study.
+:::
+
+## Activity, Part 2: Which Way Are We Reasoning? {.smaller}
+
+Write "population" or "sample" in each box. You don't need to calculate anything.
 
 ```{=html}
-<table class="fillin">
-<tr><th class="lab">Question</th><th>Who or what is it about?</th><th>Could we list them today?</th></tr>
-<tr><td class="lab" colspan="3"><strong>Furnaces.</strong> A company inspects 50 furnaces, picked at random from all those it built last year.</td></tr>
-<tr><td class="lab">What fraction of <strong>last year's</strong> furnaces are faulty?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
-<tr><td class="lab">What fraction of <strong>next year's</strong> will be faulty?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
-<tr><td class="lab" colspan="3"><strong>Petition.</strong> A clerk checks 200 signatures, picked at random from one ballot petition.</td></tr>
-<tr><td class="lab">What fraction of <strong>this</strong> petition's signatures are valid?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
-<tr><td class="lab">What fraction of <strong>next year's</strong> will be valid?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+<table class="fillin wide">
+<tr><th class="lab">Question</th><th>What do we know about?</th><th>What are we asking about?</th></tr>
+<tr><td class="lab" colspan="3"><strong>Sleep.</strong> We pick 40 current K students at random.</td></tr>
+<tr><td class="lab">Suppose 60% of all current K students slept less than seven hours. How likely is it that at least 30 of our 40 did?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+<tr><td class="lab">26 of our 40 slept less than seven hours. Is that strong evidence that more than half of all current K students did?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+<tr><td class="lab" colspan="3"><strong>Coffee.</strong> An app says every order has a 1 in 10 chance of winning a free drink.</td></tr>
+<tr><td class="lab">If that's true, how many free drinks should we expect in our next 20 orders?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+<tr><td class="lab">We won 5 free drinks in 20 orders. Is 1 in 10 believable?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
 </table>
 ```
 
 ::: {.notes}
-Part 2, about 5 minutes: pairs first, then compare answers.
+About 6 minutes: pairs first, then compare answers. Rows 1 and 3 go from the population to the sample. Rows 2 and 4 go from the sample to the population. The population in the coffee example is every order the app could ever process, which sets up conceptual populations.
 :::
 
-## Name It Together {.smaller}
+## Statistics and Probability: A Diagram {.smaller}
+
+```{=html}
+<svg viewBox="0 0 1000 330" width="100%" role="img" aria-label="Probability reasons from the population to the sample. Inferential statistics reasons from the sample to the population. Descriptive statistics summarizes the sample." style="font-family:'Source Sans 3',Arial,sans-serif">
+<defs>
+<marker id="ab" markerWidth="9" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#3B6EA8"/></marker>
+<marker id="ao" markerWidth="9" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 z" fill="#D2601A"/></marker>
+</defs>
+<ellipse cx="185" cy="160" rx="175" ry="125" fill="#EEF3FA" stroke="#3B6EA8" stroke-width="3"/>
+<ellipse cx="850" cy="160" rx="120" ry="82" fill="#FFF5E8" stroke="#D2601A" stroke-width="3"/>
+<text x="185" y="172" text-anchor="middle" font-size="36" font-weight="600" fill="#1F2A44">Population</text>
+<text x="850" y="172" text-anchor="middle" font-size="36" font-weight="600" fill="#1F2A44">Sample</text>
+<path d="M352,95 Q540,25 742,103" fill="none" stroke="#3B6EA8" stroke-width="4" marker-end="url(#ab)"/>
+<path d="M742,217 Q540,295 352,225" fill="none" stroke="#D2601A" stroke-width="4" marker-end="url(#ao)"/>
+<text x="545" y="40" text-anchor="middle" font-size="31" font-weight="600" fill="#24507F">Probability</text>
+<text x="545" y="302" text-anchor="middle" font-size="31" font-weight="600" fill="#8A3A0C">Inferential statistics</text>
+<text x="850" y="275" text-anchor="middle" font-size="24" fill="#444">Descriptive statistics</text>
+<text x="850" y="303" text-anchor="middle" font-size="24" fill="#444">summarizes the sample</text>
+</svg>
+```
+
+- **Probability:** we know the population and ask about a sample (*deductive*).
+- **Inferential statistics:** we know the sample and ask about the population (*inductive*).
+
+::: {.notes}
+* Like Devore's Figure 1.2, with descriptive statistics added.
+* Go back to the Part 2 table and match each row to an arrow. The blanks on the handout are probability, then inferential.
+* We study probability first because we need to know how samples behave before we can say what one sample tells us.
+:::
+
+## Activity, Part 3: Could We List Them All? {.smaller}
+
+```{=html}
+<table class="fillin">
+<tr><th class="lab">Question</th><th>Who or what is it about?</th><th>Could we list them today?</th></tr>
+<tr><td class="lab" colspan="3"><strong>Sleep.</strong> We ask the same 40 students, picked at random from the registrar's list.</td></tr>
+<tr><td class="lab">How did <strong>all current</strong> K students sleep last night?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+<tr><td class="lab">How will K students sleep <strong>five years from now</strong>?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+<tr><td class="lab" colspan="3"><strong>Batteries.</strong> A phone company tests 50 batteries, picked at random from all those it made last month.</td></tr>
+<tr><td class="lab">What fraction of <strong>last month's</strong> batteries are faulty?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+<tr><td class="lab">What fraction of <strong>next month's</strong> will be faulty?</td><td contenteditable="true"></td><td contenteditable="true"></td></tr>
+</table>
+```
 
 Choose a question where you answered "no." What would have to stay the same for the sample to help us?
 
-::: {.ws .ed contenteditable="true"}
-:::
-
-- If we could list them all, it's an []{.blank contenteditable="true"} study.
-- If we couldn't, it's an []{.blank contenteditable="true"} study.
-
-When we pick at random from a list, probability tells us how far off our sample is likely to be. When there's no list, we have to imagine a process that produces the data and assume it keeps working the same way. That imagined process is called a []{.blank contenteditable="true"}.
-
-::: {.notes}
-End of Part 2 and Part 3, about 3 minutes, whole class. Blanks in order: enumerative, analytic, probability model.
-:::
-
-## Your Turn {.smaller}
-
-The dining hall picks 60 of yesterday's lunch customers at random from its card-swipe records and asks how long each one waited in line. Write two questions these data might help answer.
-
-One where we **could** list everyone:
-
-::: {.ws .ed contenteditable="true"}
-:::
-
-One where we **couldn't**:
-
-::: {.ws .ed contenteditable="true"}
+::: {.ws .ed .one contenteditable="true"}
 :::
 
 ::: {.notes}
-Part 4, about 3 minutes. Hear from two or three pairs.
+About 6 minutes. Let them argue about K students five years from now. Hold back the words "conceptual," "enumerative" and "analytic" until they have finished; the next two slides fill in those blanks on the handout.
+:::
+
+## Conceptual Populations
+
+::: {.callout-note title="Definition"}
+A **conceptual** (or hypothetical) population isn't a group we could list. It is all the values we might get if a process were repeated under similar conditions.
+:::
+
+::: {style="font-size: 0.75em"}
+| Concrete: we could list it | Conceptual: we have to imagine it |
+|:---|:---|
+| All current K students | K students five years from now |
+| Last month's batteries | Next month's batteries |
+| The people in the resolutions study | Every run an AI agent could make when a task goes wrong |
+
+When we pick at random from a list, probability tells us how far off our sample is likely to be. When there's no list, we also have to assume the process keeps working the same way.
+:::
+
+::: {.notes}
+Go back to the earlier examples. In the resolutions study, the people who took part could be listed, but the question is about anyone who might make a resolution.
 :::
 
 ## Some Less Common Terminology
@@ -247,6 +328,23 @@ Part 4, about 3 minutes. Hear from two or three pairs.
 After World War II, W. Edwards Deming, a statistician trained in quality control methods, tried to promote statistical process control in the U.S. manufacturing sector. But American industry, focused on mass production and short-term output, largely ignored his ideas.
 
 Meanwhile, postwar Japan was rebuilding and open to innovation. Japanese engineers and executives embraced Deming’s emphasis on reducing variation, monitoring processes statistically, and fostering continuous improvement. His influence helped shape the Toyota Production System and the global reputation of Japanese manufacturing for quality and efficiency.
+:::
+
+## Activity, Part 4: Your Turn {.smaller}
+
+The dining hall picks 60 of yesterday's lunch customers at random from its card-swipe records and asks how long each one waited in line. Write one question of each kind.
+
+```{=html}
+<table class="fillin tall">
+<tr><td class="lab">a. A <strong>descriptive</strong> question, only about the 60</td><td contenteditable="true"></td></tr>
+<tr><td class="lab">b. An <strong>inferential</strong> question about a population we <strong>could</strong> list</td><td contenteditable="true"></td></tr>
+<tr><td class="lab">c. An <strong>inferential</strong> question about a population we <strong>couldn't</strong> list</td><td contenteditable="true"></td></tr>
+<tr><td class="lab">d. A <strong>probability</strong> question. Start with "Suppose half of all the customers waited more than five minutes."</td><td contenteditable="true"></td></tr>
+</table>
+```
+
+::: {.notes}
+About 5 minutes. Hear from two or three pairs. If time is short, they can finish this part at home.
 :::
 
 ## Key Ideas: Data Collection and Sampling
